@@ -78,11 +78,11 @@ const config: Config = {
         archivo: ["var(--font-archivo)", "system-ui", "sans-serif"],
         plexsans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
         plexmono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
-        kufi: ["var(--font-kufi)", "var(--font-ibm-plex-sans-arabic)", "sans-serif"],
+        kufi: ["var(--font-kufi)", "sans-serif"],
         plexarabic: ["var(--font-plex-arabic)", "var(--font-kufi)", "sans-serif"],
         sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
         arabic: ["var(--font-plex-arabic)", "var(--font-kufi)", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
+        mono: ["var(--font-plex-mono)", "monospace"],
       },
       boxShadow: {
         academic: "0 1px 3px 0 rgba(20, 36, 58, 0.05), 0 1px 2px -1px rgba(20, 36, 58, 0.05)",

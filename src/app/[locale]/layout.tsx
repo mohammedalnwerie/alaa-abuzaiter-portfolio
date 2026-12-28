@@ -4,7 +4,6 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { DocumentLang } from "@/components/layout/DocumentLang";
 import { Spotlight } from "@/components/common/Spotlight";
-import { homeFontVariables } from "@/components/home/fonts";
 import { publicationsData } from "@/content/publications";
 import { coursesData } from "@/content/courses";
 import { publishedPhotos } from "@/content/gallery";
@@ -33,7 +32,7 @@ export default async function LocaleLayout({
     <div
       lang={locale}
       dir={isRtl ? "rtl" : "ltr"}
-      className={`${homeFontVariables} bg-paper text-ink min-h-screen flex flex-col ${isRtl ? "font-arabic" : "font-sans"}`}
+      className={`bg-paper text-ink min-h-screen flex flex-col ${isRtl ? "font-arabic" : "font-sans"}`}
     >
       <DocumentLang locale={locale} />
       <Spotlight />
