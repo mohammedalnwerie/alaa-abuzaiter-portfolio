@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { assetPath } from "@/lib/asset";
-import { supabase, type ContentRow, type Release } from "./db";
+import { openedFromEmail, supabase, type ContentRow, type Release } from "./db";
 import { SectionEditor } from "./Editor";
 import type { PreviewMessage } from "./Preview";
 import { allIssues, changesBetween, GROUPS, sectionOf, SECTIONS, type Change } from "./sections";
@@ -52,7 +52,7 @@ export function AdminApp() {
 
 function SignIn({ onDone }: { onDone: () => void }) {
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(openedFromEmail === "expired" ? "رابط الدخول انتهى أو انفتح قبل. اطلب رابطاً جديداً." : "");
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
@@ -84,7 +84,7 @@ function SignIn({ onDone }: { onDone: () => void }) {
 }
 
 type Saving = "saved" | "saving" | "failed" | "conflict";
-type Publishing = { state: "idle" } | { state: "working" | "building" | "live" | "queued"; release?: number } | { state: "failed"; message: string };
+type Publishing = { state: "idle" } | { state: "working" | "building" | "waiting" | "live" | "queued"; release?: number } | { state: "failed"; message: string };
 
 function Workspace({ email, onOffline }: { email: string; onOffline: () => void }) {
   const [drafts, setDrafts] = useState<Drafts | null>(null);
@@ -95,7 +95,7 @@ function Workspace({ email, onOffline }: { email: string; onOffline: () => void 
   const [openId, setOpenId] = useState<string | null>(null);
   const [showErrors, setShowErrors] = useState(false);
   const [saving, setSaving] = useState<Saving>("saved");
-  const [dialog, setDialog] = useState<"" | "publish" | "history" | "account">("");
+  const [dialog, setDialog] = useState<"" | "publish" | "history" | "account">(openedFromEmail === "ok" ? "account" : "");
   const [menu, setMenu] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [publishing, setPublishing] = useState<Publishing>({ state: "idle" });
@@ -104,6 +104,7 @@ function Workspace({ email, onOffline }: { email: string; onOffline: () => void 
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const flushing = useRef<Promise<boolean> | null>(null);
   const top = useRef<HTMLElement>(null);
+  const following = useRef(0);
 
   const load = useCallback(async () => {
     const [c, l, r] = await Promise.all([
@@ -182,10 +183,12 @@ function Workspace({ email, onOffline }: { email: string; onOffline: () => void 
   };
 
   // ---------- publishing ----------
-  const follow = useCallback(async (release: number) => {
-    setPublishing({ state: "building", release });
-    for (let i = 0; i < 48; i++) {
+  const follow = useCallback(async (release: number, soon: boolean) => {
+    const mine = ++following.current; // a newer release replaces the one being watched
+    setPublishing({ state: soon ? "building" : "waiting", release });
+    for (let i = 0; i < (soon ? 48 : 360); i++) {
       await new Promise((r) => setTimeout(r, 10000));
+      if (mine !== following.current) return;
       try {
         const v = await (await fetch(`${assetPath("/version.json")}?t=${Date.now()}`, { cache: "no-store" })).json();
         if (v.release >= release) return setPublishing({ state: "live", release });
@@ -196,9 +199,11 @@ function Workspace({ email, onOffline }: { email: string; onOffline: () => void 
 
   const deploy = async (release: number) => {
     const { error } = await supabase.functions.invoke("publish-site", { method: "POST" });
-    if (!error) return follow(release);
+    if (!error) return follow(release, true);
     const why = await (error as { context?: Response }).context?.json?.().catch(() => null);
-    setPublishing(why?.error === "not_configured" ? { state: "queued", release } : { state: "failed", message: "المحتوى انحفظ كنسخة منشورة، بس ما قدرنا نبدأ تحديث الموقع. الموقع بيتحدث لحاله مرة باليوم، أو جرّب كمان شوي." });
+    if (why?.error !== "not_configured") console.warn("Immediate deployment unavailable", why);
+    // The scheduled check on GitHub picks the release up by itself.
+    return follow(release, false);
   };
 
   const publish = async (note: string) => {
@@ -314,14 +319,15 @@ function PublishStatus({ value, onClose }: { value: Publishing; onClose: () => v
   if (value.state === "idle" || value.state === "working") return null;
   const text = {
     building: "انحفظت النسخة، والموقع عم يتحدث. عادةً بياخد دقيقتين لثلاثة، وبتقدر تكمّل شغلك.",
+    waiting: "انتشرت النسخة، والموقع بيتحدث لحاله خلال ربع ساعة لنص ساعة عادةً. بتقدر تسكّر اللوحة.",
     live: "التعديلات صارت على الموقع.",
-    queued: "انحفظت النسخة المنشورة. الموقع بيتحدث لحاله خلال يوم.",
+    queued: "الموقع أخذ وقت أطول من العادة. النسخة محفوظة، وبيتحدث لحاله أول ما يقدر.",
     failed: value.state === "failed" ? value.message : "",
   }[value.state];
   return (
     <div className="mb-6">
       <Note tone={value.state === "live" ? "good" : value.state === "failed" ? "bad" : "info"}>
-        <span className="flex flex-wrap items-center justify-between gap-3">{text}{value.state !== "building" && <button type="button" onClick={onClose} className={`min-h-[44px] px-2 font-semibold underline underline-offset-4 ${ring}`}>تمام</button>}</span>
+        <span className="flex flex-wrap items-center justify-between gap-3">{text}{value.state !== "building" && value.state !== "waiting" && <button type="button" onClick={onClose} className={`min-h-[44px] px-2 font-semibold underline underline-offset-4 ${ring}`}>تمام</button>}</span>
       </Note>
     </div>
   );
@@ -409,6 +415,7 @@ function Account({ email, beforeLeave }: { email: string; beforeLeave: () => Pro
   };
   return (
     <div className="space-y-6">
+      {openedFromEmail === "ok" && !msg?.ok && <Note>أهلاً. دخلت من رابط الإيميل. حط كلمة سر هلق عشان تدخل فيها المرات الجاية.</Note>}
       <p className="text-body text-nickel">داخل باسم <bdi dir="ltr" className="text-ink">{email}</bdi></p>
       <form onSubmit={change} className="space-y-4 border-t border-ink/10 pt-5">
         <input type="email" name="username" autoComplete="username" value={email} readOnly hidden />

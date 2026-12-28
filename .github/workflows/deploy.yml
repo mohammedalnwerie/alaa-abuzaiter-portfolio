@@ -3,12 +3,9 @@ name: Deploy Next.js site to Pages
 on:
   push:
     branches: ["main"]
-  # "Publish" in the admin panel starts this workflow (supabase/functions/publish-site)
+  # Started by check-published.yml when the admin panel has a newer release, and once a day
+  # so "to present" dates stay current.
   workflow_dispatch:
-  # Daily rebuild: picks up a release whose trigger failed, refreshes "to present" dates,
-  # and keeps the free Supabase project from pausing for inactivity.
-  schedule:
-    - cron: "23 3 * * *"
 
 permissions:
   contents: read

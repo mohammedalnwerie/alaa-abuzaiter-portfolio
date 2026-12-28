@@ -1,0 +1,51 @@
+name: Check for a newly published release
+
+# The admin panel publishes to the database. This compares the published release with the one the
+# site was built from, and starts a deployment only when they differ. No personal token is needed.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: check-published
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: src/lib
+      - name: Compare and deploy when needed
+        run: |
+          URL=$(jq -r .url src/lib/supabase-config.json)
+          KEY=$(jq -r .publishableKey src/lib/supabase-config.json)
+          SITE="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          if ! BODY=$(curl -fsS --retry 2 -m 20 "$URL/rest/v1/live?select=release_id" -H "apikey: $KEY"); then
+            echo "::warning::The database did not answer. It may be paused; the site is unaffected."
+            exit 0
+          fi
+          PUBLISHED=$(jq -r '.[0].release_id // 0' <<< "$BODY")
+          ON_SITE=$(curl -fsS -m 20 "$SITE/version.json?t=$(date +%s)" 2>/dev/null | jq -r '.release // 0' 2>/dev/null || true)
+          ON_SITE=${ON_SITE:-0}
+          echo "published: $PUBLISHED, on the site: $ON_SITE"
+          RUNNING=$(gh run list --workflow deploy.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
+          DAILY=$([ "$(date -u +%H)" = "03" ] && [ "$(date -u +%-M)" -lt 20 ] && echo yes || echo no)
+          if [ "$RUNNING" != "0" ]; then
+            echo "A deployment is already running."
+          elif [ "$PUBLISHED" != "$ON_SITE" ] || [ "$DAILY" = "yes" ]; then
+            gh workflow run deploy.yml --ref main
+            echo "Deployment started."
+          fi
+          # GitHub disables schedules after 60 quiet days; re-enabling resets that clock.
+          gh workflow enable check-published.yml || true
