@@ -55,8 +55,8 @@ export default async function ActivitiesPage({ params }: ActivitiesPageProps) {
   const display = isAr ? "font-kufi" : "font-archivo";
   const prose = isAr ? "font-plexarabic" : "font-plexsans";
   const label = isAr
-    ? "font-kufi text-[13px] font-medium"
-    : "font-plexmono text-[12.5px] font-medium tracking-[0.01em]";
+    ? "font-kufi text-note font-medium"
+    : "font-plexmono text-note font-medium tracking-[0.01em]";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
 
@@ -97,20 +97,20 @@ export default async function ActivitiesPage({ params }: ActivitiesPageProps) {
           {groups.map((g) => (
             <section key={g.id} aria-labelledby={`${g.id}-title`} className="flex flex-col">
               <div className="panel h-full p-5 sm:p-6" data-reveal>
-                <h2 id={`${g.id}-title`} className={`${display} text-[1.8rem] sm:text-[2.1rem] font-bold leading-tight`}>
+                <h2 id={`${g.id}-title`} className={`${display} text-head font-bold leading-tight`}>
                   {g.title[locale]}
                 </h2>
-                {g.note[locale] && <p className={`${prose} mt-2 text-[1.05rem] leading-relaxed text-ink/75`}>{g.note[locale]}</p>}
+                {g.note[locale] && <p className={`${prose} mt-2 text-body leading-relaxed text-ink/75`}>{g.note[locale]}</p>}
               </div>
 
               <ol className="mt-8 flex-1 space-y-0">
                 {g.items.map((w) => (
                   <li key={w.id} className="border-b border-ink/10 py-5 first:pt-0 last:border-b-0">
-                    <p className="font-plexmono text-[13px] text-temper-text">
+                    <p className="font-plexmono text-note text-temper-text">
                       {w.year ?? <span className={`text-nickel ${isAr ? "font-kufi" : ""}`}>{L("Year not given", "السنة غير مذكورة")}</span>}
                     </p>
-                    <h3 className={`${display} mt-2 text-[1.12rem] sm:text-[1.2rem] font-semibold leading-snug`}>{w.title[locale]}</h3>
-                    <p className={`mt-1.5 text-[14.5px] text-nickel ${!w.organizer && isAr ? "font-kufi" : ""}`}>
+                    <h3 className={`${display} mt-2 text-lead font-semibold leading-snug`}>{w.title[locale]}</h3>
+                    <p className={`mt-1.5 text-body text-nickel ${!w.organizer && isAr ? "font-kufi" : ""}`}>
                       {w.organizer ? w.organizer[locale] : L("Organizer not given in the CV", "الجهة المنظمة غير مذكورة في السيرة")}
                     </p>
                   </li>
@@ -119,7 +119,7 @@ export default async function ActivitiesPage({ params }: ActivitiesPageProps) {
 
               <Link
                 href={`/${locale}/${g.link.slug}`}
-                className={`${display} ${focus} mt-6 inline-flex items-center gap-2 self-start text-[14.5px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}
+                className={`${display} ${focus} mt-6 inline-flex items-center gap-2 self-start text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}
               >
                 {g.link.label[locale]} <span aria-hidden>{arrow}</span>
               </Link>
@@ -133,26 +133,26 @@ export default async function ActivitiesPage({ params }: ActivitiesPageProps) {
             <p className={`${label} text-nickel`}>{L("Also mentioned in the CV", "مذكور أيضاً في السيرة")}</p>
           </div>
           <div className="lg:col-span-8 border border-dashed border-temper/70 p-6 sm:p-8">
-            <h2 id="council-title" className={`${display} text-[1.25rem] sm:text-[1.4rem] font-bold leading-snug`}>
+            <h2 id="council-title" className={`${display} text-title font-bold leading-snug`}>
               {L("Scientific Research Council and curriculum development", "مجلس البحث العلمي وتطوير المناهج")}
             </h2>
-            <p className={`mt-3 text-[14.5px] leading-relaxed text-temper-text ${isAr ? "font-kufi" : ""}`}>
+            <p className={`mt-3 text-body leading-relaxed text-temper-text ${isAr ? "font-kufi" : ""}`}>
               {L(
                 "Listed among his leadership tasks; official title and dates awaiting confirmation.",
                 "مذكورة ضمن مهامه القيادية؛ المسمى الرسمي والفترة بانتظار التأكيد."
               )}
             </p>
-            <Link href={`/${locale}/leadership`} className={`${display} ${focus} mt-4 inline-flex items-center gap-2 text-[14.5px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+            <Link href={`/${locale}/leadership`} className={`${display} ${focus} mt-4 inline-flex items-center gap-2 text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
               {dict.nav.leadership} <span aria-hidden>{arrow}</span>
             </Link>
           </div>
         </section>
 
         <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3">
-          <Link href={`/${locale}/awards`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/awards`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.nav.awards} <span aria-hidden>{arrow}</span>
           </Link>
-          <Link href={`/${locale}/cv`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/cv`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.nav.cv} <span aria-hidden>{arrow}</span>
           </Link>
         </div>

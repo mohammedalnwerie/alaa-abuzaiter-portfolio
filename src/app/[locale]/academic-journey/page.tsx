@@ -7,6 +7,7 @@ import { Locale, LocalizedString } from "@/content/types";
 import { educationData, careerData } from "@/content/academic-journey";
 import { awardsData, yearInferredNote } from "@/content/awards";
 import { getDictionary } from "@/content/translations";
+import { NOW } from "@/lib/now";
 import type { Metadata } from "next";
 
 // V6 "Dark Technical" — academic journey (docs/DESIGN_PROMPT_V6.md): map + one timeline per place.
@@ -23,7 +24,6 @@ interface JourneyPageProps {
   params: Promise<{ locale: string }>;
 }
 
-const NOW = 2026 + 10 / 12; // document date: November 2026
 
 // Year-only periods ("2013 – 2016") are drawn as whole years.
 function parsePeriod(period: string) {
@@ -125,8 +125,8 @@ export default async function JourneyPage({ params }: JourneyPageProps) {
 
   const display = isAr ? "font-kufi" : "font-archivo";
   const label = isAr
-    ? "font-kufi text-[13px] font-medium"
-    : "font-plexmono text-[12.5px] font-medium tracking-[0.01em]";
+    ? "font-kufi text-note font-medium"
+    : "font-plexmono text-note font-medium tracking-[0.01em]";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
   const localPeriod = (p: string) => p.replace(/Currently|Now/i, isAr ? "حتى الآن" : "present");
@@ -230,7 +230,7 @@ export default async function JourneyPage({ params }: JourneyPageProps) {
 
       {/* ================= Legend ================= */}
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8 pt-6">
-        <ul className={`flex flex-wrap gap-x-5 gap-y-2 text-[12.5px] text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>
+        <ul className={`flex flex-wrap gap-x-5 gap-y-2 text-note text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>
           <li className="inline-flex items-center gap-2"><span aria-hidden className="h-[11px] w-[11px] rounded-full bg-temper" />{L("Current role", "المنصب الحالي")}</li>
           <li className="inline-flex items-center gap-2"><span aria-hidden className="h-[11px] w-[11px] rounded-full bg-anneal" />{L("Appointment or research post", "تعيين أو عمل بحثي")}</li>
           <li className="inline-flex items-center gap-2"><span aria-hidden className="h-[11px] w-[11px] rounded-full bg-vellum ring-2 ring-inset ring-anneal" />{L("Degree", "درجة علمية")}</li>
@@ -252,16 +252,16 @@ export default async function JourneyPage({ params }: JourneyPageProps) {
             {/* Chapter head */}
             <div className="lg:border-e lg:border-ink/10 lg:pe-8">
               <div className="lg:sticky lg:top-28">
-                <p className="font-plexmono text-[12px] text-temper-text">
+                <p className="font-plexmono text-note text-temper-text">
                   {String(ci + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}
                 </p>
-                <h2 id={`${c.id}-title`} className={`${display} mt-3 text-[1.6rem] font-bold leading-tight text-ink sm:text-[1.9rem]`}>
+                <h2 id={`${c.id}-title`} className={`${display} mt-3 text-head font-bold leading-tight text-ink`}>
                   {c.place[locale]}
                 </h2>
-                <p className="mt-2 font-plexmono text-[13px] text-nickel">
+                <p className="mt-2 font-plexmono text-note text-nickel">
                   {c.years[locale]}
                 </p>
-                <p className={`mt-1 text-[13px] text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>
+                <p className={`mt-1 text-note text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>
                   {isAr ? `${c.items.length} بنود` : `${c.items.length} entries`}
                 </p>
 
@@ -271,16 +271,16 @@ export default async function JourneyPage({ params }: JourneyPageProps) {
                     <ul className="mt-3 space-y-3">
                       {c.honours.map((a) => (
                         <li key={a.id} className="grid grid-cols-[3.25rem_1fr] gap-3">
-                          <span className="pt-0.5 font-plexmono text-[12.5px] text-temper-text">{a.year}{a.yearInferred ? "*" : ""}</span>
+                          <span className="pt-0.5 font-plexmono text-note text-temper-text">{a.year}{a.yearInferred ? "*" : ""}</span>
                           <span>
-                            <span className={`${display} block text-[14px] font-semibold leading-snug text-ink`}>{a.title[locale]}</span>
-                            <span className="block text-[12.5px] leading-relaxed text-nickel">{a.organization[locale]}</span>
+                            <span className={`${display} block text-note font-semibold leading-snug text-ink`}>{a.title[locale]}</span>
+                            <span className="block text-note leading-relaxed text-nickel">{a.organization[locale]}</span>
                           </span>
                         </li>
                       ))}
                     </ul>
                     {c.honours.some((a) => a.yearInferred) && (
-                      <p className={`mt-3 text-[12px] text-nickel ${isAr ? "font-kufi" : ""}`}>{yearInferredNote[locale]}</p>
+                      <p className={`mt-3 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>{yearInferredNote[locale]}</p>
                     )}
                   </div>
                 )}
@@ -293,16 +293,16 @@ export default async function JourneyPage({ params }: JourneyPageProps) {
                 <li key={e.id} className="relative pb-7 ps-7 last:pb-1">
                   <span aria-hidden className={`absolute -start-[6px] top-[5px] h-[11px] w-[11px] rounded-full ${nodeClass(e)}`} />
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="font-plexmono text-[12.5px] text-nickel">{e.period}</span>
-                    <span className={`border px-1.5 py-0.5 text-[11.5px] ${isAr ? "font-kufi" : "font-plexmono"} ${e.current ? "border-temper/50 text-temper-text" : "border-ink/15 text-nickel"}`}>
+                    <span className="font-plexmono text-note text-nickel">{e.period}</span>
+                    <span className={`border px-1.5 py-0.5 text-note ${isAr ? "font-kufi" : "font-plexmono"} ${e.current ? "border-temper/50 text-temper-text" : "border-ink/15 text-nickel"}`}>
                       {e.current ? L("Current role", "المنصب الحالي") : KIND_LABEL[e.kind][locale]}
                     </span>
                   </p>
-                  <h3 className={`${display} mt-2 text-[1.05rem] font-semibold leading-snug text-ink sm:text-[1.12rem]`}>{e.title}</h3>
-                  <p className="mt-0.5 text-[14px] text-nickel">{e.place}</p>
-                  {e.grade && <p className={`mt-1.5 text-[13px] text-temper-text ${isAr ? "font-kufi" : "font-plexmono"}`}>{e.grade}</p>}
+                  <h3 className={`${display} mt-2 text-lead font-semibold leading-snug text-ink`}>{e.title}</h3>
+                  <p className="mt-0.5 text-note text-nickel">{e.place}</p>
+                  {e.grade && <p className={`mt-1.5 text-note text-temper-text ${isAr ? "font-kufi" : "font-plexmono"}`}>{e.grade}</p>}
                   {e.unconfirmed && (
-                    <p className={`mt-3 inline-block border border-dashed border-temper/70 px-3 py-1.5 text-[12.5px] text-temper-text ${isAr ? "font-kufi" : ""}`}>
+                    <p className={`mt-3 inline-block border border-dashed border-temper/70 px-3 py-1.5 text-note text-temper-text ${isAr ? "font-kufi" : ""}`}>
                       {e.note ?? L("Listed as ongoing in the CV; current status awaiting confirmation", "مسجل كتعيين مستمر في السيرة؛ الاستمرارية الحالية بانتظار التأكيد")}
                     </p>
                   )}
@@ -313,10 +313,10 @@ export default async function JourneyPage({ params }: JourneyPageProps) {
         ))}
 
         <div className="flex flex-wrap gap-x-8 gap-y-3 pt-8">
-          <Link href={`/${locale}/leadership`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/leadership`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.common.viewLeadership} <span aria-hidden>{arrow}</span>
           </Link>
-          <Link href={`/${locale}/cv`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/cv`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.nav.cv} <span aria-hidden>{arrow}</span>
           </Link>
         </div>

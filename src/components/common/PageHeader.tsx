@@ -24,16 +24,16 @@ export function PageHeader({
     <header className="border-b border-ink/10">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-end gap-x-12 gap-y-8 px-4 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-16 lg:grid-cols-12">
         <div className={aside ? "lg:col-span-7" : "lg:col-span-9"}>
-          <p className="hero-in flex items-center gap-2 font-plexmono text-[12.5px] text-temper-text" dir="ltr" style={{ justifyContent: isAr ? "flex-end" : "flex-start" }}>
+          <p className="hero-in flex items-center gap-2 font-plexmono text-note text-temper-text" dir="ltr" style={{ justifyContent: isAr ? "flex-end" : "flex-start" }}>
             <span className="text-nickel">~/</span>
             {path}
             <span aria-hidden className="ms-1 inline-block h-[13px] w-[7px] animate-pulse bg-temper/80" />
           </p>
-          <h1 className={`${display} hero-in mt-4 text-[2rem] font-bold leading-[1.12] tracking-[-0.02em] text-ink sm:text-[2.7rem] rtl:tracking-normal rtl:leading-[1.4]`} style={{ ["--d" as string]: "70ms" }}>
+          <h1 className={`${display} hero-in mt-4 text-head font-bold leading-[1.12] tracking-[-0.02em] text-ink rtl:tracking-normal rtl:leading-[1.4]`} style={{ ["--d" as string]: "70ms" }}>
             {title}
           </h1>
           {lede && (
-            <p className={`${text} hero-in mt-4 max-w-[42rem] text-[15.5px] leading-[1.7] text-nickel sm:text-[16.5px]`} style={{ ["--d" as string]: "140ms" }}>
+            <p className={`${text} hero-in mt-4 max-w-[42rem] text-body leading-[1.7] text-nickel`} style={{ ["--d" as string]: "140ms" }}>
               {lede}
             </p>
           )}

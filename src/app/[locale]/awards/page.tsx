@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Locale } from "@/content/types";
 import { awardsData } from "@/content/awards";
 import { getDictionary } from "@/content/translations";
+import { NOW } from "@/lib/now";
 import type { Metadata } from "next";
 
 // V6 "Dark Technical" — awards (docs/DESIGN_DIRECTION.md).
@@ -23,7 +24,7 @@ interface AwardsPageProps {
 // Career chapters (same as the Academic Journey page), used as context bands.
 const BANDS = [
   { id: "johor-2011", from: 2011, to: 2016 + 7 / 12, label: { en: "Johor, Malaysia — master's & PhD", ar: "جوهور، ماليزيا — الماجستير والدكتوراه" } },
-  { id: "gaza-2017", from: 2017, to: 2026 + 10 / 12, label: { en: "Gaza, Palestine — teaching & leadership", ar: "غزة، فلسطين — التدريس والقيادة" } },
+  { id: "gaza-2017", from: 2017, to: NOW, label: { en: "Gaza, Palestine — teaching & leadership", ar: "غزة، فلسطين — التدريس والقيادة" } },
 ];
 
 export default async function AwardsPage({ params }: AwardsPageProps) {
@@ -36,14 +37,14 @@ export default async function AwardsPage({ params }: AwardsPageProps) {
   const display = isAr ? "font-kufi" : "font-archivo";
   const prose = isAr ? "font-plexarabic" : "font-plexsans";
   const label = isAr
-    ? "font-kufi text-[13px] font-medium"
-    : "font-plexmono text-[12.5px] font-medium tracking-[0.01em]";
+    ? "font-kufi text-note font-medium"
+    : "font-plexmono text-note font-medium tracking-[0.01em]";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
 
   const awards = [...awardsData].sort((a, b) => a.year - b.year);
   const y0 = 2011;
-  const y1 = 2026 + 10 / 12;
+  const y1 = NOW;
   const pct = (v: number) => ((v - y0) / (y1 - y0)) * 100;
   const ticks = [2012, 2014, 2016, 2018, 2020, 2022, 2024, 2026];
   const n = awards.length;
@@ -79,7 +80,7 @@ export default async function AwardsPage({ params }: AwardsPageProps) {
                   className="absolute bottom-0 flex -translate-x-1/2 rtl:translate-x-1/2 flex-col items-center gap-2"
                   style={{ insetInlineStart: `${pct(a.year + 0.5)}%` }}
                 >
-                  <span className={`font-plexmono text-[12px] sm:text-[13px] font-medium ${!!a.yearInferred ? "text-nickel" : "text-temper-text"}`}>
+                  <span className={`font-plexmono text-note font-medium ${!!a.yearInferred ? "text-nickel" : "text-temper-text"}`}>
                     {a.year}
                     {!!a.yearInferred ? "*" : ""}
                   </span>
@@ -96,7 +97,7 @@ export default async function AwardsPage({ params }: AwardsPageProps) {
                   className={`absolute inset-y-0 flex items-center px-3 ${i === 0 ? "bg-anneal-soft" : "bg-anneal/15"}`}
                   style={{ insetInlineStart: `${pct(b.from)}%`, width: `${pct(b.to) - pct(b.from)}%` }}
                 >
-                  <span className={`${display} truncate text-[12px] sm:text-[13.5px] font-semibold text-ink/80`}>{b.label[locale]}</span>
+                  <span className={`${display} truncate text-note font-semibold text-ink/80`}>{b.label[locale]}</span>
                 </span>
               ))}
             </div>
@@ -106,7 +107,7 @@ export default async function AwardsPage({ params }: AwardsPageProps) {
               {ticks.map((y) => (
                 <span
                   key={y}
-                  className="absolute top-2 font-plexmono text-[11px] sm:text-[12px] text-nickel -translate-x-1/2 rtl:translate-x-1/2"
+                  className="absolute top-2 font-plexmono text-note text-nickel -translate-x-1/2 rtl:translate-x-1/2"
                   style={{ insetInlineStart: `${pct(y)}%` }}
                 >
                   <span className="hidden sm:inline">{y}</span>
@@ -116,7 +117,7 @@ export default async function AwardsPage({ params }: AwardsPageProps) {
             </div>
           </div>
 
-          <figcaption className={`mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] text-nickel ${isAr ? "font-kufi" : ""}`}>
+          <figcaption className={`mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>
             <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rotate-45 bg-temper" />{L("Year given in the CV", "السنة كما وردت في السيرة")}</span>
             <span className="inline-flex items-center gap-2"><span className="h-3 w-3 rotate-45 border-2 border-temper" />{L("* Year inferred — the CV gives no date", "* سنة مستنتجة — لا تذكر السيرة تاريخاً")}</span>
             <Link href={`/${locale}/academic-journey`} className={`${display} ${focus} font-semibold text-ink underline decoration-temper decoration-2 underline-offset-[5px]`}>
@@ -135,33 +136,27 @@ export default async function AwardsPage({ params }: AwardsPageProps) {
             return (
               <li key={a.id} className="panel grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-4 p-5 sm:p-8" data-reveal>
                 <div className="lg:col-span-3">
-                  <p className={`font-archivo home-year ${inferred ? "text-ink/25" : "text-temper"}`} style={{ fontSize: "clamp(2.2rem, 4vw, 3rem)" }}>
+                  <p className={`font-archivo home-year ${inferred ? "text-nickel" : "text-temper"}`}>
                     {a.year}
                     {inferred && <span className="text-[0.45em] align-top">*</span>}
                   </p>
                 </div>
                 <div className="lg:col-span-9">
-                  <h2 className={`${display} text-[1.3rem] sm:text-[1.55rem] font-bold leading-snug`}>{a.title[locale]}</h2>
-                  <p className={`${prose} mt-4 text-[1.15rem] sm:text-[1.25rem] leading-[1.6] text-ink/85`}>{a.organization[locale]}</p>
+                  <h2 className={`${display} text-title font-bold leading-snug`}>{a.title[locale]}</h2>
+                  <p className={`${prose} mt-4 text-body leading-[1.6] text-ink/85`}>{a.organization[locale]}</p>
 
-                  <dl className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-3 border-t border-ink/15 pt-6">
+                  <dl className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2 border-t border-ink/15 pt-6">
                     <div>
                       <dt className={`${label} text-nickel`}>{L("Place", "المكان")}</dt>
-                      <dd className={`mt-2 text-[14.5px] text-ink ${isAr ? "font-kufi" : ""}`}>{a.location?.[locale] ?? "—"}</dd>
+                      <dd className={`mt-2 text-body text-ink ${isAr ? "font-kufi" : ""}`}>{a.location?.[locale] ?? "—"}</dd>
                     </div>
                     <div>
                       <dt className={`${label} text-nickel`}>{L("Source", "المصدر")}</dt>
-                      <dd className={`mt-2 text-[14.5px] text-ink ${isAr ? "font-kufi" : ""}`}>
+                      <dd className={`mt-2 text-body text-ink ${isAr ? "font-kufi" : ""}`}>
                         {L("CV 2026", "السيرة الذاتية 2026")}
                         {inferred && (
                           <span className="block text-nickel">{L("Year inferred from the PhD period (2013–2016)", "السنة مستنتجة من فترة الدكتوراه (2013–2016)")}</span>
                         )}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className={`${label} text-nickel`}>{L("Certificate", "الشهادة")}</dt>
-                      <dd className={`mt-2 text-[14.5px] text-ink/70 ${isAr ? "font-kufi" : ""}`}>
-                        <span className="border-b border-dashed border-temper/70">{L("Not yet provided", "لم تُقدَّم بعد")}</span>
                       </dd>
                     </div>
                   </dl>
@@ -172,10 +167,10 @@ export default async function AwardsPage({ params }: AwardsPageProps) {
         </ol>
 
         <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3">
-          <Link href={`/${locale}/activities`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/activities`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.nav.professionalDev} <span aria-hidden>{arrow}</span>
           </Link>
-          <Link href={`/${locale}/cv`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/cv`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.nav.cv} <span aria-hidden>{arrow}</span>
           </Link>
         </div>

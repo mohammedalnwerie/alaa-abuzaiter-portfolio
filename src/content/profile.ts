@@ -9,9 +9,11 @@ export const profileData: ProfileData = {
     ar: "د.م. علاء عبدالله حسن أبو زعيتر",
     en: "Dr. Eng. Alaa A. AbuZaiter",
   },
+  // Promoted officially in December 2026 (confirmed by the site owner, 2026-12-28); this is newer
+  // than CV 2026. Earlier appointments in academic-journey.ts keep the rank held at the time.
   academicRank: {
-    ar: "أستاذ مساعد",
-    en: "Assistant Professor",
+    ar: "أستاذ مشارك",
+    en: "Associate Professor",
   },
   administrativeRole: {
     ar: "عميد كلية هندسة البرمجيات والذكاء الاصطناعي",
@@ -43,8 +45,8 @@ export const profileData: ProfileData = {
   },
   bioFull: [
     {
-      ar: "يشغل الدكتور المهندس علاء أبو زعيتر منصب عميد كلية هندسة البرمجيات والذكاء الاصطناعي بجامعة فلسطين، ويعمل برتبة أستاذ مساعد في الهندسة. يحمل درجة الدكتوراه في الأنظمة الكهروميكانيكية الدقيقة (MEMS) ودرجة الماجستير في هندسة الميكاترونكس والتحكم الآلي من جامعة تكنولوجي ماليزيا (UTM).",
-      en: "Dr. Eng. Alaa A. AbuZaiter serves as Dean of the Faculty of Software Engineering and Artificial Intelligence at the University of Palestine, holding the academic rank of Assistant Professor. He earned his PhD in Micro-Electro-Mechanical Systems (MEMS) and his Master's degree in Mechatronics and Automatic Control from Universiti Teknologi Malaysia (UTM).",
+      ar: "يشغل الدكتور المهندس علاء أبو زعيتر منصب عميد كلية هندسة البرمجيات والذكاء الاصطناعي بجامعة فلسطين، ويعمل برتبة أستاذ مشارك في الهندسة. يحمل درجة الدكتوراه في الأنظمة الكهروميكانيكية الدقيقة (MEMS) ودرجة الماجستير في هندسة الميكاترونكس والتحكم الآلي من جامعة تكنولوجي ماليزيا (UTM).",
+      en: "Dr. Eng. Alaa A. AbuZaiter serves as Dean of the Faculty of Software Engineering and Artificial Intelligence at the University of Palestine, holding the academic rank of Associate Professor. He earned his PhD in Micro-Electro-Mechanical Systems (MEMS) and his Master's degree in Mechatronics and Automatic Control from Universiti Teknologi Malaysia (UTM).",
     },
     {
       ar: "تركز أبحاثه المنشورة على المشغلات الميكروية الذكية، والمناولات الدقيقة ثلاثية الأبعاد، ومنصات تحديد المواقع فائقة الدقة (XYθz Stages)، وميكرومكسرات السوائل اللاسلكية، مع سجل علمي يتضمن 19 عملاً علمياً موثقاً (11 بحثاً في مجلات علمية محكمة، و6 أوراق في وقائع مؤتمرات دولية، وفصلين في كتب أكاديمية).",
@@ -72,7 +74,7 @@ export const profileData: ProfileData = {
     },
     {
       label: { ar: "الرتبة الأكاديمية", en: "Academic Rank" },
-      detail: { ar: "أستاذ مساعد", en: "Assistant Professor" },
+      detail: { ar: "أستاذ مشارك", en: "Associate Professor" },
     },
     {
       label: { ar: "المنصب الإداري", en: "Administrative Role" },

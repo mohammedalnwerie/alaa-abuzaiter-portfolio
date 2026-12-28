@@ -37,7 +37,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
   const isAr = locale === "ar";
   const L = (en: string, ar: string) => (isAr ? ar : en);
   const display = isAr ? "font-kufi" : "font-archivo";
-  const label = isAr ? "font-kufi text-[13px] font-medium" : "font-plexmono text-[12.5px] font-medium tracking-[0.01em]";
+  const label = isAr ? "font-kufi text-note font-medium" : "font-plexmono text-note font-medium tracking-[0.01em]";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-temper";
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -165,7 +165,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={dict.common.searchPlaceholder}
               autoComplete="off"
-              className={`${display} w-full border border-ink/20 bg-vellum/70 py-3 ps-11 pe-10 text-[1.02rem] sm:text-[1.1rem] text-ink placeholder:text-ink/40 transition-colors focus:border-temper focus:outline-none focus:ring-0`}
+              className={`${display} w-full border border-ink/20 bg-vellum/70 py-3 ps-11 pe-10 text-lead text-ink placeholder:text-ink/40 transition-colors focus:border-temper focus:outline-none focus:ring-0`}
             />
             {searchQuery && (
               <button
@@ -195,13 +195,13 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
                   type="button"
                   aria-pressed={on}
                   onClick={() => setSelectedType(f.key)}
-                  className={`${display} ${focus} inline-flex min-h-[44px] items-center gap-2 border px-3.5 text-[14px] font-semibold transition-colors ${
+                  className={`${display} ${focus} inline-flex min-h-[44px] items-center gap-2 border px-3.5 text-note font-semibold transition-colors ${
                     on ? "border-temper bg-temper/10 text-temper-text" : "border-ink/20 text-ink hover:border-ink/50"
                   }`}
                 >
                   {f.key !== "all" && <span aria-hidden className={`rec rec--${f.key}`} />}
                   {f.text}
-                  <span className={`font-plexmono text-[12px] ${on ? "text-temper-text/80" : "text-nickel"}`}>{f.n}</span>
+                  <span className={`font-plexmono text-note ${on ? "text-temper-text/80" : "text-nickel"}`}>{f.n}</span>
                 </button>
               );
             })}
@@ -216,7 +216,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
             {L("By year — select to filter", "حسب السنة — اختر للتصفية")}
           </p>
           {selectedYear !== null && (
-            <button type="button" onClick={() => setSelectedYear(null)} className={`${display} ${focus} text-[13px] font-semibold text-temper-text underline underline-offset-4`}>
+            <button type="button" onClick={() => setSelectedYear(null)} className={`${display} ${focus} text-note font-semibold text-temper-text underline underline-offset-4`}>
               {L(`Show all years`, `عرض كل السنوات`)}
             </button>
           )}
@@ -253,8 +253,8 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
           })}
         </div>
         <div className="grid grid-cols-[repeat(13,minmax(0,1fr))] pt-2" aria-hidden dir="ltr">
-          {stripYears.map((y) => (
-            <span key={y} className={`text-center font-plexmono text-[11px] sm:text-[12px] ${selectedYear === y ? "font-medium text-ink" : "text-nickel"}`}>
+          {stripYears.map((y, i) => (
+            <span key={y} className={`${i % 2 ? "max-sm:invisible" : ""} text-center font-plexmono text-note ${selectedYear === y ? "font-medium text-ink" : "text-nickel"}`}>
               <bdi dir="ltr" className="sm:hidden">’{String(y).slice(2)}</bdi>
               <span className="hidden sm:inline">{y}</span>
             </span>
@@ -266,13 +266,13 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
 
       {/* ---------------- Status ---------------- */}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 pb-2" aria-live="polite">
-        <p className={`text-[13.5px] text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>
+        <p className={`text-note text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>
           {isAr
             ? `عرض ${filtered.length} من أصل ${publications.length} عملاً علمياً موثقاً`
             : `Showing ${filtered.length} of ${publications.length} verified scholarly works`}
         </p>
         {anyFilter && (
-          <button type="button" onClick={clearAll} className={`${display} ${focus} text-[14px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <button type="button" onClick={clearAll} className={`${display} ${focus} text-note font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.common.clearFilters}
           </button>
         )}
@@ -281,11 +281,11 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
       {/* ---------------- Catalogue ---------------- */}
       {filtered.length === 0 ? (
         <div className="panel mt-6 p-8 sm:p-10">
-          <p className={`${display} text-[1.3rem] font-semibold`}>{dict.common.noResults}</p>
-          <p className={`mt-2 text-[15px] text-nickel ${isAr ? "font-kufi" : ""}`}>
+          <p className={`${display} text-title font-semibold`}>{dict.common.noResults}</p>
+          <p className={`mt-2 text-body text-nickel ${isAr ? "font-kufi" : ""}`}>
             {L("Try a shorter term — an author surname, a journal or a year — or clear the filters.", "جرّب كلمة أقصر — اسم مؤلف أو مجلة أو سنة — أو أعد ضبط التصفية.")}
           </p>
-          <button type="button" onClick={clearAll} className={`${display} ${focus} mt-6 inline-flex min-h-[44px] items-center bg-ink px-5 text-[14px] font-semibold text-vellum`}>
+          <button type="button" onClick={clearAll} className={`${display} ${focus} mt-6 inline-flex min-h-[44px] items-center bg-ink px-5 text-note font-semibold text-vellum`}>
             {dict.common.clearFilters}
           </button>
         </div>
@@ -293,9 +293,9 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
         groups.map(({ year, list }) => (
           <section key={year} aria-label={String(year)} className="mt-8">
             <h2 className="flex items-center gap-4">
-              <span className="font-plexmono text-[14px] font-medium text-temper-text">{year}</span>
+              <span className="font-plexmono text-note font-medium text-temper-text">{year}</span>
               <span aria-hidden className="h-px flex-1 bg-ink/10" />
-              <span className={`text-[12.5px] text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>
+              <span className={`text-note text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>
                 {isAr ? (list.length === 1 ? "عمل واحد" : list.length === 2 ? "عملان" : `${list.length} أعمال`) : `${list.length} ${list.length === 1 ? "work" : "works"}`}
               </span>
             </h2>
@@ -311,10 +311,10 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
                         <span className="sr-only"> — {typeNote[pub.type]}</span>
                       </p>
                       <div dir="ltr" lang="en" className="text-left">
-                        <h3 className="mt-3 font-archivo text-[1.08rem] sm:text-[1.2rem] font-semibold leading-[1.35] text-ink">
+                        <h3 className="mt-3 font-archivo text-lead font-semibold leading-[1.35] text-ink">
                           <Highlight text={pub.title} query={searchQuery} />
                         </h3>
-                        <p className="mt-2.5 text-[13.5px] leading-relaxed text-nickel">
+                        <p className="mt-2.5 text-note leading-relaxed text-nickel">
                           {pub.authors.map((a, i) => (
                             <React.Fragment key={a}>
                               {a.includes("AbuZaiter") ? <strong className="font-semibold text-ink">{a}</strong> : <Highlight text={a} query={searchQuery} />}
@@ -322,10 +322,10 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
                             </React.Fragment>
                           ))}
                         </p>
-                        <p className="mt-1.5 font-plexsans italic text-[14.5px] text-ink/80">
+                        <p className="mt-1.5 font-plexsans italic text-body text-ink/80">
                           <Highlight text={pub.sourceName} query={searchQuery} />
                         </p>
-                        <p className="mt-1 font-plexmono text-[12.5px] text-nickel">
+                        <p className="mt-1 font-plexmono text-note text-nickel">
                           {[
                             pub.publisher,
                             pub.volume && pub.volume !== String(pub.year) ? `Vol. ${pub.volume}${pub.issue ? `(${pub.issue})` : ""}` : null,
@@ -338,7 +338,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
                       </div>
 
                       {pub.statusNote && (
-                        <p className={`mt-3 text-[13.5px] text-nickel ${isAr ? "font-kufi" : ""}`}>{pub.statusNote[locale]}</p>
+                        <p className={`mt-3 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>{pub.statusNote[locale]}</p>
                       )}
 
                       {pub.abstract && (
@@ -348,7 +348,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
                             aria-expanded={open}
                             aria-controls={`abs-${pub.id}`}
                             onClick={() => setExpanded((s) => ({ ...s, [pub.id]: !s[pub.id] }))}
-                            className={`${display} ${focus} inline-flex items-center gap-2 text-[14px] font-semibold text-anneal`}
+                            className={`${display} ${focus} inline-flex items-center gap-2 text-note font-semibold text-anneal`}
                           >
                             <svg aria-hidden viewBox="0 0 10 6" className={`h-[6px] w-[10px] transition-transform ${open ? "rotate-180" : ""}`}>
                               <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -358,7 +358,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
                           <p
                             id={`abs-${pub.id}`}
                             hidden={!open}
-                            className={`${isAr ? "font-plexarabic text-[16.5px] leading-[1.9]" : "font-plexsans text-[16px] leading-[1.7]"} mt-3 border-s-2 border-anneal/40 ps-4 text-ink/80`}
+                            className={`${isAr ? "font-plexarabic text-body leading-[1.9]" : "font-plexsans text-body leading-[1.7]"} mt-3 border-s-2 border-anneal/40 ps-4 text-ink/80`}
                           >
                             {pub.abstract[locale]}
                           </p>
@@ -366,7 +366,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
                       )}
                     </div>
 
-                    <div className="md:col-span-3 flex flex-col items-start gap-3 border-t border-ink/10 pt-4 md:border-t-0 md:border-s md:ps-6 md:pt-1 text-[13.5px]">
+                    <div className="md:col-span-3 flex flex-col items-start gap-3 border-t border-ink/10 pt-4 md:border-t-0 md:border-s md:ps-6 md:pt-1 text-note">
                       {pub.doi ? (
                         <a
                           href={`https://doi.org/${pub.doi}`}
@@ -397,7 +397,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
                           lastTrigger.current = e.currentTarget;
                           setCiting(pub);
                         }}
-                        className={`${display} ${focus} mt-1 inline-flex min-h-[40px] items-center border border-ink/25 px-3.5 text-[13.5px] font-semibold text-ink transition-colors hover:border-temper hover:text-temper-text`}
+                        className={`${display} ${focus} mt-1 inline-flex min-h-[40px] items-center border border-ink/25 px-3.5 text-note font-semibold text-ink transition-colors hover:border-temper hover:text-temper-text`}
                       >
                         {dict.publications.copyCitation}
                       </button>
@@ -421,8 +421,8 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
           >
             <div className="flex items-start justify-between gap-6 border-b border-ink/15 pb-5">
               <div className="min-w-0">
-                <h2 id="cite-title" className={`${display} text-[1.25rem] font-bold`}>{dict.publications.citationDrawerTitle}</h2>
-                <p className="mt-1 font-plexsans text-[15px] text-nickel line-clamp-2" dir="ltr" lang="en" style={{ textAlign: isAr ? "right" : "left" }}>
+                <h2 id="cite-title" className={`${display} text-lead font-bold`}>{dict.publications.citationDrawerTitle}</h2>
+                <p className="mt-1 font-plexsans text-body text-nickel line-clamp-2" dir="ltr" lang="en" style={{ textAlign: isAr ? "right" : "left" }}>
                   {citing.title}
                 </p>
               </div>
@@ -442,12 +442,12 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
             {citing.citationApa && (
               <div className="mt-6">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-plexmono text-[13px] font-medium text-nickel">APA 7th Edition</span>
-                  <button type="button" onClick={() => copy(citing.citationApa!, "apa")} className={`${display} ${focus} text-[13.5px] font-semibold text-temper-text underline underline-offset-4`}>
+                  <span className="font-plexmono text-note font-medium text-nickel">APA 7th Edition</span>
+                  <button type="button" onClick={() => copy(citing.citationApa!, "apa")} className={`${display} ${focus} text-note font-semibold text-temper-text underline underline-offset-4`}>
                     {copiedFormat === "apa" ? dict.common.copied : L("Copy APA", "نسخ APA")}
                   </button>
                 </div>
-                <p dir="ltr" lang="en" className="mt-3 select-all border-s-2 border-temper ps-4 text-left font-plexsans text-[15.5px] leading-[1.7] text-ink">
+                <p dir="ltr" lang="en" className="mt-3 select-all border-s-2 border-temper ps-4 text-left font-plexsans text-body leading-[1.7] text-ink">
                   {citing.citationApa}
                 </p>
               </div>
@@ -456,12 +456,12 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
             {citing.citationBibtex && (
               <div className="mt-7">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-plexmono text-[13px] font-medium text-nickel">BibTeX</span>
-                  <button type="button" onClick={() => copy(citing.citationBibtex!, "bibtex")} className={`${display} ${focus} text-[13.5px] font-semibold text-temper-text underline underline-offset-4`}>
+                  <span className="font-plexmono text-note font-medium text-nickel">BibTeX</span>
+                  <button type="button" onClick={() => copy(citing.citationBibtex!, "bibtex")} className={`${display} ${focus} text-note font-semibold text-temper-text underline underline-offset-4`}>
                     {copiedFormat === "bibtex" ? dict.common.copied : L("Copy BibTeX", "نسخ BibTeX")}
                   </button>
                 </div>
-                <pre dir="ltr" className="mt-3 select-all overflow-x-auto border border-ink/10 bg-vellum/80 p-4 text-left font-plexmono text-[12.5px] leading-relaxed text-ink/90">
+                <pre dir="ltr" className="mt-3 select-all overflow-x-auto border border-ink/10 bg-vellum/80 p-4 text-left font-plexmono text-note leading-relaxed text-ink/90">
                   {citing.citationBibtex}
                 </pre>
               </div>

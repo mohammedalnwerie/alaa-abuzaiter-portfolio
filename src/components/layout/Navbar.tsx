@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Locale } from "@/content/types";
 import { getDictionary } from "@/content/translations";
+import { profileData } from "@/content/profile";
 import { HysteresisMark } from "@/components/common/HysteresisMark";
 
 // V4 shell navigation — "Shape Memory" system (docs/DESIGN_DIRECTION.md).
@@ -29,7 +30,7 @@ export function Navbar({ locale, counts }: NavbarProps) {
   const s = SHORT[locale];
   const isAr = locale === "ar";
   const display = isAr ? "font-kufi" : "font-archivo";
-  const label = isAr ? "font-kufi text-[13px]" : "font-plexmono text-[12px] tracking-[0.01em]";
+  const label = isAr ? "font-kufi text-note" : "font-plexmono text-note tracking-[0.01em]";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-temper";
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -129,7 +130,7 @@ export function Navbar({ locale, counts }: NavbarProps) {
   }, [mobileOpen]);
 
   const topLink = (active: boolean) =>
-    `relative inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 text-[14.5px] font-semibold transition-colors ${display} ${focus} ${
+    `relative inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-2 text-body font-semibold transition-colors ${display} ${focus} ${
       active ? "text-ink" : "text-ink/70 hover:text-ink"
     }`;
   const activeBar = (active: boolean) =>
@@ -147,11 +148,13 @@ export function Navbar({ locale, counts }: NavbarProps) {
           <Link href={`/${locale}`} className={`group flex min-w-0 items-center gap-3 ${focus}`}>
             <HysteresisMark className="h-6 w-9 flex-none transition-transform duration-300 group-hover:scale-105" />
             <span className="min-w-0">
-              <span className={`${display} block truncate text-[16px] sm:text-[17px] font-bold leading-tight text-ink`}>
-                {isAr ? "د.م. علاء أبو زعيتر" : "Dr. Eng. Alaa AbuZaiter"}
+              <span className={`${display} block truncate text-body font-bold leading-tight text-ink lg:text-lead`}>
+                <span className="hidden sm:inline">{isAr ? "د.م. " : "Dr. Eng. "}</span>
+                {isAr ? "علاء أبو زعيتر" : "Alaa AbuZaiter"}
               </span>
-              <span className={`${isAr ? "font-kufi text-[12px]" : "font-plexmono text-[11px] tracking-[0.01em]"} block truncate text-nickel`}>
-                {isAr ? "أستاذ مساعد · عميد كلية هندسة البرمجيات والذكاء الاصطناعي" : "Assistant Professor · Dean, SE & AI"}
+              <span className={`${isAr ? "font-kufi text-note" : "font-plexsans text-note"} block truncate text-nickel`}>
+                {profileData.academicRank[locale]}
+                <span className="hidden sm:inline"> · {profileData.affiliationUniversity[locale]}</span>
               </span>
             </span>
           </Link>
@@ -191,7 +194,7 @@ export function Navbar({ locale, counts }: NavbarProps) {
                               <Link
                                 href={it.href}
                                 aria-current={on ? "page" : undefined}
-                                className={`flex items-center justify-between gap-4 px-4 py-2.5 text-[15px] ${display} ${focus} transition-colors hover:bg-vellum-deep ${
+                                className={`flex items-center justify-between gap-4 px-4 py-2.5 text-body ${display} ${focus} transition-colors hover:bg-vellum-deep ${
                                   on ? "text-temper-text font-semibold" : "text-ink"
                                 }`}
                               >
@@ -200,7 +203,7 @@ export function Navbar({ locale, counts }: NavbarProps) {
                                   {it.label}
                                 </span>
                                 {it.meta && (
-                                  <span className={`${/^\d+$/.test(it.meta) ? "font-plexmono text-[12px]" : `${label}`} text-nickel`}>
+                                  <span className={`${/^\d+$/.test(it.meta) ? "font-plexmono text-note" : `${label}`} text-nickel`}>
                                     {it.meta}
                                   </span>
                                 )}
@@ -233,7 +236,7 @@ export function Navbar({ locale, counts }: NavbarProps) {
                   href={switchLocalePath}
                   hrefLang={targetLocale}
                   lang={targetLocale}
-                  className={`${isAr ? "font-archivo" : "font-kufi"} inline-flex items-center border border-ink/25 px-3.5 py-1.5 text-[14px] font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-vellum ${focus}`}
+                  className={`${isAr ? "font-archivo" : "font-kufi"} inline-flex items-center border border-ink/25 px-3.5 py-1.5 text-note font-semibold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-vellum ${focus}`}
                 >
                   {dict.nav.switchLanguage}
                 </Link>
@@ -247,7 +250,7 @@ export function Navbar({ locale, counts }: NavbarProps) {
               href={switchLocalePath}
               hrefLang={targetLocale}
               lang={targetLocale}
-              className={`${isAr ? "font-archivo" : "font-kufi"} inline-flex h-10 items-center border border-ink/25 px-3 text-[13px] font-semibold text-ink ${focus}`}
+              className={`${isAr ? "font-archivo" : "font-kufi"} inline-flex h-10 items-center border border-ink/25 px-3 text-note font-semibold text-ink ${focus}`}
             >
               {isAr ? "EN" : "عربي"}
             </Link>
@@ -256,7 +259,7 @@ export function Navbar({ locale, counts }: NavbarProps) {
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className={`inline-flex h-10 items-center gap-2 bg-ink px-3.5 text-[13px] font-semibold text-vellum ${display} ${focus}`}
+              className={`inline-flex h-10 items-center gap-2 bg-ink px-3.5 text-note font-semibold text-vellum ${display} ${focus}`}
             >
               <span aria-hidden className="relative block h-3 w-4">
                 <span className={`absolute inset-x-0 top-0 h-[2px] bg-current transition-transform ${mobileOpen ? "translate-y-[5px] rotate-45" : ""}`} />
@@ -287,13 +290,13 @@ export function Navbar({ locale, counts }: NavbarProps) {
                         <Link
                           href={it.href}
                           aria-current={on ? "page" : undefined}
-                          className={`flex min-h-[48px] items-center justify-between gap-4 py-2.5 text-[17px] ${display} ${focus} ${
+                          className={`flex min-h-[48px] items-center justify-between gap-4 py-2.5 text-lead ${display} ${focus} ${
                             on ? "font-semibold text-temper-text" : "text-ink"
                           }`}
                         >
                           {it.label}
                           {it.meta && (
-                            <span className={`${/^\d+$/.test(it.meta) ? "font-plexmono text-[13px]" : label} text-nickel`}>{it.meta}</span>
+                            <span className={`${/^\d+$/.test(it.meta) ? "font-plexmono text-note" : label} text-nickel`}>{it.meta}</span>
                           )}
                         </Link>
                       </li>
@@ -307,13 +310,13 @@ export function Navbar({ locale, counts }: NavbarProps) {
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
               href={p("cv")}
-              className={`${display} ${focus} flex min-h-[52px] items-center justify-center border border-ink/30 text-[15px] font-semibold text-ink`}
+              className={`${display} ${focus} flex min-h-[52px] items-center justify-center border border-ink/30 text-body font-semibold text-ink`}
             >
               {dict.nav.cv}
             </Link>
             <Link
               href={p("contact")}
-              className={`${display} ${focus} flex min-h-[52px] items-center justify-center bg-ink text-[15px] font-semibold text-vellum`}
+              className={`${display} ${focus} flex min-h-[52px] items-center justify-center bg-ink text-body font-semibold text-vellum`}
             >
               {dict.nav.contact}
             </Link>

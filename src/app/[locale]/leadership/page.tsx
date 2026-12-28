@@ -6,11 +6,12 @@ import { Locale } from "@/content/types";
 import { leadershipRoles, academicGovernanceNote } from "@/content/leadership";
 import { careerData } from "@/content/academic-journey";
 import { getDictionary } from "@/content/translations";
+import { NOW } from "@/lib/now";
 import type { Metadata } from "next";
 
 // V6 "Dark Technical" — administrative leadership (docs/DESIGN_DIRECTION.md).
 // Only what the CV and CONTENT_AUDIT support: three offices with dates.
-// Responsibilities/outcomes are not invented; the research-council mention stays "awaiting confirmation".
+// Responsibilities/outcomes are not invented (the field stays hidden until documents arrive); the research-council mention stays "awaiting confirmation".
 
 export const metadata: Metadata = {
   title: "Administrative Leadership & University Governance — Dr. Eng. Alaa AbuZaiter",
@@ -21,7 +22,6 @@ interface LeadershipPageProps {
   params: Promise<{ locale: string }>;
 }
 
-const NOW = 2026 + 10 / 12; // document date: November 2026
 
 // "MM/YYYY" → decimal year (start of month); "Currently"/"Now" → NOW
 function point(token: string, isEnd: boolean) {
@@ -59,8 +59,8 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
   const display = isAr ? "font-kufi" : "font-archivo";
   const prose = isAr ? "font-plexarabic" : "font-plexsans";
   const label = isAr
-    ? "font-kufi text-[13px] font-medium"
-    : "font-plexmono text-[12.5px] font-medium tracking-[0.01em]";
+    ? "font-kufi text-note font-medium"
+    : "font-plexmono text-note font-medium tracking-[0.01em]";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
   const present = L("present", "حتى الآن");
@@ -125,7 +125,7 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
             <p className={`${label} text-ink`}>
               {L("Administrative tenure, 2017 to now", "مدة المناصب الإدارية من 2017 حتى الآن")}
             </p>
-            <p className="font-plexmono text-[12.5px] text-nickel">
+            <p className="font-plexmono text-note text-nickel">
               {L("Total", "المجموع")}: {durationText(totalAdmin, isAr)}
             </p>
           </div>
@@ -135,7 +135,7 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
             {offices.map((o) => (
               <span
                 key={o.id}
-                className={`absolute bottom-2 pe-2 ${display} text-[13px] font-semibold leading-tight ${o.isCurrent ? "text-temper-text" : "text-ink"}`}
+                className={`absolute bottom-2 pe-2 ${display} text-note font-semibold leading-tight ${o.isCurrent ? "text-temper-text" : "text-ink"}`}
                 style={{ insetInlineStart: `${pct(o.start)}%`, maxWidth: `${Math.max(pct(o.end) - pct(o.start), 16)}%` }}
               >
                 {o.title[locale].replace(/^(Dean of the |Dean, )/, isAr ? "" : "Dean, ")}
@@ -165,7 +165,7 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
             {ticks.map((y) => (
               <span
                 key={y}
-                className="absolute top-2 font-plexmono text-[11px] sm:text-[12px] text-nickel -translate-x-1/2 rtl:translate-x-1/2"
+                className="absolute top-2 font-plexmono text-note text-nickel -translate-x-1/2 rtl:translate-x-1/2"
                 style={{ insetInlineStart: `${pct(y)}%` }}
               >
                 <span className="hidden sm:inline">{y}</span>
@@ -175,14 +175,14 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
           </div>
 
           <figcaption className="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-3">
-            <span className={`inline-flex items-center gap-2 text-[13.5px] text-nickel ${isAr ? "font-kufi" : ""}`}>
+            <span className={`inline-flex items-center gap-2 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>
               <span className="h-2.5 w-6 flex-none bg-temper" /> {L("Current office", "المنصب الحالي")}
             </span>
-            <span className={`inline-flex items-center gap-2 text-[13.5px] text-nickel ${isAr ? "font-kufi" : ""}`}>
+            <span className={`inline-flex items-center gap-2 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>
               <span className="h-2.5 w-6 flex-none bg-anneal" /> {L("Past office", "منصب سابق")}
             </span>
             {between && (
-              <span className={`inline-flex items-start gap-2 text-[13.5px] text-nickel ${isAr ? "font-kufi" : ""}`}>
+              <span className={`inline-flex items-start gap-2 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>
                 <span className="mt-1 h-2.5 w-6 flex-none jr-between ring-1 ring-inset ring-ink/20" />
                 <span>
                   {L("No administrative office: ", "دون منصب إداري: ")}
@@ -203,40 +203,24 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
               key={o.id}
               className="panel grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-5 p-5 sm:p-8" data-reveal
             >
-              <div className="lg:col-span-4">
-                <p className={`${label} ${o.isCurrent ? "text-temper-text" : "text-nickel"}`}>
-                  {o.isCurrent ? dict.leadership.currentRole : L("Past office", "منصب سابق")}
-                </p>
-                <p className="mt-4 font-plexmono text-[1.35rem] sm:text-[1.6rem] text-ink">{periodText(o)}</p>
-                <p className={`mt-2 text-[14px] text-nickel ${isAr ? "font-kufi" : ""}`}>
-                  {durationText(o.span, isAr)}
-                  {o.isCurrent ? L(" so far", " حتى الآن") : ""}
-                </p>
-              </div>
-
               <div className="lg:col-span-8">
-                <h2 className={`${display} text-[1.35rem] sm:text-[1.6rem] font-bold leading-snug`}>
+                <h2 className={`${display} text-title font-bold leading-snug`}>
                   {o.isCurrent && <span aria-hidden className="me-3 inline-block h-3 w-3 rounded-full bg-temper align-middle" />}
                   {o.title[locale]}
                 </h2>
-                <p className="mt-3 text-[16px] text-nickel">{o.institution[locale]}</p>
+                <p className="mt-2 text-body text-ink/80">{o.institution[locale]}</p>
+                <p className={`mt-4 text-note leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>{o.verifiedSource[locale]}</p>
+              </div>
 
-                <dl className="mt-8 grid gap-x-10 gap-y-5 sm:grid-cols-2 border-t border-ink/15 pt-6">
-                  <div>
-                    <dt className={`${label} text-nickel`}>{dict.leadership.scopeAndResponsibility}</dt>
-                    <dd className={`mt-2 text-[14.5px] leading-relaxed text-ink/70 ${isAr ? "font-kufi" : ""}`}>
-                      <span className="border-b border-dashed border-ink/30">
-                        {L("Awaiting institutional documentation", "بانتظار التوثيق المؤسسي")}
-                      </span>
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className={`${label} text-nickel`}>{L("Source", "المصدر")}</dt>
-                    <dd className={`mt-2 text-[14.5px] leading-relaxed text-ink/80 ${isAr ? "font-kufi" : ""}`}>
-                      {o.verifiedSource[locale]}
-                    </dd>
-                  </div>
-                </dl>
+              <div className="lg:col-span-4 lg:border-s lg:border-ink/10 lg:ps-8">
+                <p className={`${label} ${o.isCurrent ? "text-temper-text" : "text-nickel"}`}>
+                  {o.isCurrent ? dict.leadership.currentRole : L("Past office", "منصب سابق")}
+                </p>
+                <p className="mt-2 font-plexmono text-body text-ink">{periodText(o)}</p>
+                <p className={`mt-1 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>
+                  {durationText(o.span, isAr)}
+                  {o.isCurrent ? L(" so far", " حتى الآن") : ""}
+                </p>
               </div>
             </li>
           ))}
@@ -248,14 +232,14 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
             <p className={`${label} text-nickel`}>{dict.leadership.governanceCouncil}</p>
           </div>
           <div className="lg:col-span-8 border border-dashed border-temper/70 p-6 sm:p-8">
-            <h2 id="governance-title" className={`${display} text-[1.25rem] sm:text-[1.4rem] font-bold leading-snug`}>
+            <h2 id="governance-title" className={`${display} text-title font-bold leading-snug`}>
               {L(
                 "Scientific Research Council and curriculum development",
                 "مجلس البحث العلمي وتطوير المناهج"
               )}
             </h2>
-            <p className={`${prose} mt-3 text-[1.05rem] leading-[1.7] text-ink/80`}>{academicGovernanceNote[locale]}</p>
-            <p className={`mt-4 text-[13.5px] text-temper-text ${isAr ? "font-kufi" : ""}`}>
+            <p className={`${prose} mt-3 text-body leading-[1.7] text-ink/80`}>{academicGovernanceNote[locale]}</p>
+            <p className={`mt-4 text-note text-temper-text ${isAr ? "font-kufi" : ""}`}>
               {L(
                 "Mentioned in the CV; official title and dates awaiting confirmation.",
                 "مذكور في السيرة الذاتية؛ المسمى الرسمي والفترة بانتظار التأكيد."
@@ -265,10 +249,10 @@ export default async function LeadershipPage({ params }: LeadershipPageProps) {
         </section>
 
         <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3">
-          <Link href={`/${locale}/academic-journey`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/academic-journey`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {L("Full academic journey", "المسيرة الأكاديمية كاملة")} <span aria-hidden>{arrow}</span>
           </Link>
-          <Link href={`/${locale}/cv`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/cv`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.nav.cv} <span aria-hidden>{arrow}</span>
           </Link>
         </div>

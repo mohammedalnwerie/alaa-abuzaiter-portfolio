@@ -32,10 +32,12 @@ const STEPS = [
   },
 ];
 
-export function JourneyMap({ locale, steps: showSteps = true }: { locale: Locale; steps?: boolean }) {
+// `compact` (home): a smaller map beside three steps that carry only the degrees and the current
+// office. `steps={false}` (journey page): the map alone, since the full timeline follows it.
+export function JourneyMap({ locale, steps: showSteps = true, compact = false }: { locale: Locale; steps?: boolean; compact?: boolean }) {
   const isAr = locale === "ar";
   const display = isAr ? "font-kufi" : "font-archivo";
-  const mono = isAr ? "font-kufi text-[13px]" : "font-plexmono text-[12px] tracking-[0.01em]";
+  const mono = isAr ? "font-kufi text-note" : "font-plexmono text-note tracking-[0.01em]";
 
   const [gx, gy] = PIN_GAZA;
   const [jx, jy] = PIN_JOHOR;
@@ -50,12 +52,13 @@ export function JourneyMap({ locale, steps: showSteps = true }: { locale: Locale
 
   // Crop the empty sea/land above Turkey and below Java so the map stays compact.
   const VB_Y = 4;
-  const VB_H = 37;
+  const VB_H = 42;
   const pct = (v: number, max: number) => `${(v / max) * 100}%`;
   const pctY = (y: number) => `${((y - VB_Y) / VB_H) * 100}%`;
 
   const steps = STEPS.map((s) => ({
     ...s,
+    years: s.years.endsWith("–") ? `${s.years} ${isAr ? "حتى الآن" : "present"}` : s.years,
     rows: [
       ...s.edu
         .map((id) => educationData.find((e) => e.id === id))
@@ -73,14 +76,18 @@ export function JourneyMap({ locale, steps: showSteps = true }: { locale: Locale
         })),
     ],
   }));
+  const headline = (s: (typeof steps)[number]) => {
+    const kept = s.rows.filter((r) => s.edu.includes(r.id) || r.current);
+    return kept.length ? kept : s.rows;
+  };
 
   return (
-    <div className="jm" data-reveal>
+    <div className={compact ? "jm grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]" : "jm"} data-reveal>
       {/* ---------- Map ---------- */}
-      <div className="panel overflow-hidden">
+      <div className="panel self-start overflow-hidden">
         <div className="flex items-center justify-between gap-4 border-b border-ink/10 px-4 sm:px-5 py-3">
           <span className={`${mono} text-nickel`}>{isAr ? "خريطة المسار" : "route.map"}</span>
-          <span className="font-plexmono text-[11.5px] text-nickel" dir="ltr">
+          <span className="font-plexmono text-note text-nickel" dir="ltr">
             31.50°N 34.47°E <span className="text-temper">→</span> 1.49°N 103.74°E
           </span>
         </div>
@@ -120,7 +127,7 @@ export function JourneyMap({ locale, steps: showSteps = true }: { locale: Locale
                 ["--d" as string]: l.d,
               }}
             >
-              <span className={`inline-flex items-center gap-2 border border-temper/50 bg-vellum/90 px-2 py-1 text-[12px] sm:text-[13px] font-semibold text-ink ${display}`} dir={isAr ? "rtl" : "ltr"}>
+              <span className={`inline-flex items-center gap-2 border border-temper/50 bg-vellum/90 px-2 py-1 text-note font-semibold text-ink ${display}`} dir={isAr ? "rtl" : "ltr"}>
                 <span className="font-plexmono text-temper-text">{l.n}</span>
                 {l.label}
               </span>
@@ -130,28 +137,46 @@ export function JourneyMap({ locale, steps: showSteps = true }: { locale: Locale
       </div>
 
       {/* ---------- Steps ---------- */}
-      {showSteps && (
+      {compact && (
+        <ol className="flex flex-col gap-3">
+          {steps.map((s) => (
+            <li key={s.id} className="panel flex flex-1 flex-col justify-center p-4 sm:p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className={`${display} text-lead font-bold leading-snug text-ink`}>{s.place[locale]}</h3>
+                <span className="font-plexmono text-note text-nickel" dir={isAr ? "rtl" : "ltr"}>{s.years}</span>
+              </div>
+              <ul className="mt-2 space-y-1">
+                {headline(s).map((r) => (
+                  <li key={r.id} className={`${isAr ? "font-plexarabic" : "font-plexsans"} text-body leading-snug text-ink/80`}>{r.title}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {showSteps && !compact && (
       <ol className="mt-4 grid grid-cols-1 items-start gap-4 md:grid-cols-3">
         {steps.map((s, i) => (
           <li key={s.id} className="panel p-5 sm:p-6" data-reveal style={{ ["--rd" as string]: `${i * 90}ms` }}>
             <div className="flex items-baseline justify-between gap-3">
-              <span className="font-plexmono text-[12px] text-temper-text">
+              <span className="font-plexmono text-note text-temper-text">
                 {String(i + 1).padStart(2, "0")} · {i === 1 ? "B" : "A"}
               </span>
-              <span className="font-plexmono text-[12px] text-nickel" dir="ltr">{s.years}</span>
+              <span className="font-plexmono text-note text-nickel" dir={isAr ? "rtl" : "ltr"}>{s.years}</span>
             </div>
-            <h3 className={`${display} mt-3 text-[1.25rem] font-bold leading-snug text-ink`}>{s.place[locale]}</h3>
+            <h3 className={`${display} mt-3 text-lead font-bold leading-snug text-ink`}>{s.place[locale]}</h3>
             <ul className="mt-4 space-y-3 border-t border-ink/10 pt-4">
               {s.rows.map((r) => (
                 <li key={r.id}>
-                  <p className="font-plexmono text-[11.5px] text-nickel" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
+                  <p className="font-plexmono text-note text-nickel" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
                     {r.period}
                   </p>
-                  <p className={`${display} mt-0.5 text-[14.5px] font-semibold leading-snug text-ink`}>
+                  <p className={`${display} mt-0.5 text-body font-semibold leading-snug text-ink`}>
                     {r.current && <span aria-hidden className="pulse-dot me-2 align-middle" />}
                     {r.title}
                   </p>
-                  <p className="text-[13px] leading-snug text-nickel">{r.where}</p>
+                  <p className="text-note leading-snug text-nickel">{r.where}</p>
                 </li>
               ))}
             </ul>

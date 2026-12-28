@@ -39,7 +39,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   const display = isAr ? "font-kufi" : "font-archivo";
   const text = isAr ? "font-plexarabic" : "font-plexsans";
-  const mono = isAr ? "font-kufi text-[13px] font-medium" : "font-plexmono text-[12.5px] font-medium";
+  const mono = isAr ? "font-kufi text-note font-medium" : "font-plexmono text-note font-medium";
   const arrow = isAr ? "←" : "→";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const nudge = "transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1";
@@ -52,13 +52,6 @@ export default async function HomePage({ params }: HomePageProps) {
   };
   const featured = FEATURED_IDS.map((id) => pubs.find((p) => p.id === id)).filter((p): p is Publication => Boolean(p));
 
-  const facts = [
-    { k: L("Position", "المنصب"), v: profileData.administrativeRole[locale], current: true },
-    { k: L("Rank", "الرتبة"), v: profileData.academicRank[locale] },
-    { k: L("PhD", "الدكتوراه"), v: L("MEMS — Universiti Teknologi Malaysia, 2016", "MEMS — جامعة تكنولوجي ماليزيا، 2016") },
-    { k: L("Based in", "المقر"), v: `${profileData.affiliationUniversity[locale]}${isAr ? "، " : ", "}${profileData.location[locale]}` },
-  ];
-
   const metrics = [
     { n: count.total, k: L("Published works", "عملاً منشوراً"), href: "/publications" },
     { n: count.journal, k: L("Journal articles", "بحثاً في مجلات"), href: "/publications" },
@@ -69,13 +62,13 @@ export default async function HomePage({ params }: HomePageProps) {
   const Head = ({ path, title, link }: { path: string; title: string; link?: { href: string; label: string } }) => (
     <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3" data-reveal>
       <div>
-        <p className="font-plexmono text-[12.5px] text-temper-text" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
+        <p className="font-plexmono text-note text-temper-text" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
           {path}
         </p>
         <h2 className={`${display} home-h3 mt-2 font-bold text-ink`}>{title}</h2>
       </div>
       {link && (
-        <Link href={link.href} className={`${display} group inline-flex items-center gap-2 text-[14.5px] font-semibold text-ink/80 hover:text-temper-text ${focus}`}>
+        <Link href={link.href} className={`${display} group inline-flex items-center gap-2 text-body font-semibold text-ink/80 hover:text-temper-text ${focus}`}>
           {link.label} <span aria-hidden className={nudge}>{arrow}</span>
         </Link>
       )}
@@ -88,23 +81,27 @@ export default async function HomePage({ params }: HomePageProps) {
       <div aria-hidden className="scroll-progress" />
 
       {/* ============================ HERO ============================ */}
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 pt-10 sm:pt-16 pb-16 sm:pb-20">
+      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 pt-10 sm:pt-16 pb-12 sm:pb-16">
         <div className="grid grid-cols-1 items-center gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div>
-            <p className={`hero-in inline-flex items-center gap-3 border border-ink/15 bg-vellum-deep/80 px-3 py-1.5 ${mono} text-ink/80`} style={{ ["--d" as string]: "0ms" }}>
-              <span aria-hidden className="pulse-dot" />
-              {L("Dean · University of Palestine", "عميد · جامعة فلسطين")}
-            </p>
-
-            <h1 className="hero-in mt-7" style={{ ["--d" as string]: "80ms" }}>
-              <span className={`${display} block text-[1.05rem] sm:text-xl font-medium text-nickel`}>{isAr ? "د.م." : "Dr. Eng."}</span>
+            <h1 className="hero-in" style={{ ["--d" as string]: "80ms" }}>
+              <span className={`${display} block text-title font-medium text-nickel`}>{isAr ? "د.م." : "Dr. Eng."}</span>
               <span className={`${display} home-name mt-2 block text-ink`}>{isAr ? "علاء أبو زعيتر" : "Alaa A. AbuZaiter"}</span>
             </h1>
 
-            <p className={`${text} hero-in mt-6 max-w-[38rem] text-[1.05rem] sm:text-[1.15rem] leading-[1.7] text-ink/75`} style={{ ["--d" as string]: "180ms" }}>
+            {/* Rank and office: the two facts a visitor needs first */}
+            <div className="hero-in mt-5 border-s-2 border-temper ps-4 sm:ps-5" style={{ ["--d" as string]: "130ms" }}>
+              <p className={`${display} text-title font-bold leading-snug text-temper-text`}>{profileData.academicRank[locale]}</p>
+              <p className={`${display} mt-1 text-lead font-semibold leading-snug text-ink`}>{profileData.administrativeRole[locale]}</p>
+              <p className={`${text} mt-1.5 text-body text-nickel`}>
+                {profileData.affiliationUniversity[locale]}{isAr ? "، " : ", "}{profileData.location[locale]}
+              </p>
+            </div>
+
+            <p className={`${text} hero-in mt-6 max-w-[38rem] text-body leading-[1.7] text-ink/75`} style={{ ["--d" as string]: "180ms" }}>
               {L(
-                "Engineer and researcher in MEMS, shape-memory-alloy microactuators, microrobotics and control.",
-                "مهندس وباحث في الأنظمة الكهروميكانيكية الدقيقة (MEMS) ومشغلات سبائك الذاكرة الشكلية والروبوتات الدقيقة والتحكم."
+                "Engineer and researcher in MEMS, shape-memory-alloy microactuators, microrobotics and control. PhD in MEMS, Universiti Teknologi Malaysia, 2016.",
+                "مهندس وباحث في الأنظمة الكهروميكانيكية الدقيقة (MEMS) ومشغلات سبائك الذاكرة الشكلية والروبوتات الدقيقة والتحكم. دكتوراه في MEMS من جامعة تكنولوجي ماليزيا، 2016."
               )}
             </p>
 
@@ -120,18 +117,18 @@ export default async function HomePage({ params }: HomePageProps) {
             <div className="hero-in mt-9 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "340ms" }}>
               <Link
                 href={`/${locale}/publications`}
-                className={`${display} group inline-flex items-center gap-3 bg-temper px-6 py-3.5 text-[15px] font-semibold text-vellum transition-colors hover:bg-temper-light active:translate-y-px ${focus}`}
+                className={`${display} group inline-flex items-center gap-3 bg-temper px-6 py-3.5 text-body font-semibold text-vellum transition-colors hover:bg-temper-light active:translate-y-px ${focus}`}
               >
                 {L("Publications", "المنشورات")}
                 <span aria-hidden className={nudge}>{arrow}</span>
               </Link>
               <Link
                 href={`/${locale}/cv`}
-                className={`${display} inline-flex items-center gap-3 border border-ink/25 px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink/60 hover:bg-ink/5 active:translate-y-px ${focus}`}
+                className={`${display} inline-flex items-center gap-3 border border-ink/25 px-6 py-3.5 text-body font-semibold text-ink transition-colors hover:border-ink/60 hover:bg-ink/5 active:translate-y-px ${focus}`}
               >
                 {dict.common.downloadCv}
               </Link>
-              <Link href={`/${locale}/contact`} className={`${display} px-3 py-3 text-[15px] font-medium text-nickel transition-colors hover:text-ink ${focus}`}>
+              <Link href={`/${locale}/contact`} className={`${display} px-3 py-3 text-body font-medium text-nickel transition-colors hover:text-ink ${focus}`}>
                 {L("Contact", "تواصل")}
               </Link>
             </div>
@@ -152,25 +149,9 @@ export default async function HomePage({ params }: HomePageProps) {
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-vellum/70 to-transparent" />
               </div>
             </div>
-            <figcaption className="mt-4 hidden items-center justify-between gap-3 font-plexmono sm:flex text-[11.5px] text-nickel" dir="ltr">
-              <span>{L("Dr. Eng. Alaa A. AbuZaiter", "د.م. علاء أبو زعيتر")}</span>
-              <span>{L("University of Palestine", "جامعة فلسطين")}</span>
-            </figcaption>
           </figure>
         </div>
 
-        {/* Quick facts */}
-        <dl className="mt-14 grid grid-cols-1 gap-px overflow-hidden border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
-          {facts.map((f) => (
-            <div key={f.k} className="bg-vellum-deep px-5 py-5">
-              <dt className={`${mono} text-nickel`}>{f.k}</dt>
-              <dd className={`${display} mt-2 text-[15px] font-semibold leading-snug text-ink`}>
-                {f.current && <span aria-hidden className="pulse-dot me-2 align-middle" />}
-                {f.v}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       {/* ============================ FIGURES ============================ */}
@@ -179,7 +160,7 @@ export default async function HomePage({ params }: HomePageProps) {
           {metrics.map((m, i) => (
             <li key={m.k} data-reveal style={{ ["--rd" as string]: `${i * 70}ms` }}>
               <Link href={`/${locale}${m.href}`} className={`panel group flex h-full flex-col justify-between gap-6 p-5 sm:p-6 ${focus}`}>
-                <span className="font-archivo text-[2.6rem] sm:text-[3.2rem] font-bold leading-none tracking-[-0.03em] text-ink">
+                <span className="font-archivo text-head font-bold leading-none tracking-[-0.03em] text-ink">
                   <CountUp to={m.n} />
                 </span>
                 <span className={`flex items-center justify-between gap-2 ${mono} text-nickel group-hover:text-temper-text`}>
@@ -200,7 +181,7 @@ export default async function HomePage({ params }: HomePageProps) {
           link={{ href: `/${locale}/academic-journey`, label: L("Full journey", "المسيرة كاملة") }}
         />
         <div className="mt-8">
-          <JourneyMap locale={locale} />
+          <JourneyMap locale={locale} compact />
         </div>
       </section>
 
@@ -214,25 +195,25 @@ export default async function HomePage({ params }: HomePageProps) {
         <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
           {featured.map((pub, i) => (
             <li key={pub.id} className="panel flex flex-col p-5 sm:p-6" data-reveal style={{ ["--rd" as string]: `${i * 80}ms` }} dir="ltr" lang="en">
-              <div className="flex items-center justify-between gap-3 font-plexmono text-[12px]">
+              <div className="flex items-center justify-between gap-3 font-plexmono text-note">
                 <span className="text-temper-text">{pub.year}</span>
                 <span className="text-nickel">Journal article</span>
               </div>
-              <h3 className="mt-4 font-archivo text-[1.08rem] font-semibold leading-snug text-ink">{pub.title}</h3>
-              <p className="mt-3 font-plexmono text-[12px] leading-relaxed text-nickel">{pub.sourceName}</p>
+              <h3 className="mt-4 font-archivo text-lead font-semibold leading-snug text-ink">{pub.title}</h3>
+              <p className="mt-3 font-plexmono text-note leading-relaxed text-nickel">{pub.sourceName}</p>
               <div className="mt-auto pt-5">
                 {pub.doi ? (
                   <a
                     href={`https://doi.org/${pub.doi}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 font-plexmono text-[12px] text-anneal hover:text-anneal-light ${focus}`}
+                    className={`inline-flex items-center gap-1.5 font-plexmono text-note text-anneal hover:text-anneal-light ${focus}`}
                   >
                     DOI <span aria-hidden>↗</span>
                     <span className="sr-only">{pub.doi} (external link)</span>
                   </a>
                 ) : (
-                  <span className="font-plexmono text-[12px] text-nickel">No DOI listed</span>
+                  <span className="font-plexmono text-note text-nickel">No DOI listed</span>
                 )}
               </div>
             </li>
@@ -244,8 +225,8 @@ export default async function HomePage({ params }: HomePageProps) {
       <section className="mx-auto max-w-[1200px] px-4 sm:px-8 pb-24 sm:pb-28">
         <div className="panel flex flex-col gap-8 p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between" data-reveal>
           <div className="min-w-0">
-            <p className="font-plexmono text-[12.5px] text-temper-text" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>~/contact</p>
-            <p className={`${display} mt-2 text-[1.2rem] font-semibold text-ink`}>
+            <p className="font-plexmono text-note text-temper-text" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>~/contact</p>
+            <p className={`${display} mt-2 text-lead font-semibold text-ink`}>
               {L("Research collaboration and academic correspondence", "للتعاون البحثي والمراسلات الأكاديمية")}
             </p>
             <a
@@ -258,7 +239,7 @@ export default async function HomePage({ params }: HomePageProps) {
           </div>
           <Link
             href={`/${locale}/contact`}
-            className={`${display} group inline-flex shrink-0 items-center gap-3 self-start border border-ink/25 px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:border-ink/60 hover:bg-ink/5 lg:self-auto ${focus}`}
+            className={`${display} group inline-flex shrink-0 items-center gap-3 self-start border border-ink/25 px-6 py-3.5 text-body font-semibold text-ink transition-colors hover:border-ink/60 hover:bg-ink/5 lg:self-auto ${focus}`}
           >
             {L("Contact page", "صفحة التواصل")} <span aria-hidden className={nudge}>{arrow}</span>
           </Link>

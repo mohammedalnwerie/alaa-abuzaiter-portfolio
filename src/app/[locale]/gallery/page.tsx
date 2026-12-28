@@ -56,7 +56,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
 
   const display = isAr ? "font-kufi" : "font-archivo";
   const prose = isAr ? "font-plexarabic" : "font-plexsans";
-  const label = isAr ? "font-kufi text-[13px] font-medium" : "font-plexmono text-[12.5px] font-medium tracking-[0.01em]";
+  const label = isAr ? "font-kufi text-note font-medium" : "font-plexmono text-note font-medium tracking-[0.01em]";
   const years = photos.map((p) => p.date?.slice(0, 4)).filter(Boolean).sort() as string[];
   const range = years.length ? (years[0] === years[years.length - 1] ? years[0] : `${years[0]}–${years[years.length - 1]}`) : "";
 

@@ -62,6 +62,17 @@ const config: Config = {
           subtle: "#EAEFF4",
         },
       },
+      // One type scale for the whole site (values in globals.css, smaller in print).
+      // note: labels, dates, sources · body: text · lead: item titles · title: section and
+      // card titles · head: page titles and key figures · hero: his name only.
+      fontSize: {
+        note: "var(--fs-note)",
+        body: "var(--fs-body)",
+        lead: "var(--fs-lead)",
+        title: "var(--fs-title)",
+        head: "var(--fs-head)",
+        hero: "var(--fs-hero)",
+      },
       fontFamily: {
         // V4 homepage type system
         archivo: ["var(--font-archivo)", "system-ui", "sans-serif"],

@@ -22,6 +22,14 @@
   --c-anneal-light: 170 190 245;
   --c-anneal-soft: 28 40 70;     /* #1C2846 */
   color-scheme: dark;
+
+  /* Type scale: six sizes, nothing below 14px on screen */
+  --fs-note: 0.875rem;
+  --fs-body: 1rem;
+  --fs-lead: clamp(1.125rem, 1.03rem + 0.4vw, 1.25rem);
+  --fs-title: clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem);
+  --fs-head: clamp(1.875rem, 1.45rem + 1.8vw, 3rem);
+  --fs-hero: clamp(2.75rem, 1.7rem + 4.4vw, 5.25rem);
 }
 
 @media print {
@@ -40,6 +48,12 @@
     --c-anneal-light: 157 176 232;
     --c-anneal-soft: 220 226 242;
     color-scheme: light;
+    --fs-note: 12px;
+    --fs-body: 13.5px;
+    --fs-lead: 15px;
+    --fs-title: 17px;
+    --fs-head: 28px;
+    --fs-hero: 34px;
   }
 }
 
@@ -117,7 +131,7 @@ a.panel:hover, .panel--lift:hover { transform: translateY(-2px); }
   transition: fill 0.35s ease, color 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease, filter 0.6s ease; }
 .tool:hover .tool-logo { fill: var(--brand); color: var(--brand); transform: scale(calc(var(--ls, 1) * 1.12)); }
 .tool-mono { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; height: 2.75rem; padding: 0 0.45rem;
-  border: 1.5px solid currentColor; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+  border: 1.5px solid currentColor; font-size: var(--fs-note); font-weight: 600; letter-spacing: 0.04em; }
 .tool-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s ease;
   background: radial-gradient(120px circle at 50% 50%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%); }
 .tool:hover .tool-glow { opacity: 1; }
@@ -144,18 +158,18 @@ a.panel:hover, .panel--lift:hover { transform: translateY(-2px); }
 .tag {
   display: inline-flex; align-items: center; gap: 0.4rem;
   border: 1px solid rgb(var(--c-ink) / 0.16); background: rgb(var(--c-ink) / 0.03);
-  padding: 0.3rem 0.6rem; font-size: 12.5px; line-height: 1.2; color: rgb(var(--c-ink) / 0.85);
+  padding: 0.3rem 0.6rem; font-size: var(--fs-note); line-height: 1.2; color: rgb(var(--c-ink) / 0.85);
 }
 
-/* Type scale */
-.home-name { line-height: 0.95; letter-spacing: -0.025em; font-size: clamp(2.9rem, 7.4vw, 5.6rem); font-variation-settings: "wdth" 100, "wght" 760; }
-[dir="rtl"] .home-name { letter-spacing: 0; line-height: 1.3; font-size: clamp(2.6rem, 6.6vw, 4.8rem); font-variation-settings: "wght" 800; }
-.home-h2 { font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; }
-.home-h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -0.01em; }
+/* Display styles (sizes come from the type scale) */
+.home-name { line-height: 0.95; letter-spacing: -0.025em; font-size: var(--fs-hero); font-variation-settings: "wdth" 100, "wght" 760; }
+[dir="rtl"] .home-name { letter-spacing: 0; line-height: 1.3; font-size: var(--fs-hero); font-variation-settings: "wght" 800; }
+.home-h2 { font-size: var(--fs-head); line-height: 1.08; letter-spacing: -0.02em; }
+.home-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.01em; }
 :where([dir="rtl"]) .home-h2, :where([dir="rtl"]) .home-h3 { letter-spacing: 0; line-height: 1.4; }
-.home-year { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1; font-weight: 700; font-variation-settings: "wdth" 80; }
-.home-email { font-size: clamp(1.4rem, 3.6vw, 2.6rem); font-weight: 600; letter-spacing: -0.01em; font-variation-settings: "wdth" 92; }
-.footer-name { font-size: clamp(2.2rem, 5.5vw, 4.2rem); line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: "wdth" 100, "wght" 760; }
+.home-year { font-size: var(--fs-title); line-height: 1; font-weight: 700; font-variation-settings: "wdth" 80; }
+.home-email { font-size: var(--fs-head); font-weight: 600; letter-spacing: -0.01em; font-variation-settings: "wdth" 92; }
+.footer-name { font-size: var(--fs-title); line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: "wdth" 100, "wght" 760; }
 :where([dir="rtl"]) .footer-name { letter-spacing: 0; line-height: 1.3; font-variation-settings: "wght" 800; }
 
 /* Journey: open-ended entry awaiting confirmation (hatched) */

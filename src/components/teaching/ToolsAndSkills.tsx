@@ -34,20 +34,20 @@ export function ToolsAndSkills({
   const isAr = locale === "ar";
   const L = (en: string, ar: string) => (isAr ? ar : en);
   const display = isAr ? "font-kufi" : "font-archivo";
-  const mono = isAr ? "font-kufi text-[13px] font-medium" : "font-plexmono text-[12.5px] font-medium";
+  const mono = isAr ? "font-kufi text-note font-medium" : "font-plexmono text-note font-medium";
 
   return (
     <section className="mx-auto max-w-[1200px] px-4 py-14 sm:px-8 sm:py-20" aria-labelledby="tools-title">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3" data-reveal>
         <div>
-          <p className="font-plexmono text-[12.5px] text-temper-text" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
+          <p className="font-plexmono text-note text-temper-text" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
             ~/tools
           </p>
           <h2 id="tools-title" className={`${display} home-h3 mt-2 font-bold text-ink`}>
             {L("Tools and skills in the CV", "الأدوات والمهارات في السيرة")}
           </h2>
         </div>
-        <p className={`max-w-md text-[13.5px] leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>{disclaimer}</p>
+        <p className={`max-w-md text-note leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>{disclaimer}</p>
       </div>
 
       <div className="mt-8 grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
@@ -67,7 +67,7 @@ export function ToolsAndSkills({
                   style={{ ["--brand" as string]: hex, ["--rd" as string]: `${i * 55}ms` }}
                   data-reveal
                 >
-                  <span className="font-plexmono text-[11px] text-nickel">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-plexmono text-note text-nickel">{String(i + 1).padStart(2, "0")}</span>
                   <span className="flex flex-1 items-center justify-center">
                     <span className="tool-glow" aria-hidden />
                     {logo ? (
@@ -82,9 +82,9 @@ export function ToolsAndSkills({
                     )}
                   </span>
                   <span className="block">
-                    <span className="block truncate font-plexmono text-[12.5px] font-medium text-ink" dir="ltr" lang="en" style={{ textAlign: isAr ? "right" : "left" }}>{t}</span>
+                    <span className="block truncate font-plexmono text-note font-medium text-ink" dir="ltr" lang="en" style={{ textAlign: isAr ? "right" : "left" }}>{t}</span>
                     {kind && (
-                      <span className={`block truncate text-[11px] text-nickel ${isAr ? "font-kufi text-right" : "font-plexmono"}`} dir={isAr ? "rtl" : "ltr"}>
+                      <span className={`block truncate text-note text-nickel ${isAr ? "font-kufi text-right" : "font-plexmono"}`} dir={isAr ? "rtl" : "ltr"}>
                         {kind[locale]}
                       </span>
                     )}
@@ -115,7 +115,7 @@ export function ToolsAndSkills({
                       </svg>
                     )}
                   </span>
-                  <span className={`${display} text-[14.5px] font-semibold leading-snug text-ink`}>{sp[locale]}</span>
+                  <span className={`${display} text-body font-semibold leading-snug text-ink`}>{sp[locale]}</span>
                 </li>
               );
             })}

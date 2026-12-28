@@ -28,7 +28,7 @@ export function RevealController() {
       const limit = window.innerHeight * 0.92;
       pending.forEach((el) => {
         const r = el.getBoundingClientRect();
-        if (r.top < limit && r.bottom > 0) reveal(el);
+        if (r.top < limit) reveal(el); // includes sections a fast scroll or jump has passed
       });
       if (pending.size === 0) {
         window.removeEventListener("scroll", check);

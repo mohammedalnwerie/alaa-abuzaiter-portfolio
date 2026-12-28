@@ -33,8 +33,8 @@ export default async function SupervisionPage({ params }: SupervisionPageProps) 
   const display = isAr ? "font-kufi" : "font-archivo";
   const prose = isAr ? "font-plexarabic" : "font-plexsans";
   const label = isAr
-    ? "font-kufi text-[13px] font-medium"
-    : "font-plexmono text-[12.5px] font-medium tracking-[0.01em]";
+    ? "font-kufi text-note font-medium"
+    : "font-plexmono text-note font-medium tracking-[0.01em]";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
 
@@ -79,13 +79,13 @@ export default async function SupervisionPage({ params }: SupervisionPageProps) 
         {/* ================= What the CV records ================= */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-6" aria-labelledby="recorded-title">
           <div className="lg:col-span-4">
-            <h2 id="recorded-title" className={`${display} text-[1.3rem] sm:text-[1.5rem] font-bold`}>{L("What the CV records", "ما تسجّله السيرة")}</h2>
+            <h2 id="recorded-title" className={`${display} text-title font-bold`}>{L("What the CV records", "ما تسجّله السيرة")}</h2>
           </div>
           <ol className="panel lg:col-span-8 px-5 sm:px-7 py-2">
             {recorded.map((r) => (
               <li key={r.where} className="grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-x-8 gap-y-1 border-b border-ink/10 py-5 last:border-b-0">
                 <span className={`${label} text-nickel pt-1`}>{r.where}</span>
-                <p className={`${prose} text-[1.15rem] leading-snug text-ink`}>{r.what}</p>
+                <p className={`${prose} text-lead leading-snug text-ink`}>{r.what}</p>
               </li>
             ))}
           </ol>
@@ -95,8 +95,8 @@ export default async function SupervisionPage({ params }: SupervisionPageProps) 
         {chapters.length > 0 && (
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-6" aria-labelledby="chapters-title">
             <div className="lg:col-span-4">
-              <h2 id="chapters-title" className={`${display} text-[1.3rem] sm:text-[1.5rem] font-bold`}>{L("Final-year projects in print", "مشاريع تخرج منشورة")}</h2>
-              <p className={`mt-4 text-[14.5px] leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>
+              <h2 id="chapters-title" className={`${display} text-title font-bold`}>{L("Final-year projects in print", "مشاريع تخرج منشورة")}</h2>
+              <p className={`mt-4 text-body leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>
                 {L(
                   "Two chapters in UTM's volumes of final-year projects, co-authored with the students named. The CV does not state his role in these projects.",
                   "فصلان في مجلدات مشاريع التخرج الصادرة عن جامعة تكنولوجي ماليزيا، بالاشتراك مع الطلبة المذكورين. لا تذكر السيرة دوره في هذه المشاريع."
@@ -106,10 +106,10 @@ export default async function SupervisionPage({ params }: SupervisionPageProps) 
             <ol className="panel lg:col-span-8 px-5 sm:px-7 py-2">
               {chapters.map((c) => (
                 <li key={c.id} className="grid grid-cols-[3.75rem_1fr] gap-4 border-b border-ink/10 py-6 last:border-b-0">
-                  <span className="font-plexmono text-[14px] text-nickel pt-1">{c.year}</span>
+                  <span className="font-plexmono text-note text-nickel pt-1">{c.year}</span>
                   <div dir="ltr" lang="en" className="text-left">
-                    <p className="font-plexsans text-[1.2rem] sm:text-[1.3rem] leading-snug text-ink">{c.title}</p>
-                    <p className="mt-2 text-[14.5px] text-nickel">
+                    <p className="font-plexsans text-title leading-snug text-ink">{c.title}</p>
+                    <p className="mt-2 text-body text-nickel">
                       {c.authors.map((a, i) => (
                         <React.Fragment key={a}>
                           {a.includes("AbuZaiter") ? <strong className="font-semibold text-ink">{a}</strong> : a}
@@ -117,7 +117,7 @@ export default async function SupervisionPage({ params }: SupervisionPageProps) 
                         </React.Fragment>
                       ))}
                     </p>
-                    <p className="mt-1 font-plexsans italic text-[15px] text-ink/80">
+                    <p className="mt-1 font-plexsans italic text-body text-ink/80">
                       {c.sourceName}
                       {c.publisher ? ` · ${c.publisher}` : ""}
                     </p>
@@ -131,8 +131,8 @@ export default async function SupervisionPage({ params }: SupervisionPageProps) 
         {/* ================= Register (empty until confirmed) ================= */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-6" aria-labelledby="register-title">
           <div className="lg:col-span-4">
-            <h2 id="register-title" className={`${display} text-[1.3rem] sm:text-[1.5rem] font-bold`}>{L("Project register", "سجل المشاريع")}</h2>
-            <p className={`mt-4 text-[14.5px] leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>
+            <h2 id="register-title" className={`${display} text-title font-bold`}>{L("Project register", "سجل المشاريع")}</h2>
+            <p className={`mt-4 text-body leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>
               {L(
                 "Each confirmed project will be listed with these details. Student names appear only with their consent.",
                 "سيُدرج كل مشروع مؤكَّد بهذه التفاصيل، ولا تظهر أسماء الطلبة إلا بموافقتهم."
@@ -153,7 +153,7 @@ export default async function SupervisionPage({ params }: SupervisionPageProps) 
               <tbody>
                 <tr>
                   <td colSpan={columns.length} className="border-b border-dashed border-temper/70 py-10 text-center">
-                    <span className={`${display} text-[15px] text-temper-text`}>{L("No projects confirmed yet", "لا مشاريع مؤكدة بعد")}</span>
+                    <span className={`${display} text-body text-temper-text`}>{L("No projects confirmed yet", "لا مشاريع مؤكدة بعد")}</span>
                   </td>
                 </tr>
               </tbody>
@@ -161,7 +161,7 @@ export default async function SupervisionPage({ params }: SupervisionPageProps) 
             {/* mobile: field list */}
             <div className="md:hidden border-t border-ink/20">
               <p className={`${label} border-b border-ink/15 py-3 text-nickel`}>{columns.join(" · ")}</p>
-              <p className={`${display} border-b border-dashed border-temper/70 py-8 text-center text-[15px] text-temper-text`}>
+              <p className={`${display} border-b border-dashed border-temper/70 py-8 text-center text-body text-temper-text`}>
                 {L("No projects confirmed yet", "لا مشاريع مؤكدة بعد")}
               </p>
             </div>
@@ -169,13 +169,13 @@ export default async function SupervisionPage({ params }: SupervisionPageProps) 
         </section>
 
         <div className="flex flex-wrap gap-x-8 gap-y-3">
-          <Link href={`/${locale}/teaching`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/teaching`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.nav.courses} <span aria-hidden>{arrow}</span>
           </Link>
-          <Link href={`/${locale}/contact`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/contact`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {L("Contact about a student project", "التواصل بشأن مشروع طلابي")} <span aria-hidden>{arrow}</span>
           </Link>
-          <Link href={`/${locale}/publications`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/publications`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {dict.nav.publications} <span aria-hidden>{arrow}</span>
           </Link>
         </div>

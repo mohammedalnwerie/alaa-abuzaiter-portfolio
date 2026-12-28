@@ -43,8 +43,8 @@ export default async function ConferencesPage({ params }: ConferencesPageProps) 
   const display = isAr ? "font-kufi" : "font-archivo";
   const prose = isAr ? "font-plexarabic" : "font-plexsans";
   const label = isAr
-    ? "font-kufi text-[13px] font-medium"
-    : "font-plexmono text-[12.5px] font-medium tracking-[0.01em]";
+    ? "font-kufi text-note font-medium"
+    : "font-plexmono text-note font-medium tracking-[0.01em]";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
 
@@ -103,11 +103,11 @@ export default async function ConferencesPage({ params }: ConferencesPageProps) 
               className="panel scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-6 p-5 sm:p-8" data-reveal
             >
               <div className="lg:col-span-4">
-                <p className="font-archivo text-[2.2rem] sm:text-[2.6rem] font-bold leading-none" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
+                <p className="font-archivo text-title font-bold leading-none text-ink/80" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
                   {p.acronym}
-                  <span className="ms-3 font-plexmono text-[1rem] font-normal text-temper-text">{p.year}</span>
+                  <span className="ms-3 font-plexmono text-body font-normal text-temper-text">{p.year}</span>
                 </p>
-                <dl className="mt-6 space-y-3 text-[14px]">
+                <dl className="mt-6 space-y-3 text-note">
                   {p.location && (
                     <div className="grid grid-cols-[6.5rem_1fr] gap-3">
                       <dt className={`${label} text-nickel pt-[2px]`}>{L("Venue", "مكان الانعقاد")}</dt>
@@ -127,8 +127,8 @@ export default async function ConferencesPage({ params }: ConferencesPageProps) 
 
               <div className="lg:col-span-8">
                 <div dir="ltr" lang="en" className="text-left">
-                  <h2 className="font-plexsans text-[1.35rem] sm:text-[1.6rem] leading-[1.3] text-ink">{p.title}</h2>
-                  <p className="mt-3 text-[15px] leading-relaxed text-nickel">
+                  <h2 className="font-archivo text-title font-semibold leading-[1.3] text-ink">{p.title}</h2>
+                  <p className="mt-3 text-body leading-relaxed text-nickel">
                     {p.authors.map((a, i) => (
                       <React.Fragment key={a}>
                         {a.includes("AbuZaiter") ? <strong className="font-semibold text-ink">{a}</strong> : a}
@@ -136,15 +136,15 @@ export default async function ConferencesPage({ params }: ConferencesPageProps) 
                       </React.Fragment>
                     ))}
                   </p>
-                  <p className="mt-2 font-plexsans italic text-[16px] text-ink/85">{p.fullName}</p>
+                  <p className="mt-2 font-plexsans italic text-body text-ink/85">{p.fullName}</p>
                   {p.pages && (
-                    <p className="mt-1 font-plexmono text-[12.5px] text-nickel">
+                    <p className="mt-1 font-plexmono text-note text-nickel">
                       {/[–-]/.test(p.pages) ? `pp. ${p.pages}` : `p. ${p.pages}`}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px]">
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-note">
                   {p.doi ? (
                     <a
                       href={`https://doi.org/${p.doi}`}
@@ -166,10 +166,10 @@ export default async function ConferencesPage({ params }: ConferencesPageProps) 
                   )}
                 </div>
                 {p.statusNote && (
-                  <p className={`mt-4 text-[13.5px] text-nickel ${isAr ? "font-kufi" : ""}`}>{p.statusNote[locale]}</p>
+                  <p className={`mt-4 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>{p.statusNote[locale]}</p>
                 )}
                 {ATTENDED[p.id] && (
-                  <p className={`mt-3 inline-flex flex-wrap items-center gap-2 text-[13.5px] ${isAr ? "font-kufi" : ""}`}>
+                  <p className={`mt-3 inline-flex flex-wrap items-center gap-2 text-note ${isAr ? "font-kufi" : ""}`}>
                     <span className="inline-flex items-center gap-1.5 text-temper-text">
                       <span aria-hidden className="h-2 w-2 rounded-full bg-temper" />
                       {L("Attended — documented by a photograph at the conference", "حضره — موثّق بصورة من المؤتمر")}
@@ -190,10 +190,10 @@ export default async function ConferencesPage({ params }: ConferencesPageProps) 
             <p className={`${label} text-nickel`}>{L("Attendance, talks and committees", "الحضور والمحاضرات واللجان")}</p>
           </div>
           <div className="lg:col-span-8 border border-dashed border-temper/70 p-6 sm:p-8">
-            <h2 id="events-title" className={`${display} text-[1.25rem] sm:text-[1.4rem] font-bold leading-snug`}>
+            <h2 id="events-title" className={`${display} text-title font-bold leading-snug`}>
               {L("Not yet documented", "لم تُوثّق بعد")}
             </h2>
-            <p className={`${prose} mt-3 text-[1.05rem] leading-[1.7] text-ink/80`}>
+            <p className={`${prose} mt-3 text-body leading-[1.7] text-ink/80`}>
               {L(
                 "His attendance at ISMS 2014 is documented by a photograph (above). For the other papers, the CV does not state whether he attended, presented, chaired a session or served on a committee; those roles will be added once confirmed with supporting documents.",
                 "حضوره مؤتمر ISMS 2014 موثّق بصورة (بالأعلى). أما باقي الأوراق فلا تبيّن السيرة الذاتية الحضور أو الإلقاء أو رئاسة الجلسات أو عضوية اللجان، وتُضاف هذه الأدوار بعد تأكيدها بوثائق داعمة."
@@ -203,10 +203,10 @@ export default async function ConferencesPage({ params }: ConferencesPageProps) 
         </section>
 
         <div className="mt-16 flex flex-wrap gap-x-8 gap-y-3">
-          <Link href={`/${locale}/publications`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/publications`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {L(`All ${publicationsData.length} publications`, `جميع المنشورات (${publicationsData.length})`)} <span aria-hidden>{arrow}</span>
           </Link>
-          <Link href={`/${locale}/research`} className={`${display} ${focus} text-[15px] font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/research`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {L("Research areas", "مجالات البحث")} <span aria-hidden>{arrow}</span>
           </Link>
         </div>

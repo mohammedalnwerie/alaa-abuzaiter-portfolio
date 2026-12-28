@@ -100,7 +100,7 @@ export const translations = {
       technicalSkillsDisclaimer: "الأدوات والبرمجيات مستخلصة من قسم المهارات العام في السيرة الذاتية، وغير منسوبة لمساق محدد.",
     },
     footer: {
-      affiliation: "أستاذ مساعد | عميد كلية هندسة البرمجيات والذكاء الاصطناعي – جامعة فلسطين",
+      affiliation: "أستاذ مشارك | عميد كلية هندسة البرمجيات والذكاء الاصطناعي – جامعة فلسطين",
       disclaimer: "موقع شخصي أكاديمي وبحثي مستقل. لا يمثل الموقع الرسمي لجامعة فلسطين.",
       rights: "جميع الحقوق الأكاديمية والفكرية محفوظة © 2026 د.م. علاء أبو زعيتر.",
       privacyNote: "لحماية الخصوصية الرقمية، لا يجمع هذا الموقع أي بيانات تعريف شخصية من الزوار.",
@@ -205,7 +205,7 @@ export const translations = {
       technicalSkillsDisclaimer: "Tools and software extracted from the general Skills section of the CV, not attributed to specific courses without documentation.",
     },
     footer: {
-      affiliation: "Assistant Professor | Dean, Faculty of Software Engineering & AI – University of Palestine",
+      affiliation: "Associate Professor | Dean, Faculty of Software Engineering & AI – University of Palestine",
       disclaimer: "Independent academic portfolio. Not the official website of the University of Palestine.",
       rights: "All scholarly and intellectual rights reserved © 2026 Dr. Eng. Alaa AbuZaiter.",
       privacyNote: "To safeguard digital privacy, this site does not collect or track personal user data.",

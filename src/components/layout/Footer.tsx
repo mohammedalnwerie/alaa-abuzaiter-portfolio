@@ -19,7 +19,7 @@ export function Footer({ locale }: FooterProps) {
   const isAr = locale === "ar";
   const display = isAr ? "font-kufi" : "font-archivo";
   const prose = isAr ? "font-plexarabic" : "font-plexsans";
-  const label = isAr ? "font-kufi text-[13px]" : "font-plexmono text-[12px] tracking-[0.01em]";
+  const label = isAr ? "font-kufi text-note" : "font-plexmono text-note tracking-[0.01em]";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper-light";
   const p = (slug: string) => `/${locale}/${slug}`;
 
@@ -73,18 +73,18 @@ export function Footer({ locale }: FooterProps) {
             <dl className="space-y-4">
               <div>
                 <dt className={`${label} text-ink/50`}>{isAr ? "الرتبة الأكاديمية" : "Academic rank"}</dt>
-                <dd className={`${display} mt-1 text-[16px] font-semibold`}>{profileData.academicRank[locale]}</dd>
+                <dd className={`${display} mt-1 text-body font-semibold`}>{profileData.academicRank[locale]}</dd>
               </div>
               <div>
                 <dt className={`${label} text-ink/50`}>{isAr ? "المنصب الإداري" : "Administrative role"}</dt>
-                <dd className={`${display} mt-1 text-[16px] font-semibold`}>
+                <dd className={`${display} mt-1 text-body font-semibold`}>
                   <span aria-hidden className="me-2 inline-block h-2 w-2 rounded-full bg-temper-light align-middle" />
                   {profileData.administrativeRole[locale]}
                 </dd>
               </div>
               <div>
                 <dt className={`${label} text-ink/50`}>{isAr ? "المؤسسة" : "Institution"}</dt>
-                <dd className={`${display} mt-1 text-[16px] font-semibold`}>
+                <dd className={`${display} mt-1 text-body font-semibold`}>
                   {profileData.affiliationUniversity[locale]}
                   {isAr ? "، " : ", "}
                   {profileData.location[locale]}
@@ -104,10 +104,10 @@ export function Footer({ locale }: FooterProps) {
                   <li key={l.href}>
                     <Link
                       href={l.href}
-                      className={`${display} ${focus} inline-flex items-baseline gap-2 text-[15px] text-ink/80 transition-colors hover:text-ink`}
+                      className={`${display} ${focus} inline-flex items-baseline gap-2 text-body text-ink/80 transition-colors hover:text-ink`}
                     >
                       {l.label}
-                      {l.meta && <span className="font-plexmono text-[12px] text-ink/40">{l.meta}</span>}
+                      {l.meta && <span className="font-plexmono text-note text-ink/40">{l.meta}</span>}
                     </Link>
                   </li>
                 ))}
@@ -120,18 +120,18 @@ export function Footer({ locale }: FooterProps) {
             <a
               href={`mailto:${profileData.email}`}
               dir="ltr"
-              className={`font-archivo ${focus} inline-block break-all text-[16px] font-semibold text-ink underline decoration-temper-light/60 decoration-2 underline-offset-[6px] hover:decoration-temper-light`}
+              className={`font-archivo ${focus} inline-block break-all text-body font-semibold text-ink underline decoration-temper-light/60 decoration-2 underline-offset-[6px] hover:decoration-temper-light`}
             >
               {profileData.email}
             </a>
             <ul className="mt-5 space-y-2.5">
               <li>
-                <Link href={p("cv")} className={`${display} ${focus} text-[15px] text-ink/80 hover:text-ink`}>
+                <Link href={p("cv")} className={`${display} ${focus} text-body text-ink/80 hover:text-ink`}>
                   {dict.nav.cv}
                 </Link>
               </li>
               <li>
-                <Link href={p("contact")} className={`${display} ${focus} text-[15px] text-ink/80 hover:text-ink`}>
+                <Link href={p("contact")} className={`${display} ${focus} text-body text-ink/80 hover:text-ink`}>
                   {dict.nav.contact}
                 </Link>
               </li>
@@ -140,8 +140,8 @@ export function Footer({ locale }: FooterProps) {
         </div>
 
         {/* Fine print */}
-        <div className={`flex flex-col gap-3 border-t border-ink/15 pt-8 text-[13px] leading-relaxed text-ink/50 lg:flex-row lg:items-start lg:justify-between lg:gap-12 ${isAr ? "font-kufi" : ""}`}>
-          <p className={`${prose} text-[14px] text-ink/65 lg:max-w-md`}>{dict.footer.disclaimer}</p>
+        <div className={`flex flex-col gap-3 border-t border-ink/15 pt-8 text-note leading-relaxed text-ink/50 lg:flex-row lg:items-start lg:justify-between lg:gap-12 ${isAr ? "font-kufi" : ""}`}>
+          <p className={`${prose} text-note text-ink/65 lg:max-w-md`}>{dict.footer.disclaimer}</p>
           <div className="space-y-1 lg:text-end">
             <p>{dict.footer.rights}</p>
             <p>{dict.footer.privacyNote}</p>
