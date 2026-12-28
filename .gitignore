@@ -36,3 +36,7 @@ next-env.d.ts
 .idea/
 .vscode/
 .claude/
+
+# written by scripts/pull_content.js at deploy time
+/public/version.json
+/public/media/

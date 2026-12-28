@@ -1,5 +1,5 @@
 // Serves the static export in out/ with GitHub Pages-style clean URLs (/ar -> ar.html).
-// `next start` does not work with output: "export". Usage: npm start [-- -p 3000]
+// `next start` does not work with output: "export". Usage: npm start [-- -p 3000 --base /repo-name]
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -7,6 +7,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', 'out');
 const flag = process.argv.indexOf('-p');
 const PORT = Number(flag > 0 ? process.argv[flag + 1] : process.env.PORT) || 3000;
+const baseFlag = process.argv.indexOf('--base');
+const BASE = baseFlag > 0 ? process.argv[baseFlag + 1] : '';
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg',
@@ -18,6 +20,7 @@ http
   .createServer((req, res) => {
     let url;
     try { url = decodeURIComponent(req.url.split('?')[0]).replace(/\/+$/, ''); } catch { url = '/404'; }
+    if (BASE && url.startsWith(BASE)) url = url.slice(BASE.length);
     const base = path.join(ROOT, url);
     const inside = base === ROOT || base.startsWith(ROOT + path.sep);
     const hit = inside && [base, `${base}.html`, path.join(base, 'index.html')].find(isFile);

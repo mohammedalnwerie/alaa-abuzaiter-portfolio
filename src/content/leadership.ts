@@ -1,6 +1,8 @@
 import { LeadershipRole } from "./types";
+import { published } from "./published";
+import leadershipSnapshot from "./published/leadership.json";
 
-export const leadershipRoles: LeadershipRole[] = [
+const leadershipRolesDefault: LeadershipRole[] = [
   {
     id: "dean-se-ai",
     title: {
@@ -80,6 +82,8 @@ export const leadershipRoles: LeadershipRole[] = [
     },
   },
 ];
+
+export const leadershipRoles: LeadershipRole[] = published(leadershipSnapshot, leadershipRolesDefault);
 
 export const academicGovernanceNote = {
   ar: "تذكر السيرة الذاتية مشاركة الدكتور في عضوية مجلس البحث العلمي والمساهمة في تطوير المناهج والبرامج الأكاديمية بالجامعة، ويتم إدراج التفاصيل والمسميات الرسمية فور اعتمادها وتوثيقها.",

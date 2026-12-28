@@ -7,7 +7,8 @@ import { useEffect, useRef, useState } from "react";
 // and never under prefers-reduced-motion.
 
 const reduced = () =>
-  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof window !== "undefined" &&
+  (!!document.documentElement.dataset.preview || window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
 function onVisible(el: Element, cb: () => void) {
   if (!("IntersectionObserver" in window)) {

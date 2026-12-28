@@ -1,0 +1,41 @@
+import { published } from "./published";
+import siteSnapshot from "./published/site.json";
+
+// Appearance choices made in the admin panel. Sizes are three steps rather than free numbers, so
+// the hierarchy (name > titles > text) always holds and nothing drops below 14px.
+export type SizeStep = "small" | "normal" | "large";
+export type HomeSection = "figures" | "journey" | "papers" | "contact";
+
+export interface SiteSettings {
+  sizes: { name: SizeStep; titles: SizeStep; text: SizeStep };
+  /** home sections in display order; the introduction always comes first */
+  homeSections: { id: HomeSection; visible: boolean }[];
+  /** publication ids shown on the home page */
+  featuredIds: string[];
+}
+
+const siteSettingsDefault: SiteSettings = {
+  sizes: { name: "normal", titles: "normal", text: "normal" },
+  homeSections: [
+    { id: "figures", visible: true },
+    { id: "journey", visible: true },
+    { id: "papers", visible: true },
+    { id: "contact", visible: true },
+  ],
+  featuredIds: ["j-2015-stewart-platform", "j-2016-thermopneumatic-mixer", "j-2025-iterative-learning"],
+};
+
+export const siteSettings: SiteSettings = published(siteSnapshot, siteSettingsDefault);
+
+const FACTOR = {
+  name: { small: 0.85, normal: 1, large: 1.15 },
+  titles: { small: 0.88, normal: 1, large: 1.12 },
+  text: { small: 0.94, normal: 1, large: 1.12 },
+} as const;
+
+/** CSS variables read by the type scale in globals.css. */
+export const sizeVars = (s: SiteSettings["sizes"]) => ({
+  "--k-name": FACTOR.name[s.name],
+  "--k-titles": FACTOR.titles[s.titles],
+  "--k-text": FACTOR.text[s.text],
+});

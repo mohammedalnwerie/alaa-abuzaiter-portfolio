@@ -1,6 +1,9 @@
 import { EducationItem, CareerItem } from "./types";
+import careerSnapshot from "./published/career.json";
+import { published } from "./published";
+import educationSnapshot from "./published/education.json";
 
-export const educationData: EducationItem[] = [
+const educationDataDefault: EducationItem[] = [
   {
     id: "edu-phd",
     degreeOriginal: "PhD in (Micro-Electro-Mechanical Systems - MEMS)",
@@ -68,7 +71,9 @@ export const educationData: EducationItem[] = [
   },
 ];
 
-export const careerData: CareerItem[] = [
+export const educationData: EducationItem[] = published(educationSnapshot, educationDataDefault);
+
+const careerDataDefault: CareerItem[] = [
   {
     id: "career-dean-se-ai",
     roleOriginal: "Dean of the Faculty of Software Engineering and Artificial Intelligence",
@@ -193,3 +198,5 @@ export const careerData: CareerItem[] = [
     period: "06/2008 – 09/2008",
   },
 ];
+
+export const careerData: CareerItem[] = published(careerSnapshot, careerDataDefault);

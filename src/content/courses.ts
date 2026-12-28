@@ -1,4 +1,7 @@
 import { CourseTaught, LocalizedString } from "./types";
+import skillsSnapshot from "./published/skills.json";
+import { published } from "./published";
+import coursesSnapshot from "./published/courses.json";
 
 export const courseCategories = [
   { id: "mechatronics-robotics", name: { ar: "الميكاترونكس والروبوتات", en: "Mechatronics & Robotics" } },
@@ -11,7 +14,7 @@ export const courseCategories = [
 
 // Exact 15 unique courses from Page 4 of CV 2026 (duplicate CAE entry eliminated)
 // Preserving original naming exactly as written in the CV
-export const coursesData: CourseTaught[] = [
+const coursesDataDefault: CourseTaught[] = [
   // 1. Mechatronics & Robotics
   {
     id: "course-mechatronics-design",
@@ -115,9 +118,11 @@ export const coursesData: CourseTaught[] = [
   },
 ];
 
+export const coursesData: CourseTaught[] = published(coursesSnapshot, coursesDataDefault);
+
 // General Technical Skills & Software Tools from Page 4 of CV 2026
 // (Kept in general section, not tied to specific courses)
-export const technicalSkillsAndTools = {
+const technicalSkillsAndToolsDefault: { softwareTools: string[]; technicalSpecializations: LocalizedString[] } = {
   softwareTools: [
     "MATLAB",
     "COMSOL Multiphysics",
@@ -152,3 +157,5 @@ export const technicalSkillsAndTools = {
     },
   ],
 };
+
+export const technicalSkillsAndTools: { softwareTools: string[]; technicalSpecializations: LocalizedString[] } = published(skillsSnapshot, technicalSkillsAndToolsDefault);

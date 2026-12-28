@@ -10,14 +10,15 @@ import { useEffect } from "react";
 export function RevealController() {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const root = document.documentElement;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reduce) {
+    // The admin preview redraws on every edit, so nothing should animate in there.
+    if (reduce || root.dataset.preview) {
       els.forEach((el) => el.classList.add("is-in"));
       return;
     }
 
-    const root = document.documentElement;
     const pending = new Set(els);
     const reveal = (el: Element) => {
       el.classList.add("is-in");

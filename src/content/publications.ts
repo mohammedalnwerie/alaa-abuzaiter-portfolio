@@ -1,6 +1,8 @@
 import { Publication } from "./types";
+import { published } from "./published";
+import publicationsSnapshot from "./published/publications.json";
 
-export const publicationsData: Publication[] = [
+const publicationsDataDefault: Publication[] = [
   // --- JOURNAL ARTICLES (11 VERIFIED ENTRIES) ---
   {
     id: "j-2014-wireless-displacement",
@@ -534,3 +536,5 @@ export const publicationsData: Publication[] = [
     citationApa: "Ramlan, M. M., AbuZaiter, A., & Mohamed Ali, M. S. (2014). Automated Cloth Folding Device Actuated by Shape-Memory-Alloy (SMA) Actuators. In H. Abdul Rahim, A. Ahmad, S. Sudin, & K. H. Abas (Eds.), Progression of SEI & SEM Final Year Projects (Vol. 3, pp. 15–30). Johor, Malaysia: UTM Publisher.",
   },
 ];
+
+export const publicationsData: Publication[] = published(publicationsSnapshot, publicationsDataDefault);

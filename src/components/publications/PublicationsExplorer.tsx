@@ -91,6 +91,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
   const minYear = Math.min(...publications.map((p) => p.year));
   const maxYear = Math.max(...publications.map((p) => p.year));
   const stripYears = Array.from({ length: maxYear - minYear + 1 }, (_, i) => minYear + i);
+  const stripColumns = { gridTemplateColumns: `repeat(${stripYears.length}, minmax(0, 1fr))` };
 
   const typeName: Record<PublicationType, string> = {
     journal: L("Journal article", "مقال في مجلة"),
@@ -221,7 +222,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
             </button>
           )}
         </div>
-        <div role="group" aria-labelledby="year-filter-label" className="mt-3 grid grid-cols-[repeat(13,minmax(0,1fr))] border-b border-ink/25" dir="ltr">
+        <div role="group" aria-labelledby="year-filter-label" className="mt-3 grid border-b border-ink/25" style={stripColumns} dir="ltr">
           {stripYears.map((y) => {
             const all = publications.filter((p) => p.year === y);
             const live = all.filter((p) => matchesType(p) && matchesQuery(p));
@@ -252,7 +253,7 @@ export function PublicationsExplorer({ publications, locale }: PublicationsExplo
             );
           })}
         </div>
-        <div className="grid grid-cols-[repeat(13,minmax(0,1fr))] pt-2" aria-hidden dir="ltr">
+        <div className="grid pt-2" style={stripColumns} aria-hidden dir="ltr">
           {stripYears.map((y, i) => (
             <span key={y} className={`${i % 2 ? "max-sm:invisible" : ""} text-center font-plexmono text-note ${selectedYear === y ? "font-medium text-ink" : "text-nickel"}`}>
               <bdi dir="ltr" className="sm:hidden">’{String(y).slice(2)}</bdi>

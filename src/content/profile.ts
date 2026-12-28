@@ -1,6 +1,8 @@
 import { ProfileData } from "./types";
+import { published } from "./published";
+import profileSnapshot from "./published/profile.json";
 
-export const profileData: ProfileData = {
+const profileDataDefault: ProfileData = {
   name: {
     ar: "د.م. علاء أبو زعيتر",
     en: "Dr. Eng. Alaa AbuZaiter",
@@ -86,3 +88,5 @@ export const profileData: ProfileData = {
     },
   ],
 };
+
+export const profileData: ProfileData = published(profileSnapshot, profileDataDefault);

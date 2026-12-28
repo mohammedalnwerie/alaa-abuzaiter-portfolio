@@ -1,4 +1,6 @@
 import { GalleryPhoto, GalleryCategory, LocalizedString } from "./types";
+import { published } from "./published";
+import gallerySnapshot from "./published/gallery.json";
 
 // Photo gallery (/gallery). See docs/GALLERY.md for how to add photos.
 // Rules: real photos only (no AI-generated or stock images of people), a written
@@ -7,7 +9,7 @@ import { GalleryPhoto, GalleryCategory, LocalizedString } from "./types";
 // The gallery page, menu link and footer link appear only when at least one photo is approved.
 // Photos supplied and approved by Dr. AbuZaiter (2026-11-08). `alt` describes what is
 // visible; `date`/`place` are set only where evidenced by the image or the CV.
-export const galleryPhotos: GalleryPhoto[] = [
+const galleryPhotosDefault: GalleryPhoto[] = [
   {
     id: "isms-2014-langkawi",
     src: "/gallery/isms-2014-langkawi.jpg",
@@ -137,6 +139,8 @@ export const galleryPhotos: GalleryPhoto[] = [
     approved: true,
   },
 ];
+
+export const galleryPhotos: GalleryPhoto[] = published(gallerySnapshot, galleryPhotosDefault);
 
 export const galleryCategories: Record<GalleryCategory, LocalizedString> = {
   lab: { en: "Lab", ar: "المختبر" },

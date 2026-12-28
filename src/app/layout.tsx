@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteSettings, sizeVars } from "@/content/site-settings";
 import "./fonts.css";
 import "./globals.css";
 
@@ -16,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html>
+    <html style={sizeVars(siteSettings.sizes) as React.CSSProperties}>
       <body className="min-h-screen flex flex-col font-sans antialiased">
         {children}
       </body>

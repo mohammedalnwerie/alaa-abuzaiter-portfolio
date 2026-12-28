@@ -1,6 +1,8 @@
 import { ResearchPillar } from "./types";
+import { published } from "./published";
+import researchSnapshot from "./published/research.json";
 
-export const researchPillars: ResearchPillar[] = [
+const researchPillarsDefault: ResearchPillar[] = [
   {
     id: "mems-microactuators",
     title: {
@@ -110,3 +112,5 @@ export const researchPillars: ResearchPillar[] = [
     relatedPublicationIds: [],
   },
 ];
+
+export const researchPillars: ResearchPillar[] = published(researchSnapshot, researchPillarsDefault);

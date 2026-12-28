@@ -1,6 +1,9 @@
 import { AwardItem, ProfessionalWorkshop } from "./types";
+import workshopsSnapshot from "./published/workshops.json";
+import { published } from "./published";
+import awardsSnapshot from "./published/awards.json";
 
-export const awardsData: AwardItem[] = [
+const awardsDataDefault: AwardItem[] = [
   {
     id: "award-best-paper-2021",
     title: {
@@ -56,12 +59,14 @@ export const awardsData: AwardItem[] = [
   },
 ];
 
+export const awardsData: AwardItem[] = published(awardsSnapshot, awardsDataDefault);
+
 export const yearInferredNote = {
   en: "* Year inferred from the PhD period; the CV gives no date.",
   ar: "* السنة مستنتجة من فترة الدكتوراه؛ لا تذكر السيرة الذاتية تاريخاً.",
 };
 
-export const workshopsData: ProfessionalWorkshop[] = [
+const workshopsDataDefault: ProfessionalWorkshop[] = [
   {
     id: "ws-ai-education-2025",
     title: {
@@ -116,3 +121,5 @@ export const workshopsData: ProfessionalWorkshop[] = [
     },
   },
 ];
+
+export const workshopsData: ProfessionalWorkshop[] = published(workshopsSnapshot, workshopsDataDefault);

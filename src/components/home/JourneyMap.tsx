@@ -8,7 +8,12 @@ import { MAP_W, MAP_DOTS, PIN_GAZA, PIN_JOHOR } from "@/content/journey-map-dots
 // the arc draws, pins drop in and pulse, a dot travels the route (hidden under reduced motion).
 // Every entry is taken from academic-journey.ts (CV 2026). The map is never mirrored in RTL.
 
-const STEPS = [
+const startKey = (p: string) => {
+  const [m, y] = (p.match(/(\d{1,2})\/(\d{4})/)?.slice(1) ?? [1, p.match(/\d{4}/)?.[0]]).map(Number);
+  return y * 12 + m;
+};
+
+const journeySteps = () => [
   {
     id: "gaza-1",
     place: { en: "Gaza, Palestine", ar: "غزة، فلسطين" },
@@ -28,7 +33,11 @@ const STEPS = [
     place: { en: "Gaza, Palestine", ar: "غزة، فلسطين" },
     years: "2017 –",
     edu: [],
-    career: ["career-ptc", "career-head-biomedical", "career-dean-intermediate", "career-ap-applied-eng", "career-dean-se-ai"],
+    // every full-time post since 2017, oldest first, so new posts appear by themselves
+    career: careerData
+      .filter((c) => !c.isPartTime && Number(c.period.match(/\d{4}/)?.[0]) >= 2017)
+      .sort((a, b) => startKey(a.period) - startKey(b.period))
+      .map((c) => c.id),
   },
 ];
 
@@ -56,7 +65,7 @@ export function JourneyMap({ locale, steps: showSteps = true, compact = false }:
   const pct = (v: number, max: number) => `${(v / max) * 100}%`;
   const pctY = (y: number) => `${((y - VB_Y) / VB_H) * 100}%`;
 
-  const steps = STEPS.map((s) => ({
+  const steps = journeySteps().map((s) => ({
     ...s,
     years: s.years.endsWith("–") ? `${s.years} ${isAr ? "حتى الآن" : "present"}` : s.years,
     rows: [

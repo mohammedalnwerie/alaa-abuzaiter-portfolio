@@ -107,6 +107,10 @@ export interface CareerItem {
   period: string;
   isPartTime?: boolean;
   isCurrent?: boolean;
+  /** label and colour on the journey timeline; set for entries added in the admin panel */
+  /** a part-time post still running, once Dr. AbuZaiter has confirmed it */
+  confirmed?: boolean;
+  kind?: "research" | "academic" | "administrative" | "industry";
   notes?: LocalizedString;
 }
 
