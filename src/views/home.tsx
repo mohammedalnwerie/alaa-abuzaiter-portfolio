@@ -171,8 +171,8 @@ export default async function HomePage({ params }: HomePageProps) {
         <img
           src={assetPath(profileData.photoCutout ?? profileData.photo ?? "/portrait/alaa-abuzaiter.jpg")}
           alt={profileData.photoAlt?.[locale] ?? L("Portrait of Dr. Eng. Alaa A. AbuZaiter", "صورة د.م. علاء أبو زعيتر")}
-          width={832}
-          height={1078}
+          width={1096}
+          height={1340}
           fetchPriority="high"
           className={`stage-man ${profileData.photoCutout ? "" : "stage-man--framed"}`}
         />

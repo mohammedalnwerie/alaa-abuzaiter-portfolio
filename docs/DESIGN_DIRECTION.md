@@ -306,3 +306,4 @@ The owner asked for a critical review of the order of things and approved all of
 - Home gained the six research areas and one wide gallery photo (chosen in the admin panel, approved photos only). `allHomeSections()` adds sections that older saved settings do not know.
 - Publications: one panel per year with rows inside, compact filters, no year strip on phones.
 - Footer: name, address, pages and fine print only.
+- 2026-12-29: the owner supplied a new portrait (navy suit, red tie). It replaces the earlier one on About, and its cut-out replaces the one on the home stage; only the background was removed.

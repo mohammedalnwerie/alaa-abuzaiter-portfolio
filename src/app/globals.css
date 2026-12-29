@@ -210,11 +210,11 @@ a.panel:hover, .panel--lift:hover { background: rgb(var(--c-anneal-soft)); trans
 /* Both languages: he stands at the left and the whole name reads in one piece beside him, with the text under it. */
 @media (min-width: 1024px) {
   .stage, [dir="rtl"] .stage { --at: 23%; }
-  .stage-man, [dir="ltr"] .stage-man { inset-inline: auto; left: calc(50% - 706 * var(--u)); }
+  .stage-man, [dir="ltr"] .stage-man { inset-inline: auto; left: calc(50% - 736 * var(--u)); }
   [dir="rtl"] .stage-name { justify-content: flex-start; gap: 0.26em; font-size: calc(168 * var(--u) * var(--kn)); }
   [dir="rtl"] .stage-text { top: calc(388 * var(--u)); inset-inline: max(calc(40 * var(--u)), calc(50% - 650px)) auto; width: min(50%, 640px); }
   [dir="ltr"] .stage { --at: 20%; }
-  [dir="ltr"] .stage-man { left: calc(50% - 752 * var(--u)); }
+  [dir="ltr"] .stage-man { left: calc(50% - 776 * var(--u)); }
   [dir="ltr"] .stage-name { justify-content: flex-start; gap: 0.24em; top: calc(150 * var(--u)); inset-inline: calc(50% - 176 * var(--u)) auto; font-size: calc(118 * var(--u) * var(--kn)); }
   [dir="ltr"] .stage-text { top: calc(334 * var(--u)); inset-inline: calc(50% - 176 * var(--u)) auto; width: min(56%, 700px); }
 }
