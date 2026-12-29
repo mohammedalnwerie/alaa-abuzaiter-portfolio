@@ -191,21 +191,37 @@ a.panel:hover, .panel--lift:hover { background: rgb(var(--c-anneal-soft)); trans
 .paper-year { font-size: calc(clamp(3.4rem, 2.4rem + 2.4vw, 4.9rem) * var(--k-titles, 1)); line-height: 1; }
 .mail { font-size: clamp(2rem, 0.9rem + 4.7vw, 5rem); line-height: 1.15; }
 
-/* The wide map: text sits in the open sea beside each pin on large screens */
-.jm-wide { position: relative; background: linear-gradient(180deg, rgb(var(--c-bg)), #0A353B 16%, #0A353B 84%, rgb(var(--c-bg))); padding-block: 40px 56px; }
-.jm-map { display: block; width: 100%; height: auto; max-height: none; }
-.jm-stops { display: grid; gap: 28px; margin-top: 24px; }
-@media (min-width: 640px) and (max-width: 1023px) { .jm-stops { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1024px) {
-  .jm-wide { padding: 0; }
-  .jm-map { max-width: 1680px; margin-inline: auto; }
-  .jm-head { position: absolute; inset-inline: 0; top: 7%; text-align: right; }
-  .jm-stops { position: absolute; inset: 0; max-width: 1680px; margin: 0 auto; padding: 0; display: block; }
-  .jm-stop { position: absolute; width: 21rem; direction: inherit; }
-  .jm-stop--gaza-1 { left: 16%; top: 21%; } .jm-stop--gaza-2 { left: 16%; top: 48%; }
-  .jm-stop--johor { right: 19.5%; top: 71%; }
-  [dir="ltr"] .jm-stop--johor { right: 17%; width: 23rem; }
+/* Journey: the map dissolves at its edges; the stops follow in reading order on one line */
+.jm-canvas { position: relative; aspect-ratio: 79.5 / 42; }
+.jm-canvas > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jm-dots {
+  fill: #267073;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 16%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 16%, #000 82%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
 }
+.jm-lines { overflow: visible; }
+.jm-name {
+  position: absolute; white-space: nowrap; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-body); line-height: 1.3;
+  text-shadow: 0 0 6px rgb(var(--c-bg)), 0 0 6px rgb(var(--c-bg)), 0 0 14px rgb(var(--c-bg)), 0 0 14px rgb(var(--c-bg));
+}
+.jm-name--gaza { transform: translate(1.1em, -50%); }
+.jm-name--johor { transform: translate(-50%, 0.85em); }
+@media (min-width: 1024px) { .jm-name { font-size: var(--fs-lead); } }
+.jm-stops { display: grid; margin-top: 32px; }
+.jm-stop { position: relative; padding-inline-start: 30px; padding-bottom: 32px; transition: opacity 0.6s ease; transition-delay: var(--d, 0s); }
+.jm-stop::before { content: ""; position: absolute; inset-inline-start: 6px; top: 12px; bottom: -12px; width: 2px; background: rgb(var(--c-temper) / 0.35); }
+.jm-stop:last-child { padding-bottom: 0; } .jm-stop:last-child::before { display: none; }
+.jm-stop::after { content: ""; position: absolute; inset-inline-start: 0; top: 6px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgb(var(--c-temper)); background: rgb(var(--c-bg)); }
+.jm-stop--now::after { background: rgb(var(--c-temper)); box-shadow: 0 0 0 6px rgb(var(--c-temper) / 0.22); }
+@media (min-width: 768px) {
+  .jm-stops { grid-template-columns: 1fr 1.15fr 1.5fr; margin-top: 40px; }
+  .jm-stop { padding: 34px 0 0; padding-inline-end: 40px; }
+  .jm-stop::before { inset-inline: 0; top: 6px; bottom: auto; width: auto; height: 2px; }
+  .jm-stop:last-child { padding-inline-end: 0; }
+  .jm-stop::after { top: 0; }
+}
+.reveal-on .jm:not(.is-in) .jm-stop { opacity: 0.3; }
 
 /* Both languages: he stands at the left and the whole name reads in one piece beside him, with the text under it. */
 @media (min-width: 1024px) {
@@ -279,10 +295,11 @@ a.panel:hover, .panel--lift:hover { background: rgb(var(--c-anneal-soft)); trans
 
 /* Journey map (JourneyMap.tsx). Final state is the default (no-JS safe);
    hidden states only apply once RevealController has set .reveal-on. */
-.jm-dot { fill: #1F6265; }
 .jm-arc { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .reveal-on .jm:not(.is-in) .jm-arc { stroke-dashoffset: 1; }
-.reveal-on .jm.is-in .jm-arc { animation: jm-draw 1.7s 0.35s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.reveal-on .jm.is-in .jm-arc { animation: jm-draw 1.2s 0.3s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.jm-arc--back { opacity: 0.6; }
+.reveal-on .jm.is-in .jm-arc--back { animation-delay: 1.6s; }
 @keyframes jm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .jm-pin { transform-box: fill-box; transform-origin: center; }
 .reveal-on .jm:not(.is-in) .jm-pin { opacity: 0; }
@@ -290,10 +307,8 @@ a.panel:hover, .panel--lift:hover { background: rgb(var(--c-anneal-soft)); trans
 @keyframes jm-pin { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
 .jm-ring { transform-box: fill-box; transform-origin: center; opacity: 0; animation: jm-ring 2.6s ease-out infinite; animation-delay: var(--d, 0s); }
 @keyframes jm-ring { from { transform: scale(1); opacity: 0.6; } to { transform: scale(4.5); opacity: 0; } }
-.reveal-on .jm:not(.is-in) .jm-card { opacity: 0; transform: translateY(14px); }
-.jm-card { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0s); }
 .reveal-on .jm:not(.is-in) .jm-traveller { opacity: 0; }
-.jm-traveller { transition: opacity 0.4s ease 2.2s; }
+.jm-traveller { transition: opacity 0.4s ease 2.9s; }
 
 
 /* CV: print-ready document (also used to generate the public PDFs) */
@@ -320,7 +335,7 @@ a.panel:hover, .panel--lift:hover { background: rgb(var(--c-anneal-soft)); trans
   .pulse-dot::after, .jm-ring { display: none !important; }
   .jm-arc { stroke-dashoffset: 0 !important; animation: none !important; }
   .jm-pin { opacity: 1 !important; transform: none !important; animation: none !important; }
-  .jm-card { opacity: 1 !important; }
+  .jm-stop { opacity: 1 !important; }
   .jm-traveller { display: none !important; }
   .tool-logo { opacity: 1 !important; filter: none !important; }
 }

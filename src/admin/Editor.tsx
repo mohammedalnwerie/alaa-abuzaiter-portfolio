@@ -125,7 +125,7 @@ const HOME: Record<HomeSection, { label: string; note: string }> = {
   figures: { label: "الأرقام", note: "عدد الأعمال والمساقات" },
   areas: { label: "مجالات البحث", note: "أسماء المحاور وعدد أبحاث كل واحد" },
   photo: { label: "الصورة العريضة", note: "بتختارها تحت من معرض الصور" },
-  journey: { label: "الخريطة والمسيرة", note: "غزة، جوهور، غزة" },
+  journey: { label: "الخريطة والمسيرة", note: "من فلسطين إلى ماليزيا، والعودة" },
   papers: { label: "الأبحاث المختارة", note: "البطاقات اللي بتختارها تحت" },
   contact: { label: "التواصل", note: "البريد الأكاديمي" },
 };

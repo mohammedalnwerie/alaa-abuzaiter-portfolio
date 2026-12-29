@@ -307,3 +307,4 @@ The owner asked for a critical review of the order of things and approved all of
 - Publications: one panel per year with rows inside, compact filters, no year strip on phones.
 - Footer: name, address, pages and fine print only.
 - 2026-12-29: the owner supplied a new portrait (navy suit, red tie). It replaces the earlier one on About, and its cut-out replaces the one on the home stage; only the background was removed.
+- 2026-12-29 journey section on the home page: heading beside a smaller map that dissolves at its edges, only two place names on it, a way out and a way back, then the three stops in reading order on one line with the current office largest. The office shows its own start year when it differs from the stop's.
