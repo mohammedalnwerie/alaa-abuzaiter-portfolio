@@ -8,7 +8,7 @@ Address: `/admin` on the site (`/alaa-abuzaiter-portfolio/admin` on GitHub Pages
 2. **Preview** is the site's own pages (`src/views`) rendered with the drafts inside an iframe (`/admin/preview`).
 3. **Publish** checks required fields, lists the changes, then `publish_content()` stores a snapshot in `releases` and copies it to `live`.
 4. `.github/workflows/check-published.yml` runs every 15 minutes, compares the published release with the one on the site, and starts the Pages workflow when they differ. That workflow runs `scripts/pull_content.js` (copies `live` and its photos into the site), builds, and prints new CV PDFs.
-5. The panel polls `version.json` and says when the release is on the site (usually 15 to 30 minutes; GitHub can delay scheduled runs).
+5. The panel polls `version.json` and says when the release is on the site (this can take hours: GitHub often delays or skips scheduled runs; see the token option below).
 
 The public site stays fully static: if Supabase is down or paused, the site keeps working and only the panel stops. If the content cannot be loaded during a build, the build stops and the current site stays up.
 

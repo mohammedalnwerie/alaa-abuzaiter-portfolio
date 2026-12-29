@@ -319,7 +319,7 @@ function PublishStatus({ value, onClose }: { value: Publishing; onClose: () => v
   if (value.state === "idle" || value.state === "working") return null;
   const text = {
     building: "انحفظت النسخة، والموقع عم يتحدث. عادةً بياخد دقيقتين لثلاثة، وبتقدر تكمّل شغلك.",
-    waiting: "انتشرت النسخة، والموقع بيتحدث لحاله خلال ربع ساعة لنص ساعة عادةً. بتقدر تسكّر اللوحة.",
+    waiting: "انتشرت النسخة، والموقع بيتحدث لحاله، بس ممكن ياخد كم ساعة حسب جدول GitHub. بتقدر تسكّر اللوحة.",
     live: "التعديلات صارت على الموقع.",
     queued: "الموقع أخذ وقت أطول من العادة. النسخة محفوظة، وبيتحدث لحاله أول ما يقدر.",
     failed: value.state === "failed" ? value.message : "",
