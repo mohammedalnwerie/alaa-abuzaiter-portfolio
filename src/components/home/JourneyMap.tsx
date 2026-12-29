@@ -123,7 +123,9 @@ export function JourneyMap({ locale, wide = false, more }: { locale: Locale; wid
     const now = degrees.length === 0 && Boolean(post);
     const lines = degrees.length ? degrees.map((e) => (isAr ? e.degreeAr : e.degreeEn)) : post ? [isAr ? post.roleAr : post.roleEn] : [];
     const since = now ? post?.period.match(/\d{4}/)?.[0] : undefined;
-    return { ...s, lines, now, since, years: s.years.endsWith("–") ? `${s.years} ${isAr ? "حتى الآن" : "present"}` : s.years };
+    // the open stop shows the years of the post it names, not of the return to Gaza
+    const from = since ? `${since} –` : s.years;
+    return { ...s, lines, now, years: from.endsWith("–") ? `${from} ${isAr ? "حتى الآن" : "present"}` : from };
   });
 
   return (
@@ -150,7 +152,6 @@ export function JourneyMap({ locale, wide = false, more }: { locale: Locale; wid
             ))}
             <p className="mt-2 text-body text-nickel">
               {s.place[locale]}
-              {s.since && !s.years.startsWith(s.since) && (isAr ? `، في المنصب منذ ${s.since}` : `, in office since ${s.since}`)}
             </p>
           </li>
         ))}
