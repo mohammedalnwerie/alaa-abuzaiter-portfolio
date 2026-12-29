@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Moved } from "@/components/common/Moved";
 
-export { default } from "@/views/awards";
+// Merged into another page; kept so old links still arrive.
+export const metadata: Metadata = { title: "Awards and training — Dr. Eng. Alaa AbuZaiter", robots: { index: false, follow: true } };
 
-export const metadata: Metadata = {
-  title: "Academic Awards & Innovation Honors — Dr. Eng. Alaa AbuZaiter",
-  description: "Verified academic honors, doctoral distinctions, and international innovation medals awarded to Dr. Eng. Alaa AbuZaiter.",
-};
+export default function Page() {
+  return <Moved to="activities" />;
+}

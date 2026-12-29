@@ -18,11 +18,9 @@ export default async function PublicationsPage({ params }: PublicationsPageProps
   const dict = getDictionary(locale);
   const isAr = locale === "ar";
 
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const prose = isAr ? "font-plexarabic" : "font-plexsans";
-  const label = isAr
-    ? "font-kufi text-note font-medium"
-    : "font-plexmono text-note font-medium tracking-[0.01em]";
+  const display = "font-display";
+  const prose = "font-text";
+  const label = "font-text text-note font-medium";
 
   const years = publicationsData.map((p) => p.year);
   const first = Math.min(...years);
@@ -48,18 +46,18 @@ export default async function PublicationsPage({ params }: PublicationsPageProps
       <PageHeader
         locale={locale}
         path="publications"
-        title={dict.publications.pageTitle}
+        title={isAr ? "المنشورات العلمية" : "Publications"}
         lede={isAr ? `${countAr(n.all, { one: "عمل علمي واحد", two: "عملان علميان", few: "أعمال علمية", many: "عملاً علمياً" })}: ${arParts.join("، و")}.` : `${countEn(n.all, "work")}: ${enParts.join(", ")}.`}
         aside={
-          <dl className="grid grid-cols-[1.7fr_1fr_1fr] border border-ink/10 bg-vellum-deep/80">
+          <dl className="hidden flex-wrap gap-x-10 gap-y-5 lg:flex">
             {[
               { k: isAr ? "الفترة" : "Span", v: `${first}–${last}`, mono: true },
               { k: isAr ? "باسمه أولاً" : "First-authored", v: String(leadAuthored), mono: true },
               { k: isAr ? "مع معرّف DOI" : "With DOI", v: String(publicationsData.filter((p) => p.doi).length), mono: true },
             ].map((f) => (
-              <div key={f.k} className="border-e border-ink/10 last:border-e-0 p-4">
+              <div key={f.k} className="">
                 <dt className={`${label} text-nickel`}>{f.k}</dt>
-                <dd className="mt-2 whitespace-nowrap font-archivo text-title font-bold leading-none" style={{ fontVariationSettings: '"wdth" 78' }}>
+                <dd className="mt-2 whitespace-nowrap font-display text-title font-bold leading-none">
                   {f.v}
                 </dd>
               </div>
@@ -69,9 +67,9 @@ export default async function PublicationsPage({ params }: PublicationsPageProps
       />
 
       {/* Catalogue */}
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 pt-10 sm:pt-14 pb-24">
+      <section className="wrap pb-24">
         <PublicationsExplorer publications={publicationsData} locale={locale} />
-        <p className={`mt-12 max-w-2xl text-note leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>
+        <p className={`mt-12 max-w-2xl text-note leading-relaxed text-nickel`}>
           {isAr
             ? "تتبع البيانات السيرة الذاتية 2026، وتفتح روابط DOI سجل الناشر حيثما وُجد. الملخصات المعروضة موجزة استرشادية وليست النص الأصلي المنشور."
             : "Entries follow the CV 2026; DOI links open the publisher's record where one exists. Summaries shown are short guides, not the original published abstracts."}

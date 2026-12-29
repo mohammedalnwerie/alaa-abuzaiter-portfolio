@@ -74,13 +74,10 @@ async function main() {
     { name: 'homepage', url: 'http://localhost:3000/ar' },
     { name: 'about', url: 'http://localhost:3000/ar/about' },
     { name: 'academic-journey', url: 'http://localhost:3000/ar/academic-journey' },
-    { name: 'leadership', url: 'http://localhost:3000/ar/leadership' },
     { name: 'research', url: 'http://localhost:3000/ar/research' },
     { name: 'publications', url: 'http://localhost:3000/ar/publications' },
     { name: 'teaching', url: 'http://localhost:3000/ar/teaching' },
     { name: 'activities', url: 'http://localhost:3000/ar/activities' },
-    { name: 'awards', url: 'http://localhost:3000/ar/awards' },
-    { name: 'conferences', url: 'http://localhost:3000/ar/conferences' },
   ];
 
   console.log(`Starting capture for ${pages.length} pages...`);

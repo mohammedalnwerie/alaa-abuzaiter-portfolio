@@ -3,9 +3,9 @@
 import React, { useEffect, useRef } from "react";
 
 export const ring = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-temper";
-const base = `inline-flex min-h-[44px] items-center justify-center gap-2 px-4 text-body font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${ring}`;
+const base = `inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-body font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${ring}`;
 const looks = {
-  main: "bg-temper text-vellum hover:bg-temper-light",
+  main: "bg-temper text-oncopper hover:bg-temper-light",
   line: "border border-ink/25 text-ink hover:border-ink/60 hover:bg-ink/5",
   quiet: "px-3 text-nickel hover:bg-ink/5 hover:text-ink",
   danger: "border border-[#E5766B]/50 text-[#F0958B] hover:bg-[#E5766B]/10",
@@ -16,11 +16,11 @@ export function Button({ look = "line", className = "", ...p }: React.ButtonHTML
 }
 
 export const inputCls = (bad?: boolean) =>
-  `w-full border bg-vellum px-3.5 py-2.5 text-body text-ink placeholder:text-ink/35 transition-colors focus:border-temper focus:outline-none ${bad ? "border-[#E5766B]" : "border-ink/20 hover:border-ink/35"}`;
+  `w-full rounded-xl border bg-vellum px-3.5 py-2.5 text-body text-ink placeholder:text-ink/35 transition-colors focus:border-temper focus:outline-none ${bad ? "border-[#E5766B]" : "border-ink/20 hover:border-ink/35"}`;
 
 export function Segments<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex border border-ink/20">
+    <div role="radiogroup" aria-label={label} className="inline-flex overflow-hidden rounded-xl border border-ink/20">
       {options.map((o) => (
         <button
           key={o.value}
@@ -50,11 +50,11 @@ export function Dialog({ title, onClose, children, wide }: { title: string; onCl
       aria-label={title}
       onCancel={(e) => { e.preventDefault(); onClose(); }}
       onMouseDown={(e) => e.target === ref.current && onClose()}
-      className={`m-auto max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto border border-ink/15 border-t-2 border-t-temper bg-vellum-deep p-0 text-ink backdrop:bg-black/70 ${wide ? "max-w-3xl" : "max-w-xl"}`}
+      className={`m-auto max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-[22px] bg-vellum-deep p-0 text-ink backdrop:bg-black/70 ${wide ? "max-w-3xl" : "max-w-xl"}`}
     >
       <div className="p-5 sm:p-7">
         <div className="mb-5 flex items-start justify-between gap-4">
-          <h2 className="font-kufi text-title font-bold leading-snug">{title}</h2>
+          <h2 className="font-text text-title font-bold leading-snug">{title}</h2>
           <button type="button" onClick={onClose} aria-label="إغلاق" className={`-me-2 -mt-1 flex h-11 w-11 flex-none items-center justify-center text-nickel hover:text-ink ${ring}`}>
             <svg viewBox="0 0 14 14" className="h-4 w-4" aria-hidden><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
           </button>

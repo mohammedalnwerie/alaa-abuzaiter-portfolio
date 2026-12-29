@@ -18,9 +18,9 @@ interface GalleryGridProps {
 export function GalleryGrid({ photos, locale }: GalleryGridProps) {
   const isAr = locale === "ar";
   const L = (en: string, ar: string) => (isAr ? ar : en);
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const prose = isAr ? "font-plexarabic" : "font-plexsans";
-  const label = isAr ? "font-kufi text-note font-medium" : "font-plexmono text-note font-medium tracking-[0.01em]";
+  const display = "font-display";
+  const prose = "font-text";
+  const label = "font-text text-note font-medium";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-temper";
 
   const [filter, setFilter] = useState<GalleryCategory | "all">("all");
@@ -80,12 +80,12 @@ export function GalleryGrid({ photos, locale }: GalleryGridProps) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFilter(c)}
-                className={`${display} ${focus} inline-flex min-h-[44px] items-center gap-2 border px-3.5 text-note font-semibold transition-colors ${
-                  on ? "border-ink bg-ink text-vellum" : "border-ink/20 text-ink hover:border-ink"
+                className={`${display} ${focus} inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 text-note font-semibold transition-colors ${
+                  on ? "bg-ink text-vellum" : "bg-ink/10 text-ink hover:bg-ink/20"
                 }`}
               >
                 {c === "all" ? L("All", "الكل") : galleryCategories[c][locale]}
-                <span className={`font-plexmono text-note ${on ? "text-vellum/60" : "text-nickel"}`}>{n}</span>
+                <span className={`font-text text-note ${on ? "text-vellum/60" : "text-nickel"}`}>{n}</span>
               </button>
             );
           })}
@@ -116,11 +116,11 @@ export function GalleryGrid({ photos, locale }: GalleryGridProps) {
               </button>
               <figcaption className="mt-3">
                 <p className="flex items-baseline gap-3">
-                  <span className="font-plexmono text-note text-temper-text">{frameNo.get(p.id)}</span>
+                  <span className="font-text text-note text-temper-text">{frameNo.get(p.id)}</span>
                   <span className={`${label} text-nickel`}>{galleryCategories[p.category][locale]}</span>
                 </p>
                 {p.caption && <p className={`${prose} mt-1.5 text-body leading-snug text-ink`}>{p.caption[locale]}</p>}
-                {meta(p) && <p className="mt-1 font-plexmono text-note text-nickel">{meta(p)}</p>}
+                {meta(p) && <p className="mt-1 font-text text-note text-nickel">{meta(p)}</p>}
               </figcaption>
             </figure>
           </li>
@@ -145,7 +145,7 @@ export function GalleryGrid({ photos, locale }: GalleryGridProps) {
           }}
         >
           <div className="flex items-center justify-between gap-4 px-4 sm:px-8 py-4">
-            <p className={`${isAr ? "font-kufi text-note" : "font-plexmono text-note"} text-ink/70`} aria-live="polite">
+            <p className={`${"font-text text-note"} text-ink/70`} aria-live="polite">
               {isAr
                 ? `${(open ?? 0) + 1} من ${shown.length}`
                 : `${String((open ?? 0) + 1).padStart(2, "0")} / ${String(shown.length).padStart(2, "0")}`}
@@ -154,7 +154,7 @@ export function GalleryGrid({ photos, locale }: GalleryGridProps) {
               ref={closeRef}
               type="button"
               onClick={() => setOpen(null)}
-              className={`${display} ${focus} inline-flex min-h-[44px] items-center gap-2 border border-ink/30 px-4 text-note font-semibold hover:border-ink`}
+              className={`${display} ${focus} inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-ink/10 px-4 text-note font-semibold hover:bg-ink/20`}
             >
               {L("Close", "إغلاق")}
               <svg aria-hidden viewBox="0 0 14 14" className="h-3.5 w-3.5">
@@ -173,7 +173,7 @@ export function GalleryGrid({ photos, locale }: GalleryGridProps) {
                 type="button"
                 onClick={() => go(-1)}
                 aria-label={L("Previous photo", "الصورة السابقة")}
-                className={`${focus} absolute top-1/2 start-2 sm:start-5 -translate-y-1/2 inline-flex h-12 w-12 items-center justify-center border border-ink/30 bg-vellum/60 hover:border-ink`}
+                className={`${focus} absolute top-1/2 start-2 sm:start-5 -translate-y-1/2 inline-flex h-12 w-12 items-center justify-center rounded-full bg-vellum/80 hover:bg-ink hover:text-vellum`}
               >
                 <span aria-hidden className="text-lead">{isAr ? "→" : "←"}</span>
               </button>
@@ -181,7 +181,7 @@ export function GalleryGrid({ photos, locale }: GalleryGridProps) {
                 type="button"
                 onClick={() => go(1)}
                 aria-label={L("Next photo", "الصورة التالية")}
-                className={`${focus} absolute top-1/2 end-2 sm:end-5 -translate-y-1/2 inline-flex h-12 w-12 items-center justify-center border border-ink/30 bg-vellum/60 hover:border-ink`}
+                className={`${focus} absolute top-1/2 end-2 sm:end-5 -translate-y-1/2 inline-flex h-12 w-12 items-center justify-center rounded-full bg-vellum/80 hover:bg-ink hover:text-vellum`}
               >
                 <span aria-hidden className="text-lead">{isAr ? "←" : "→"}</span>
               </button>
@@ -190,11 +190,11 @@ export function GalleryGrid({ photos, locale }: GalleryGridProps) {
 
           <div className="px-4 sm:px-8 py-5 border-t border-ink/15">
             <p className="flex items-baseline gap-3">
-              <span className="font-plexmono text-note text-temper-light">{frameNo.get(current.id)}</span>
+              <span className="font-text text-note text-temper-light">{frameNo.get(current.id)}</span>
               <span className={`${label} text-ink/60`}>{galleryCategories[current.category][locale]}</span>
             </p>
             {current.caption && <p className={`${prose} mt-2 text-lead leading-snug`}>{current.caption[locale]}</p>}
-            <p className="mt-1 font-plexmono text-note text-ink/60">
+            <p className="mt-1 font-text text-note text-ink/60">
               {[meta(current), current.credit ? `${L("Photo", "تصوير")}: ${current.credit}` : ""].filter(Boolean).join(" · ")}
             </p>
           </div>

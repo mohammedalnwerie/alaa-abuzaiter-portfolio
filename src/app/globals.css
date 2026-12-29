@@ -8,19 +8,21 @@
    ink = foreground, vellum = surface. Print swaps to a light palette (CV PDFs).
    ========================================================================= */
 :root {
-  --c-ink: 230 234 238;          /* #E6EAEE */
-  --c-ink-soft: 200 208 216;
-  --c-bg: 14 22 34;              /* #0E1622 */
-  --c-bg-deep: 19 30 45;         /* #131E2D raised panel */
-  --c-plate: 52 66 84;           /* #344254 */
-  --c-nickel: 140 154 171;       /* #8C9AAB muted text */
-  --c-temper: 224 168 82;        /* #E0A852 amber */
-  --c-temper-text: 232 180 95;   /* #E8B45F */
-  --c-temper-light: 240 196 122; /* #F0C47A */
-  --c-temper-soft: 58 44 22;     /* #3A2C16 */
-  --c-anneal: 125 155 240;       /* #7D9BF0 blue */
-  --c-anneal-light: 170 190 245;
-  --c-anneal-soft: 28 40 70;     /* #1C2846 */
+  --c-ink: 233 245 241;          /* #E9F5F1 mint white */
+  --c-ink-soft: 201 226 220;
+  --c-bg: 6 38 43;               /* #06262B deep petrol */
+  --c-bg-deep: 11 55 61;         /* #0B373D raised surface */
+  --c-plate: 43 116 119;
+  --c-stage: 31 124 124;         /* #1F7C7C light behind him */
+  --c-nickel: 150 188 184;       /* #96BCB8 quiet text */
+  --c-temper: 255 154 90;        /* #FF9A5A copper */
+  --c-temper-text: 255 163 104;
+  --c-temper-light: 255 184 138;
+  --c-temper-soft: 74 45 28;
+  --c-on-copper: 42 18 4;        /* #2A1204 text on copper */
+  --c-anneal: 116 211 203;       /* #74D3CB aqua: links to papers, past roles */
+  --c-anneal-light: 170 232 226;
+  --c-anneal-soft: 17 75 80;
   color-scheme: dark;
 
   /* Type scale: six sizes, nothing below 14px on screen */
@@ -28,7 +30,7 @@
   --fs-body: calc(1rem * var(--k-text, 1));
   --fs-lead: calc(clamp(1.125rem, 1.03rem + 0.4vw, 1.25rem) * var(--k-titles, 1));
   --fs-title: calc(clamp(1.375rem, 1.2rem + 0.75vw, 1.75rem) * var(--k-titles, 1));
-  --fs-head: calc(clamp(1.875rem, 1.45rem + 1.8vw, 3rem) * var(--k-titles, 1));
+  --fs-head: calc(clamp(2.1rem, 1.5rem + 2.4vw, 3.75rem) * var(--k-titles, 1));
   --fs-hero: calc(clamp(2.75rem, 1.7rem + 4.4vw, 5.25rem) * var(--k-name, 1));
 }
 
@@ -40,11 +42,11 @@
     --c-bg-deep: 245 243 237;
     --c-plate: 220 214 201;
     --c-nickel: 86 97 112;
-    --c-temper: 181 118 28;
-    --c-temper-text: 138 84 16;
+    --c-temper: 184 84 24;
+    --c-temper-text: 152 66 16;
     --c-temper-light: 224 174 92;
     --c-temper-soft: 242 230 210;
-    --c-anneal: 47 79 168;
+    --c-anneal: 12 104 104;
     --c-anneal-light: 157 176 232;
     --c-anneal-soft: 220 226 242;
     color-scheme: light;
@@ -73,60 +75,32 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply text-ink tracking-tight font-medium;
+    @apply text-ink font-display font-semibold;
   }
 
   p, li, h1, h2, h3 { text-wrap: pretty; }
 }
 
-/* Page canvas: dark navy + engineering grid (32px minor / 128px major) + amber glow at the top.
-   Applied to every page root (and the body) so the whole site shares one surface. */
-.bg-paper,
-.bg-dots {
-  background-color: rgb(var(--c-bg));
-  background-image:
-    radial-gradient(ellipse 70% 420px at 50% -60px, rgba(224, 168, 82, 0.10), transparent 70%),
-    linear-gradient(to right, rgba(230, 234, 238, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(230, 234, 238, 0.055) 1px, transparent 1px),
-    linear-gradient(to right, rgba(230, 234, 238, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(230, 234, 238, 0.022) 1px, transparent 1px);
-  background-size: 100% 100%, 128px 128px, 128px 128px, 32px 32px, 32px 32px;
-  background-repeat: no-repeat, repeat, repeat, repeat, repeat;
+/* Page canvas. Pages open on light falling from behind (PageHeader, Stage); below it is flat. */
+.bg-paper { background-color: rgb(var(--c-bg)); }
+.lit {
+  background:
+    linear-gradient(transparent 40%, rgb(var(--c-bg))),
+    radial-gradient(75% 120% at var(--lit-x, 72%) 0%, rgb(var(--c-stage) / 0.85) 0%, rgb(18 83 89 / 0.6) 45%, transparent 100%);
 }
 
-/* Technical frame: corner brackets around an element (photo, panels) */
-.tech-frame { position: relative; }
-.tech-frame::before,
-.tech-frame::after {
-  content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none;
-  border-color: rgb(var(--c-temper)); border-style: solid;
-}
-.tech-frame::before { top: -8px; inset-inline-start: -8px; border-width: 2px 0 0 2px; }
-.tech-frame::after { bottom: -8px; inset-inline-end: -8px; border-width: 0 2px 2px 0; }
-[dir="rtl"] .tech-frame::before { border-width: 2px 2px 0 0; }
-[dir="rtl"] .tech-frame::after { border-width: 0 0 2px 2px; }
-
-/* Panel: raised surface with a cursor-following spotlight border (see Spotlight.tsx) */
+/* Raised surface: tone and a soft corner, no outline */
 .panel {
   position: relative;
-  background: rgb(var(--c-bg-deep) / 0.85);
-  border: 1px solid rgb(var(--c-ink) / 0.10);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  border-radius: 22px;
+  background: rgb(var(--c-bg-deep));
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
-.panel::before {
-  content: ""; position: absolute; inset: -1px; pointer-events: none; opacity: 0;
-  border: 1px solid transparent;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(224, 168, 82, 0.55), transparent 60%) border-box;
-  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  transition: opacity 0.3s ease;
-}
-.panel:hover::before, .panel:focus-within::before { opacity: 1; }
-a.panel:hover, .panel--lift:hover { transform: translateY(-2px); }
+a.panel:hover, .panel--lift:hover { background: rgb(var(--c-anneal-soft)); transform: translateY(-3px); }
 
 /* Teaching — software logo tiles (ToolsAndSkills.tsx) */
 .tool { overflow: hidden; }
-.tool:hover { border-color: color-mix(in srgb, var(--brand) 55%, transparent); transform: translateY(-3px); }
+.tool:hover { transform: translateY(-3px); }
 .tool-logo { position: relative; z-index: 1; transform: scale(var(--ls, 1)); fill: rgb(var(--c-ink) / 0.82); color: rgb(var(--c-ink) / 0.82);
   transition: fill 0.35s ease, color 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease, filter 0.6s ease; }
 .tool:hover .tool-logo { fill: var(--brand); color: var(--brand); transform: scale(calc(var(--ls, 1) * 1.12)); }
@@ -138,39 +112,127 @@ a.panel:hover, .panel--lift:hover { transform: translateY(-2px); }
 .reveal-on [data-reveal]:not(.is-in) .tool-logo { opacity: 0; transform: scale(calc(var(--ls, 1) * 0.6)); filter: blur(4px); }
 .reveal-on [data-reveal].is-in .tool-logo { transition-delay: 0ms, 0ms, 0ms, calc(var(--rd, 0ms) + 200ms), calc(var(--rd, 0ms) + 200ms); }
 .tool:hover .tool-logo { transition-delay: 0ms !important; }
-/* scan line across the tool grid */
-.tool-grid { position: relative; }
-.tool-grid::after {
-  content: ""; position: absolute; top: -6px; bottom: -6px; width: 2px; left: 0; pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgb(var(--c-temper) / 0.7), transparent);
-  box-shadow: 0 0 18px 2px rgb(var(--c-temper) / 0.35); opacity: 0;
-  animation: tool-scan 7s cubic-bezier(0.45, 0, 0.55, 1) 1.5s infinite;
-}
-@keyframes tool-scan { 0% { left: 0; opacity: 0; } 8% { opacity: 1; } 42% { opacity: 1; } 50% { left: 100%; opacity: 0; } 100% { left: 100%; opacity: 0; } }
-[dir="rtl"] .tool-grid::after { animation-name: tool-scan-rtl; }
-@keyframes tool-scan-rtl { 0% { left: 100%; opacity: 0; } 8% { opacity: 1; } 42% { opacity: 1; } 50% { left: 0; opacity: 0; } 100% { left: 0; opacity: 0; } }
 /* specialisation icons draw their strokes */
 .spec-icon { color: rgb(var(--c-temper)); }
 .spec-icon path { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(var(--rd, 0ms) + 250ms); }
 .reveal-on [data-reveal]:not(.is-in) .spec-icon path { stroke-dashoffset: 1; }
 
-/* Mono tag */
 .tag {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  border: 1px solid rgb(var(--c-ink) / 0.16); background: rgb(var(--c-ink) / 0.03);
-  padding: 0.3rem 0.6rem; font-size: var(--fs-note); line-height: 1.2; color: rgb(var(--c-ink) / 0.85);
+  display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 9999px;
+  background: rgb(var(--c-ink) / 0.09); padding: 0.4rem 0.9rem; font-size: var(--fs-note); line-height: 1.25; color: rgb(var(--c-ink) / 0.92);
 }
 
 /* Display styles (sizes come from the type scale) */
-.home-name { line-height: 0.95; letter-spacing: -0.025em; font-size: var(--fs-hero); font-variation-settings: "wdth" 100, "wght" 760; }
-[dir="rtl"] .home-name { letter-spacing: 0; line-height: 1.3; font-size: var(--fs-hero); font-variation-settings: "wght" 800; }
-.home-h2 { font-size: var(--fs-head); line-height: 1.08; letter-spacing: -0.02em; }
-.home-h3 { font-size: var(--fs-title); line-height: 1.15; letter-spacing: -0.01em; }
-:where([dir="rtl"]) .home-h2, :where([dir="rtl"]) .home-h3 { letter-spacing: 0; line-height: 1.4; }
-.home-year { font-size: var(--fs-title); line-height: 1; font-weight: 700; font-variation-settings: "wdth" 80; }
-.home-email { font-size: var(--fs-head); font-weight: 600; letter-spacing: -0.01em; font-variation-settings: "wdth" 92; }
-.footer-name { font-size: var(--fs-title); line-height: 0.95; letter-spacing: -0.02em; font-variation-settings: "wdth" 100, "wght" 760; }
-:where([dir="rtl"]) .footer-name { letter-spacing: 0; line-height: 1.3; font-variation-settings: "wght" 800; }
+.home-h2 { font-size: var(--fs-head); line-height: 1.1; }
+.home-h3 { font-size: var(--fs-title); line-height: 1.2; }
+:where([dir="rtl"]) .home-h2, :where([dir="rtl"]) .home-h3 { line-height: 1.35; }
+.home-year { font-size: var(--fs-title); line-height: 1; font-weight: 700; }
+.home-email { font-size: var(--fs-head); font-weight: 700; }
+.footer-name { font-size: var(--fs-title); line-height: 1.2; }
+
+/* ---------- Stage: the home opening ----------
+   His name is split around him, so he stands inside it and every letter still reads.
+   One unit (--u) scales the whole scene from 1024px to 1440px wide. */
+.stage {
+  --u: calc(min(100vw, 1440px) / 1440);
+  /* The panel's name size: the letters grow a little and the halves move outwards, so he never covers them. */
+  --kn: calc(1 + (var(--k-name, 1) - 1) * 0.4);
+  position: relative; overflow: hidden; height: calc(900 * var(--u)); min-height: 660px;
+  background: radial-gradient(56% 78% at var(--at) 56%, rgb(var(--c-stage)) 0%, #125359 44%, rgb(var(--c-bg)) 100%);
+  --at: 32%;
+}
+[dir="rtl"] .stage { --at: 68%; }
+.stage::after { content: ""; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(transparent, rgb(var(--c-bg))); z-index: 3; pointer-events: none; }
+.stage-name {
+  position: absolute; z-index: 1; top: calc(112 * var(--u)); inset-inline: max(10px, calc(max(40 * var(--u), 50% - 650px) - (var(--k-name, 1) - 1) * 350px)); display: flex; justify-content: space-between;
+  font-size: calc(200 * var(--u) * var(--kn)); font-weight: 800; line-height: 1.15; white-space: nowrap; color: #D7F0EA;
+}
+[dir="ltr"] .stage-name { font-size: calc(158 * var(--u) * var(--kn)); }
+.stage-man {
+  position: absolute; z-index: 2; bottom: 0; height: calc(764 * var(--u)); min-height: 560px; width: auto; max-width: none; inset-inline-start: max(calc(192 * var(--u)), calc(50% - 498px));
+  /* the shoulders dissolve into the light instead of ending at the photo's edge */
+  --edges: linear-gradient(90deg, transparent, #000 17%, #000 83%, transparent);
+  -webkit-mask-image: linear-gradient(#000 58%, transparent 97%), var(--edges); mask-image: linear-gradient(#000 58%, transparent 97%), var(--edges);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+[dir="ltr"] .stage-man { inset-inline-start: max(calc(262 * var(--u)), calc(50% - 458px)); }
+[dir="ltr"] .stage-text { inset-inline-end: max(calc(28 * var(--u)), calc(50% - 650px)); width: min(39%, 520px); }
+.stage-rank { font-size: calc(max(34px, 58 * var(--u)) * var(--k-titles, 1)); line-height: 1.2; white-space: nowrap; }
+[dir="ltr"] .stage-rank { font-size: calc(max(32px, 52 * var(--u)) * var(--k-titles, 1)); }
+.stage-office { margin-top: 8px; font-size: calc(max(18px, 26 * var(--u)) * var(--k-text, 1)); line-height: 1.45; }
+.stage-text { position: absolute; z-index: 4; top: calc(432 * var(--u)); inset-inline-end: max(calc(48 * var(--u)), calc(50% - 612px)); width: min(43%, 540px); }
+@media (max-width: 1023px) {
+  .stage { height: auto; min-height: 0; padding-top: 92px; background: radial-gradient(110% 46% at 50% 40%, rgb(var(--c-stage)), #125359 48%, rgb(var(--c-bg))); }
+  .stage::after { display: none; }
+  .stage-name, [dir="ltr"] .stage-name { position: static; display: block; padding-inline: 20px; font-size: calc(clamp(4.4rem, 23vw, 9rem) * var(--kn)); line-height: 1.1; }
+  [dir="ltr"] .stage-name { font-size: calc(clamp(3.4rem, 18.4vw, 8.4rem) * var(--kn)); line-height: 0.98; }
+  .stage-man { position: relative; display: block; inset: auto; margin: -8px auto 0; height: clamp(380px, 108vw, 640px); min-height: 0; }
+  .stage-name > span { display: block; }
+  .stage-man, [dir="ltr"] .stage-man { -webkit-mask-image: linear-gradient(#000 48%, transparent 86%), var(--edges); mask-image: linear-gradient(#000 48%, transparent 86%), var(--edges); }
+  [dir="ltr"] .stage-man { inset: auto; }
+  [dir="ltr"] .stage-text { inset: auto; width: auto; }
+  .stage-text { position: relative; inset: auto; width: auto; margin-top: -72px; padding: 0 20px 28px; }
+}
+.stage-man--framed { height: calc(620 * var(--u)); min-height: 420px; bottom: calc(60 * var(--u)); border-radius: 28px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; -webkit-mask-image: none; mask-image: none; }
+
+.page-title { font-size: calc(clamp(2.7rem, 1.7rem + 4vw, 5.25rem) * var(--k-titles, 1)); line-height: 1.12; }
+/* The menu floats over the opening of each page */
+.nav-gap { margin-top: -72px; padding-top: 72px; }
+.stage { margin-top: -72px; }
+
+/* The home photograph: a wide band; phones keep more of the people */
+.home-photo { display: block; width: 100%; aspect-ratio: 20 / 9; object-fit: cover; border-radius: 22px; }
+@media (max-width: 639px) { .home-photo { aspect-ratio: 4 / 3; object-position: 32% 50%; } }
+
+/* One column for every page */
+.wrap { margin-inline: auto; width: 100%; max-width: 1320px; padding-inline: 20px; }
+@media (min-width: 640px) { .wrap { padding-inline: 48px; } }
+.figure { font-size: calc(clamp(3.9rem, 2.4rem + 4.6vw, 6.5rem) * var(--k-titles, 1)); line-height: 0.86; }
+.paper-year { font-size: calc(clamp(3.4rem, 2.4rem + 2.4vw, 4.9rem) * var(--k-titles, 1)); line-height: 1; }
+.mail { font-size: clamp(2rem, 0.9rem + 4.7vw, 5rem); line-height: 1.15; }
+
+/* The wide map: text sits in the open sea beside each pin on large screens */
+.jm-wide { position: relative; background: linear-gradient(180deg, rgb(var(--c-bg)), #0A353B 16%, #0A353B 84%, rgb(var(--c-bg))); padding-block: 40px 56px; }
+.jm-map { display: block; width: 100%; height: auto; max-height: none; }
+.jm-stops { display: grid; gap: 28px; margin-top: 24px; }
+@media (min-width: 640px) and (max-width: 1023px) { .jm-stops { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) {
+  .jm-wide { padding: 0; }
+  .jm-map { max-width: 1680px; margin-inline: auto; }
+  .jm-head { position: absolute; inset-inline: 0; top: 7%; text-align: right; }
+  .jm-stops { position: absolute; inset: 0; max-width: 1680px; margin: 0 auto; padding: 0; display: block; }
+  .jm-stop { position: absolute; width: 21rem; direction: inherit; }
+  .jm-stop--gaza-1 { left: 16%; top: 21%; } .jm-stop--gaza-2 { left: 16%; top: 48%; }
+  .jm-stop--johor { right: 19.5%; top: 71%; }
+  [dir="ltr"] .jm-stop--johor { right: 17%; width: 23rem; }
+}
+
+/* Both languages: he stands at the left and the whole name reads in one piece beside him, with the text under it. */
+@media (min-width: 1024px) {
+  .stage, [dir="rtl"] .stage { --at: 23%; }
+  .stage-man, [dir="ltr"] .stage-man { inset-inline: auto; left: calc(50% - 706 * var(--u)); }
+  [dir="rtl"] .stage-name { justify-content: flex-start; gap: 0.26em; font-size: calc(168 * var(--u) * var(--kn)); }
+  [dir="rtl"] .stage-text { top: calc(388 * var(--u)); inset-inline: max(calc(40 * var(--u)), calc(50% - 650px)) auto; width: min(50%, 640px); }
+  [dir="ltr"] .stage { --at: 20%; }
+  [dir="ltr"] .stage-man { left: calc(50% - 752 * var(--u)); }
+  [dir="ltr"] .stage-name { justify-content: flex-start; gap: 0.24em; top: calc(150 * var(--u)); inset-inline: calc(50% - 176 * var(--u)) auto; font-size: calc(118 * var(--u) * var(--kn)); }
+  [dir="ltr"] .stage-text { top: calc(334 * var(--u)); inset-inline: calc(50% - 176 * var(--u)) auto; width: min(56%, 700px); }
+}
+
+/* Opening: the two halves of the name part, and he rises beside them. */
+.stage-name > span { animation: part 1.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.stage-name > span:first-child { --from: 1; } .stage-name > span:last-child { --from: -1; }
+[dir="rtl"] .stage-name > span:first-child { --from: -1; } [dir="rtl"] .stage-name > span:last-child { --from: 1; }
+@keyframes part { from { opacity: 0; transform: translateX(calc(var(--from) * 9vw)); } to { opacity: 1; transform: none; } }
+.stage-man { animation: rise 1.2s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+/* Leaving: the name sinks behind him a little slower than the page (where supported). */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .stage-name { animation: sink linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+    @keyframes sink { to { transform: translateY(150px); opacity: 0.35; } }
+  }
+}
 
 /* Journey: open-ended entry awaiting confirmation (hatched) */
 .jr-unconfirmed {
@@ -181,6 +243,7 @@ a.panel:hover, .panel--lift:hover { transform: translateY(-2px); }
 
 /* Record marks (publication type) */
 .rec { display: inline-block; width: 11px; height: 11px; flex: none; }
+.rec--on { filter: brightness(0.35); }
 .rec--journal { background: rgb(var(--c-ink)); border-radius: 9999px; }
 .rec--conference { border: 1.75px solid rgb(var(--c-anneal)); border-radius: 9999px; }
 .rec--book-chapter { background: rgb(var(--c-temper)); transform: rotate(45deg) scale(0.82); }
@@ -216,7 +279,7 @@ a.panel:hover, .panel--lift:hover { transform: translateY(-2px); }
 
 /* Journey map (JourneyMap.tsx). Final state is the default (no-JS safe);
    hidden states only apply once RevealController has set .reveal-on. */
-.jm-dot { fill: rgb(var(--c-ink) / 0.24); }
+.jm-dot { fill: #1F6265; }
 .jm-arc { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .reveal-on .jm:not(.is-in) .jm-arc { stroke-dashoffset: 1; }
 .reveal-on .jm.is-in .jm-arc { animation: jm-draw 1.7s 0.35s cubic-bezier(0.65, 0, 0.35, 1) both; }
@@ -227,34 +290,23 @@ a.panel:hover, .panel--lift:hover { transform: translateY(-2px); }
 @keyframes jm-pin { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
 .jm-ring { transform-box: fill-box; transform-origin: center; opacity: 0; animation: jm-ring 2.6s ease-out infinite; animation-delay: var(--d, 0s); }
 @keyframes jm-ring { from { transform: scale(1); opacity: 0.6; } to { transform: scale(4.5); opacity: 0; } }
-.reveal-on .jm:not(.is-in) .jm-card { opacity: 0; transform: translateY(calc(-50% + 8px)); }
+.reveal-on .jm:not(.is-in) .jm-card { opacity: 0; transform: translateY(14px); }
 .jm-card { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d, 0s); }
 .reveal-on .jm:not(.is-in) .jm-traveller { opacity: 0; }
 .jm-traveller { transition: opacity 0.4s ease 2.2s; }
 
-/* Reading progress (scroll-driven; hidden where unsupported) */
-.scroll-progress { display: none; }
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    display: block; position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60;
-    background: rgb(var(--c-temper)); transform-origin: left center;
-    animation: scroll-progress linear both; animation-timeline: scroll(root);
-  }
-  [dir="rtl"] .scroll-progress { transform-origin: right center; }
-}
-@keyframes scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* CV: print-ready document (also used to generate the public PDFs) */
 @page { size: A4; margin: 16mm 15mm; }
 @media print {
   html, body { background: #ffffff !important; background-image: none !important; overflow: visible !important; }
-  .bg-paper, .bg-dots { background-image: none !important; background-color: #ffffff !important; }
+  .bg-paper, .lit { background-image: none !important; background-color: #ffffff !important; }
   ::-webkit-scrollbar { display: none; width: 0; height: 0; }
   .cv-row, .cv-block { break-inside: avoid; }
   .cv-h { break-after: avoid; }
   a { text-decoration: none !important; }
   [data-reveal], .tl-bar, .draw-line, .hero-in { opacity: 1 !important; transform: none !important; animation: none !important; }
-  .scroll-progress, .panel::before { display: none !important; }
+  
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -265,12 +317,11 @@ a.panel:hover, .panel--lift:hover { transform: translateY(-2px); }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .pulse-dot::after, .jm-ring, .scroll-progress { display: none !important; }
+  .pulse-dot::after, .jm-ring { display: none !important; }
   .jm-arc { stroke-dashoffset: 0 !important; animation: none !important; }
   .jm-pin { opacity: 1 !important; transform: none !important; animation: none !important; }
   .jm-card { opacity: 1 !important; }
   .jm-traveller { display: none !important; }
-  .tool-grid::after { display: none !important; }
   .tool-logo { opacity: 1 !important; filter: none !important; }
 }
 

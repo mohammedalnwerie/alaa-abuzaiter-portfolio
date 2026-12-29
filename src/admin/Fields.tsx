@@ -73,7 +73,7 @@ export function FieldInput({ field: f, item, onChange, error, works }: Props) {
   } else if (f.type === "period") {
     control = <PeriodInput f={f} item={item} onChange={onChange} bad={!!error} />;
   } else if (f.type === "image") {
-    control = <ImageInput value={value} onChange={write} />;
+    control = <ImageInput value={value} onChange={write} transparent={f.transparent} removable={!f.required} />;
   } else {
     control = <WorksPicker works={works} value={value ?? []} onChange={write} />;
   }
@@ -105,7 +105,7 @@ function BiList({ value, onChange, bad }: { value: { ar: string; en: string }[];
   return (
     <div className="space-y-3">
       {value.map((row, i) => (
-        <div key={i} className="flex items-start gap-2 border border-ink/10 bg-ink/[0.02] p-3">
+        <div key={i} className="flex items-start gap-2 rounded-2xl border border-ink/10 bg-ink/[0.02] p-3">
           <div className="grid flex-1 gap-2 md:grid-cols-2">
             {(["ar", "en"] as const).map((s) => <input key={s} type="text" dir={s === "ar" ? "rtl" : "ltr"} lang={s} aria-label={`البند ${i + 1} (${s === "ar" ? "بالعربي" : "بالإنجليزي"})`} value={row[s]} onChange={(e) => onChange(value.map((r, k) => (k === i ? { ...r, [s]: e.target.value } : r)))} className={inputCls(bad && !row[s].trim())} />)}
           </div>
@@ -171,33 +171,34 @@ function PeriodInput({ f, item, onChange, bad }: { f: Extract<Field, { type: "pe
   );
 }
 
-function ImageInput({ value, onChange }: { value?: string; onChange: (v: string) => void }) {
+function ImageInput({ value, onChange, transparent, removable }: { value?: string; onChange: (v?: string) => void; transparent?: boolean; removable: boolean }) {
   const [state, setState] = useState<"" | "busy" | string>("");
   const pick = async (file?: File) => {
     if (!file) return;
     setState("busy");
     try {
-      const blob = await preparePhoto(file);
-      const name = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-      const { error } = await supabase.storage.from("media").upload(name, blob, { contentType: "image/jpeg", cacheControl: "31536000" });
+      const blob = await preparePhoto(file, transparent);
+      const name = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.${blob.type === "image/webp" ? "webp" : blob.type === "image/png" ? "png" : "jpg"}`;
+      const { error } = await supabase.storage.from("media").upload(name, blob, { contentType: blob.type, cacheControl: "31536000" });
       if (error) throw error;
       onChange(supabase.storage.from("media").getPublicUrl(name).data.publicUrl);
       setState("");
     } catch (e) {
-      setState((e as Error).message === "type" ? "اختر صورة JPG أو PNG أو WebP." : "ما انرفعت الصورة. تأكد من الإنترنت وجرّب مرة ثانية.");
+      setState((e as Error).message === "opaque" ? "هالصورة خلفيتها مش شفافة." : (e as Error).message === "type" ? "اختر صورة JPG أو PNG أو WebP." : "ما انرفعت الصورة. تأكد من الإنترنت وجرّب مرة ثانية.");
     }
   };
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <div className="flex h-36 w-32 items-center justify-center overflow-hidden border border-ink/15 bg-vellum">
+      <div className="flex h-36 w-32 items-center justify-center overflow-hidden rounded-2xl border border-ink/15 bg-vellum">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {value ? <img src={assetPath(value)} alt="" className="h-full w-full object-cover" /> : <span className="text-note text-nickel">ما في صورة</span>}
+        {value ? <img src={assetPath(value)} alt="" className={`h-full w-full ${transparent ? "object-contain object-bottom" : "object-cover"}`} /> : <span className="text-note text-nickel">ما في صورة</span>}
       </div>
       <div className="min-w-0 flex-1">
-        <label className={`inline-flex min-h-[44px] cursor-pointer items-center border border-ink/25 px-4 text-body font-semibold hover:border-ink/60 focus-within:outline focus-within:outline-2 focus-within:outline-temper ${state === "busy" ? "pointer-events-none opacity-50" : ""}`}>
+        <label className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border border-ink/25 px-4 text-body font-semibold hover:border-ink/60 focus-within:outline focus-within:outline-2 focus-within:outline-temper ${state === "busy" ? "pointer-events-none opacity-50" : ""}`}>
           {state === "busy" ? "عم ترفع…" : value ? "غيّر الصورة" : "اختر صورة"}
           <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => { pick(e.target.files?.[0]); e.target.value = ""; }} />
         </label>
+        {removable && value && <Button look="quiet" onClick={() => onChange(undefined)}>شيلها</Button>}
         <p className="mt-2 text-note leading-relaxed text-nickel">بنصغّرها وبنشيل بيانات الموقع والجهاز منها قبل الرفع.</p>
         {state && state !== "busy" && <p role="alert" className="mt-1 text-note font-medium text-[#F0958B]">{state}</p>}
       </div>
@@ -209,7 +210,7 @@ export function WorksPicker({ works, value, onChange, max }: { works: Props["wor
   const [q, setQ] = useState("");
   const list = works.filter((w) => `${w.title} ${w.year}`.toLowerCase().includes(q.trim().toLowerCase()));
   return (
-    <div className="border border-ink/15">
+    <div className="overflow-hidden rounded-2xl border border-ink/15">
       <input type="search" dir="auto" aria-label="ابحث بالأبحاث" placeholder="ابحث بالعنوان أو السنة" value={q} onChange={(e) => setQ(e.target.value)} className="w-full border-b border-ink/15 bg-transparent px-3.5 py-2.5 text-body placeholder:text-ink/35 focus:border-temper focus:outline-none" />
       <ul className="max-h-72 overflow-y-auto" dir="ltr">
         {list.map((w) => {
@@ -218,7 +219,7 @@ export function WorksPicker({ works, value, onChange, max }: { works: Props["wor
             <li key={w.id}>
               <label className={`flex min-h-[44px] cursor-pointer items-start gap-3 px-3.5 py-2.5 text-body leading-snug hover:bg-ink/[0.04] ${on ? "text-ink" : "text-ink/75"}`}>
                 <input type="checkbox" checked={on} disabled={!on && !!max && value.length >= max} onChange={() => onChange(on ? value.filter((x) => x !== w.id) : [...value, w.id])} className={`mt-0.5 h-5 w-5 flex-none accent-[#E0A852] ${ring}`} />
-                <span><span className="me-2 font-plexmono text-note text-temper-text">{w.year}</span>{w.title}</span>
+                <span><span className="me-2 font-text text-note text-temper-text">{w.year}</span>{w.title}</span>
               </label>
             </li>
           );

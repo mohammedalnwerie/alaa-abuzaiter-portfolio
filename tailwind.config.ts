@@ -19,6 +19,7 @@ const config: Config = {
         // whole site is dark on screen and light in print. ink = foreground, vellum = surface.
         ink: { DEFAULT: "rgb(var(--c-ink) / <alpha-value>)", soft: "rgb(var(--c-ink-soft) / <alpha-value>)" },
         vellum: { DEFAULT: "rgb(var(--c-bg) / <alpha-value>)", deep: "rgb(var(--c-bg-deep) / <alpha-value>)" },
+        oncopper: "rgb(var(--c-on-copper) / <alpha-value>)",
         plate: "rgb(var(--c-plate) / <alpha-value>)",
         nickel: "rgb(var(--c-nickel) / <alpha-value>)",
         temper: {
@@ -76,15 +77,11 @@ const config: Config = {
         hero: "var(--fs-hero)",
       },
       fontFamily: {
-        // V4 homepage type system
-        archivo: ["var(--font-archivo)", "system-ui", "sans-serif"],
-        plexsans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
-        plexmono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
-        kufi: ["var(--font-kufi)", "sans-serif"],
-        plexarabic: ["var(--font-plex-arabic)", "var(--font-kufi)", "sans-serif"],
-        sans: ["var(--font-plex-sans)", "system-ui", "sans-serif"],
-        arabic: ["var(--font-plex-arabic)", "var(--font-kufi)", "sans-serif"],
-        mono: ["var(--font-plex-mono)", "monospace"],
+        // display: names, titles, figures · text: everything read · mono: BibTeX
+        display: ["var(--font-display)"],
+        text: ["var(--font-text)"],
+        sans: ["var(--font-text)"],
+        mono: ["var(--font-mono)"],
       },
       boxShadow: {
         academic: "0 1px 3px 0 rgba(20, 36, 58, 0.05), 0 1px 2px -1px rgba(20, 36, 58, 0.05)",

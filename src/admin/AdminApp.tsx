@@ -32,7 +32,7 @@ export function AdminApp() {
   }, [check]);
 
   return (
-    <div dir="rtl" lang="ar" className="min-h-dvh bg-vellum font-kufi text-ink">
+    <div dir="rtl" lang="ar" className="min-h-dvh bg-vellum font-text text-ink">
       {stage === "loading" && <p className="p-8 text-body text-nickel">عم نفتح اللوحة…</p>}
       {stage === "signed-out" && <SignIn onDone={check} />}
       {(stage === "not-admin" || stage === "offline") && (
@@ -246,7 +246,7 @@ function Workspace({ email, onOffline }: { email: string; onOffline: () => void 
         <div className="ms-auto flex items-center gap-2">
           <Button look={showPreview ? "line" : "quiet"} aria-pressed={showPreview} onClick={() => setShowPreview(!showPreview)}>معاينة</Button>
           <Button look="main" disabled={publishing.state === "working"} onClick={() => setDialog("publish")}>
-            نشر{changes.length > 0 && <span className="font-plexmono text-note">({changes.length})</span>}
+            نشر{changes.length > 0 && <span className="font-text text-note">({changes.length})</span>}
           </Button>
         </div>
       </header>
@@ -341,7 +341,7 @@ function PublishForm({ changes, issues, busy, onGo, onPublish }: { changes: Chan
     return (
       <div>
         <p className="mb-4 text-body leading-relaxed">كمّل هالخانات قبل النشر:</p>
-        <ul className="divide-y divide-ink/10 border border-ink/10">
+        <ul className="divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10">
           {issues.map((i, k) => (
             <li key={k}>
               <button type="button" onClick={() => onGo(i.section, i.itemId)} className={`block w-full px-4 py-3 text-start hover:bg-ink/5 ${ring}`}>
@@ -378,7 +378,7 @@ function History({ releases, live, pending, busy, onRestore }: { releases: Relea
   const when = (d: string) => new Intl.DateTimeFormat("ar-u-nu-latn", { dateStyle: "medium", timeStyle: "short" }).format(new Date(d));
   if (!releases.length) return <p className="text-body leading-relaxed text-nickel">لسّا ما نشرت من اللوحة. كل مرة بتنشر فيها بتنحفظ نسخة هون، وبتقدر ترجع لها.</p>;
   return (
-    <ul className="divide-y divide-ink/10 border border-ink/10">
+    <ul className="divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10">
       {releases.map((r) => (
         <li key={r.id} className="px-4 py-3.5">
           <div className="flex flex-wrap items-center justify-between gap-3">

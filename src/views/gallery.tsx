@@ -44,9 +44,9 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
     );
   }
 
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const prose = isAr ? "font-plexarabic" : "font-plexsans";
-  const label = isAr ? "font-kufi text-note font-medium" : "font-plexmono text-note font-medium tracking-[0.01em]";
+  const display = "font-display";
+  const prose = "font-text";
+  const label = "font-text text-note font-medium";
   const years = photos.map((p) => p.date?.slice(0, 4)).filter(Boolean).sort() as string[];
   const range = years.length ? (years[0] === years[years.length - 1] ? years[0] : `${years[0]}–${years[years.length - 1]}`) : "";
 
@@ -59,7 +59,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
         lede={isAr ? `${arPhotoCount(photos.length)}${range ? `، ${range}` : ""}. اختر صورة لعرضها كاملة.` : `${photos.length} ${photos.length === 1 ? "photograph" : "photographs"}${range ? `, ${range}` : ""}. Select one to view it full size.`}
       />
 
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 py-14 sm:py-20">
+      <section className="wrap py-14 sm:py-20">
         <GalleryGrid photos={photos} locale={locale} />
       </section>
     </div>

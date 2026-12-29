@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import type { Publication } from "@/content/types";
-import type { HomeSection, SiteSettings, SizeStep } from "@/content/site-settings";
+import { allHomeSections, type HomeSection, type SiteSettings, type SizeStep } from "@/content/site-settings";
 import { assetPath } from "@/lib/asset";
 import { buildCitations, CITED_FIELDS } from "./citation";
 import { FieldInput, WorksPicker } from "./Fields";
@@ -16,7 +16,7 @@ type EditorProps = { section: Section; drafts: Drafts; onChange: (value: Json) =
 const worksOf = (d: Drafts) => [...(d.publications as Publication[])].sort((a, b) => b.year - a.year).map((p) => ({ id: p.id, title: p.title || "بدون عنوان", year: p.year }));
 
 export function SectionEditor(p: EditorProps) {
-  if (p.section.kind === "site") return <Appearance value={p.drafts.site} works={worksOf(p.drafts)} onChange={p.onChange} />;
+  if (p.section.kind === "site") return <Appearance value={p.drafts.site} works={worksOf(p.drafts)} photos={p.drafts.gallery} onChange={p.onChange} />;
   if (p.section.kind === "form") return <Form section={p.section} item={p.drafts[p.section.key]} drafts={p.drafts} onChange={p.onChange} showErrors />;
   return <List {...p} />;
 }
@@ -81,10 +81,10 @@ function List({ section, drafts, onChange, openId, setOpenId, showErrors }: Edit
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
         {!section.fixed && <Button look="main" onClick={add}>+ أضف {section.one}</Button>}
-        {items.length > 7 && <input type="search" aria-label="ابحث بالقائمة" placeholder="ابحث…" value={q} onChange={(e) => setQ(e.target.value)} className="min-h-[44px] min-w-0 flex-1 border border-ink/20 bg-vellum px-3.5 text-body placeholder:text-ink/35 focus:border-temper focus:outline-none sm:max-w-xs" />}
+        {items.length > 7 && <input type="search" aria-label="ابحث بالقائمة" placeholder="ابحث…" value={q} onChange={(e) => setQ(e.target.value)} className="min-h-[44px] min-w-0 flex-1 rounded-xl border border-ink/20 bg-vellum px-3.5 text-body placeholder:text-ink/35 focus:border-temper focus:outline-none sm:max-w-xs" />}
         <span className="text-note text-nickel">{q ? `${seen.length} من ${items.length}` : `العدد: ${items.length}`}</span>
       </div>
-      <ul className="divide-y divide-ink/10 border border-ink/10 bg-vellum-deep">
+      <ul className="divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-vellum-deep">
         {seen.map((i) => {
           const at = items.indexOf(i);
           const bad = Object.keys(problems(section, i)).length > 0;
@@ -102,8 +102,8 @@ function List({ section, drafts, onChange, openId, setOpenId, showErrors }: Edit
                   <span className="block text-body font-semibold leading-snug text-ink" dir="auto">{section.title!(i) || <span className="text-nickel">{section.one} بدون اسم</span>}</span>
                   {section.sub && <span className="mt-1 block truncate text-note text-nickel">{section.sub(i)}</span>}
                 </span>
-                {badge && <span className="flex-none border border-temper/50 px-2 py-0.5 text-note text-temper-text">{badge}</span>}
-                {bad && <span className="flex-none border border-[#E5766B]/60 px-2 py-0.5 text-note text-[#F0958B]">ناقص</span>}
+                {badge && <span className="flex-none rounded-full border border-temper/50 px-2 py-0.5 text-note text-temper-text">{badge}</span>}
+                {bad && <span className="flex-none rounded-full border border-[#E5766B]/60 px-2 py-0.5 text-note text-[#F0958B]">ناقص</span>}
               </button>
               {section.ordered && !q && (
                 <span className="flex flex-none items-center border-s border-ink/10">
@@ -123,20 +123,22 @@ function List({ section, drafts, onChange, openId, setOpenId, showErrors }: Edit
 const STEPS: { value: SizeStep; label: string }[] = [{ value: "small", label: "صغير" }, { value: "normal", label: "عادي" }, { value: "large", label: "كبير" }];
 const HOME: Record<HomeSection, { label: string; note: string }> = {
   figures: { label: "الأرقام", note: "عدد الأعمال والمساقات" },
+  areas: { label: "مجالات البحث", note: "أسماء المحاور وعدد أبحاث كل واحد" },
+  photo: { label: "الصورة العريضة", note: "بتختارها تحت من معرض الصور" },
   journey: { label: "الخريطة والمسيرة", note: "غزة، جوهور، غزة" },
   papers: { label: "الأبحاث المختارة", note: "البطاقات اللي بتختارها تحت" },
   contact: { label: "التواصل", note: "البريد الأكاديمي" },
 };
 const NORMAL: SiteSettings["sizes"] = { name: "normal", titles: "normal", text: "normal" };
 
-function Appearance({ value, works, onChange }: { value: SiteSettings; works: { id: string; title: string; year: number }[]; onChange: (v: Json) => void }) {
+function Appearance({ value, works, photos, onChange }: { value: SiteSettings; works: { id: string; title: string; year: number }[]; photos: Json[]; onChange: (v: Json) => void }) {
   const size = (key: keyof SiteSettings["sizes"], label: string, note: string) => (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 py-4 last:border-b-0">
       <div><p className="text-body font-semibold">{label}</p><p className="text-note text-nickel">{note}</p></div>
       <Segments label={label} value={value.sizes[key]} options={STEPS} onChange={(v) => onChange({ ...value, sizes: { ...value.sizes, [key]: v } })} />
     </div>
   );
-  const rows = value.homeSections;
+  const rows = allHomeSections(value.homeSections);
   const move = (i: number, d: number) => { const n = [...rows]; const [x] = n.splice(i, 1); n.splice(i + d, 0, x); onChange({ ...value, homeSections: n }); };
   const missing = value.featuredIds.filter((id) => !works.some((w) => w.id === id));
   return (
@@ -147,7 +149,7 @@ function Appearance({ value, works, onChange }: { value: SiteSettings; works: { 
           {!same(value.sizes, NORMAL) && <Button look="quiet" onClick={() => onChange({ ...value, sizes: NORMAL })}>رجّعها عادي</Button>}
         </div>
         <p className="mt-1 text-body text-nickel">بتتغيّر بكل الصفحات مع بعض، وبتضل متناسقة.</p>
-        <div className="mt-4 border border-ink/10 bg-vellum-deep px-5">
+        <div className="mt-4 rounded-2xl border border-ink/10 bg-vellum-deep px-5">
           {size("name", "اسم الدكتور", "بأول الصفحة الرئيسية")}
           {size("titles", "العناوين والأرقام", "عناوين الصفحات والأقسام والبنود")}
           {size("text", "النصوص", "الفقرات والتواريخ والتفاصيل")}
@@ -156,7 +158,7 @@ function Appearance({ value, works, onChange }: { value: SiteSettings; works: { 
       <section>
         <h2 className="text-title font-bold">أقسام الرئيسية</h2>
         <p className="mt-1 text-body text-nickel">الصورة والاسم والمنصب دايماً بالأول.</p>
-        <ul className="mt-4 divide-y divide-ink/10 border border-ink/10 bg-vellum-deep">
+        <ul className="mt-4 divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-vellum-deep">
           {rows.map((r, i) => (
             <li key={r.id} className="flex items-center gap-2 ps-5">
               <label className="flex min-h-[64px] flex-1 cursor-pointer items-center gap-4">
@@ -168,6 +170,22 @@ function Appearance({ value, works, onChange }: { value: SiteSettings; works: { 
             </li>
           ))}
         </ul>
+      </section>
+      <section>
+        <h2 className="text-title font-bold">الصورة العريضة</h2>
+        <p className="mb-4 mt-1 text-body text-nickel">من الصور الموافق على نشرها بالمعرض. الأنسب صورة عريضة.</p>
+        <div role="radiogroup" aria-label="الصورة العريضة" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {photos.filter((p) => p.approved && p.src).map((p, i) => {
+            const on = value.homePhotoId ? p.id === value.homePhotoId : i === 0;
+            return (
+              <button key={p.id} type="button" role="radio" aria-checked={on} onClick={() => onChange({ ...value, homePhotoId: p.id })} className={`overflow-hidden rounded-2xl border-2 text-start ${ring} ${on ? "border-temper" : "border-transparent hover:border-ink/30"}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={assetPath(p.src)} alt="" loading="lazy" className="aspect-[2/1] w-full object-cover" />
+                <span className="block truncate bg-vellum-deep px-3 py-2 text-note">{p.caption?.ar}</span>
+              </button>
+            );
+          })}
+        </div>
       </section>
       <section>
         <h2 className="text-title font-bold">الأبحاث المختارة</h2>

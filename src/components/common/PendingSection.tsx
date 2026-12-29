@@ -17,18 +17,16 @@ interface PendingSectionProps {
 export function PendingSection({ locale, kicker, title, reason, fields }: PendingSectionProps) {
   const isAr = locale === "ar";
   const L = (en: string, ar: string) => (isAr ? ar : en);
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const prose = isAr ? "font-plexarabic" : "font-plexsans";
-  const label = isAr
-    ? "font-kufi text-note font-medium"
-    : "font-plexmono text-note font-medium tracking-[0.01em]";
+  const display = "font-display";
+  const prose = "font-text";
+  const label = "font-text text-note font-medium";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
 
   return (
     <div className="bg-paper text-ink">
       <header className="border-b border-ink/15">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-8 pt-12 sm:pt-20 pb-12 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-end">
+        <div className="wrap pt-12 sm:pt-20 pb-12 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8 items-end">
           <div className="lg:col-span-7">
             <p className={`${label} text-temper-text flex items-center gap-3`}>
               <span aria-hidden className="h-px w-8 bg-temper" />
@@ -40,17 +38,17 @@ export function PendingSection({ locale, kicker, title, reason, fields }: Pendin
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8">
+      <div className="wrap py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-8">
         <div className="lg:col-span-4">
           <h2 className={`${display} home-h3 font-bold`}>{L("Before anything is published", "قبل نشر أي بند")}</h2>
-          <p className={`mt-4 text-body leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>
+          <p className={`mt-4 text-body leading-relaxed text-nickel`}>
             {L(
               "Each entry needs these details, a source, and approval from Dr. AbuZaiter. People named or shown need to consent.",
               "يحتاج كل بند إلى هذه التفاصيل ومصدر وموافقة الدكتور أبو زعيتر، وموافقة الأشخاص المذكورين أو الظاهرين."
             )}
           </p>
         </div>
-        <div className="lg:col-span-8 border border-dashed border-temper/70 p-6 sm:p-8">
+        <div className="lg:col-span-8 rounded-[22px] border border-dashed border-temper/60 p-6 sm:p-8">
           <ol className="space-y-0">
             {fields.map((f) => (
               <li key={f.en} className={`${display} border-b border-ink/10 py-3 text-body last:border-b-0`}>

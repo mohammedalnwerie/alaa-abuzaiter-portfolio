@@ -19,7 +19,7 @@ export type Field = Base &
     | { type: "biList" }
     /** start/end. period: one string; dates: startDate/endDate; months=false keeps years only */
     | { type: "period"; mode: "period" | "dates"; months: boolean; open: boolean }
-    | { type: "image" }
+    | { type: "image"; transparent?: boolean }
     | { type: "works" }
   );
 
@@ -70,6 +70,7 @@ export const SECTIONS: Section[] = [
     about: "الرتبة والمنصب والصورة والنبذة. بتظهر بالرئيسية ونبذة والسيرة وأسفل كل صفحة.",
     fields: [
       { key: "photo", label: "الصورة الشخصية", type: "image", required: true },
+      { key: "photoCutout", label: "صورة بدون خلفية (للرئيسية)", type: "image", transparent: true, help: "PNG أو WebP بخلفية شفافة. إذا غيّرت الصورة الشخصية غيّر هاي كمان. وإذا شلتها، الرئيسية بتعرض الصورة العادية." },
       { key: "academicRank", label: "الرتبة الأكاديمية", type: "bi", required: true, help: "إذا غيّرتها، راجع كمان نص النبذة تحت لأنه بيذكر الرتبة." },
       { key: "administrativeRole", label: "المنصب الإداري", type: "bi", required: true },
       { key: "fullNameFormal", label: "الاسم الكامل", type: "bi", required: true, help: "بصفحة نبذة والسيرة الذاتية." },
@@ -82,20 +83,20 @@ export const SECTIONS: Section[] = [
     ],
   },
   {
-    key: "leadership", label: "المناصب القيادية", group: "me", page: "leadership", kind: "list", one: "منصب",
-    about: "المناصب الإدارية. الموقع بيرتبها حسب التاريخ لحاله.",
+    key: "leadership", label: "المناصب القيادية", group: "me", page: "academic-journey", kind: "list", one: "منصب",
+    about: "بتظهر بصفحة المسيرة والمناصب، والمنصب الحالي أول وأكبر واحد. الموقع بيرتبها حسب التاريخ.",
     title: (i) => i.title?.ar, sub: (i) => `${i.startDate} – ${i.isCurrent ? "حتى الآن" : i.endDate}`, badge: (i) => (i.isCurrent ? "الحالي" : undefined),
     create: () => ({ id: id("role"), title: bi(), institution: bi(), startDate: "", endDate: "Currently", isCurrent: true, verifiedSource: bi(), responsibilitiesPlaceholder: bi(), achievementsPlaceholder: bi() }),
     fields: [
       { key: "title", label: "المنصب", type: "bi", required: true },
       { key: "institution", label: "المؤسسة", type: "bi", required: true },
       { key: "dates", label: "المدة", type: "period", mode: "dates", months: true, open: true, required: true },
-      { key: "verifiedSource", label: "المصدر", type: "bi", required: true, help: "من وين المعلومة؟ مثلاً: قرار تكليف رسمي." },
+      { key: "verifiedSource", label: "المصدر", type: "bi", help: "من وين المعلومة؟ للتوثيق عندك بس، ما بتظهر على الموقع." },
     ],
   },
   {
     key: "career", label: "الوظائف والتعيينات", group: "me", page: "academic-journey", kind: "list", one: "وظيفة", ordered: true,
-    about: "الخط الزمني بصفحة المسيرة وقسم الخبرات بالسيرة. رتّبها من الأحدث للأقدم.",
+    about: "صفحة المسيرة بترتبها حسب التاريخ، والسيرة الذاتية بترتيبك هون: من الأحدث للأقدم.",
     title: (i) => i.roleAr, sub: (i) => `${periodText(i.period)} · ${i.institution?.ar ?? ""}`, badge: (i) => (i.isPartTime && i.isCurrent && !i.confirmed ? "بانتظار التأكيد" : i.isCurrent ? "الحالي" : undefined),
     create: () => ({ id: id("career"), roleOriginal: "", roleAr: "", roleEn: "", institution: bi(), period: "", kind: "academic" }),
     fields: [
@@ -104,7 +105,7 @@ export const SECTIONS: Section[] = [
       { key: "period", label: "المدة", type: "period", mode: "period", months: true, open: true, required: true },
       { key: "kind", label: "النوع", type: "select", options: KINDS, show: (i) => !i.isPartTime },
       { key: "isPartTime", label: "تعيين غير متفرغ", type: "bool" },
-      { key: "confirmed", label: "الدكتور أكّد إنه التعيين مستمر", type: "bool", show: (i) => i.isPartTime && i.isCurrent, note: "بدونها بيظهر على الموقع «بانتظار التأكيد»." },
+      { key: "confirmed", label: "الدكتور أكّد إنه التعيين مستمر", type: "bool", show: (i) => i.isPartTime && i.isCurrent, note: "بدونها بيظهر على الموقع «مستمر حسب السيرة الذاتية»." },
     ],
   },
   {
@@ -173,7 +174,7 @@ export const SECTIONS: Section[] = [
     ],
   },
   {
-    key: "awards", label: "الجوائز", group: "teach", page: "awards", kind: "list", one: "جائزة",
+    key: "awards", label: "الجوائز", group: "teach", page: "activities", kind: "list", one: "جائزة",
     about: "الجوائز والتكريمات. الموقع بيرتبها حسب السنة.",
     title: (i) => i.title?.ar, sub: (i) => `${i.year}${i.yearInferred ? "*" : ""} · ${i.organization?.ar ?? ""}`,
     create: () => ({ id: id("award"), title: bi(), organization: bi(), year: thisYear, location: bi(), status: "verified" }),
@@ -187,7 +188,7 @@ export const SECTIONS: Section[] = [
   },
   {
     key: "workshops", label: "الدورات وورش العمل", group: "teach", page: "activities", kind: "list", one: "دورة", ordered: true,
-    about: "التطوير المهني. الدورة الجديدة بتظهر تحت «تدريب آخر».",
+    about: "بتظهر بصفحة الجوائز والتدريب، بالترتيب اللي بتختاره هون.",
     title: (i) => i.title?.ar, sub: (i) => [i.year, i.organizer?.ar].filter(Boolean).join(" · ") || "بدون سنة أو جهة",
     create: () => ({ id: id("ws"), title: bi() }),
     fields: [
@@ -285,6 +286,7 @@ export function changesBetween(before: Record<SectionKey, Json>, after: Record<S
     } else if (s.kind === "site") {
       if (!eq(a.sizes, b.sizes)) out.push({ section: s.key, kind: "edited", name: "أحجام الخط" });
       if (!eq(a.homeSections, b.homeSections)) out.push({ section: s.key, kind: "edited", name: "أقسام الرئيسية" });
+      if (!eq(a.homePhotoId, b.homePhotoId)) out.push({ section: s.key, kind: "edited", name: "صورة الرئيسية" });
       if (!eq(a.featuredIds, b.featuredIds)) out.push({ section: s.key, kind: "edited", name: "الأبحاث المختارة" });
     } else {
       const was = new Map(a.map((x: Json) => [x.id, x]));

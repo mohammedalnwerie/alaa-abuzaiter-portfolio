@@ -25,11 +25,9 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
   const isAr = locale === "ar";
   const L = (en: string, ar: string) => (isAr ? ar : en);
 
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const prose = isAr ? "font-plexarabic" : "font-plexsans";
-  const label = isAr
-    ? "font-kufi text-note font-medium"
-    : "font-plexmono text-note font-medium tracking-[0.01em]";
+  const display = "font-display";
+  const prose = "font-text";
+  const label = "font-text text-note font-medium";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
 
@@ -69,11 +67,11 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
       />
 
       {/* ================= Areas: one card each, papers fold open ================= */}
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 pb-24 pt-10 sm:pt-12">
-        <ul className={`mb-6 flex flex-wrap gap-x-5 gap-y-1 text-note text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`} aria-hidden>
+      <div className="wrap pb-24 pt-10 sm:pt-12">
+        <ul className={`mb-6 flex flex-wrap gap-x-5 gap-y-1 text-note text-nickel font-text`} aria-hidden>
           <li className="inline-flex items-center gap-2"><span className="rec rec--journal" /> {typeName.journal}</li>
           <li className="inline-flex items-center gap-2"><span className="rec rec--conference" /> {typeName.conference}</li>
-          <li className="inline-flex items-center gap-2 font-plexmono">{y0}–{y1}</li>
+          <li className="inline-flex items-center gap-2 font-text">{y0}–{y1}</li>
         </ul>
 
         <ol className="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
@@ -88,10 +86,9 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
               <section aria-labelledby={`${r.id}-title`}>
                 <div className="flex items-center justify-between gap-3">
                   <p className="flex items-center gap-2">
-                    <span className="font-plexmono text-note text-temper-text">{String(i + 1).padStart(2, "0")}</span>
-                    <span className={`border border-ink/15 px-1.5 py-0.5 text-note text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>{r.step[locale]}</span>
+                    <span className="tag">{r.step[locale]}</span>
                   </p>
-                  <span className={`text-note text-nickel ${isAr ? "font-kufi" : "font-plexmono"}`}>
+                  <span className={`text-note text-nickel font-text`}>
                     {r.papers.length > 0 ? countText(r.papers.length) : L("Leadership & teaching", "محور قيادي وتعليمي")}
                   </span>
                 </div>
@@ -103,7 +100,7 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
 
                 <ul className="mt-4 flex flex-wrap gap-1.5" dir="ltr" lang="en" style={{ justifyContent: isAr ? "flex-end" : "flex-start" }}>
                   {r.pillar.keywords.slice(0, 4).map((k) => (
-                    <li key={k} className="tag font-plexmono !py-1 !text-note">{k}</li>
+                    <li key={k} className="tag font-text !py-1 !text-note">{k}</li>
                   ))}
                 </ul>
 
@@ -119,7 +116,7 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
                         </div>
                       ))}
                     </div>
-                    <div className="mt-1 flex justify-between font-plexmono text-note text-nickel">
+                    <div className="mt-1 flex justify-between font-text text-note text-nickel">
                       <span>{y0}</span>
                       <span>{y1}</span>
                     </div>
@@ -131,16 +128,16 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
                     <summary className={`${display} ${focus} flex cursor-pointer list-none items-center justify-between gap-3 text-note font-semibold text-ink/85 hover:text-temper-text [&::-webkit-details-marker]:hidden`}>
                       <span className="group-open:hidden">{L(`Show the ${r.papers.length} papers`, `اعرض الأبحاث (${r.papers.length})`)}</span>
                       <span className="hidden group-open:inline">{L("Hide the papers", "إخفاء الأبحاث")}</span>
-                      <span aria-hidden className="font-plexmono text-lead leading-none text-temper transition-transform duration-300 group-open:rotate-45">+</span>
+                      <span aria-hidden className="font-text text-lead leading-none text-temper transition-transform duration-300 group-open:rotate-45">+</span>
                     </summary>
                     <ol className="mt-3">
                       {r.papers.map((p) => (
                         <li key={p.id} className="grid grid-cols-[3rem_1fr] gap-3 border-b border-ink/10 py-3.5 last:border-b-0">
-                          <span className="pt-0.5 font-plexmono text-note text-nickel">{p.year}</span>
+                          <span className="pt-0.5 font-text text-note text-nickel">{p.year}</span>
                           <div dir="ltr" lang="en" className="text-left">
                             <p className="flex items-center gap-2">
                               <span aria-hidden className={`rec rec--${p.type} !h-[8px] !w-[8px]`} />
-                              <span className={isAr ? "font-kufi text-note text-nickel" : "font-plexmono text-note text-nickel"} lang={locale} dir={isAr ? "rtl" : "ltr"}>
+                              <span className={isAr ? "font-text text-note text-nickel" : "font-text text-note text-nickel"} lang={locale} dir={isAr ? "rtl" : "ltr"}>
                                 {typeName[p.type]}
                               </span>
                             </p>
@@ -149,15 +146,15 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
                                 href={`https://doi.org/${p.doi}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className={`${focus} mt-1 block font-plexsans text-body leading-snug text-ink hover:text-anneal-light`}
+                                className={`${focus} mt-1 block font-text text-body leading-snug text-ink hover:text-anneal-light`}
                               >
                                 {p.title} <span aria-hidden className="text-anneal">↗</span>
                                 <span className="sr-only">{L(" (opens the publisher's record)", " (يفتح سجل الناشر)")}</span>
                               </a>
                             ) : (
-                              <p className="mt-1 font-plexsans text-body leading-snug text-ink">{p.title}</p>
+                              <p className="mt-1 font-text text-body leading-snug text-ink">{p.title}</p>
                             )}
-                            <p className="mt-0.5 font-plexmono text-note text-nickel">{p.sourceName}</p>
+                            <p className="mt-0.5 font-text text-note text-nickel">{p.sourceName}</p>
                           </div>
                         </li>
                       ))}
@@ -167,8 +164,8 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
                   <ul className="mt-5 border-t border-ink/10 pt-2">
                     <li className="border-b border-ink/10 py-3">
                       <p className={`${label} text-nickel`}>{L("Administrative role", "المنصب الإداري")}</p>
-                      <Link href={`/${locale}/leadership`} className={`${display} ${focus} mt-1 block text-body font-semibold text-ink hover:text-temper-text`}>
-                        {profileData.administrativeRole[locale]} <span className="font-plexmono text-note font-normal text-nickel">· 02/2025–</span>
+                      <Link href={`/${locale}/academic-journey#leadership`} className={`${display} ${focus} mt-1 block text-body font-semibold text-ink hover:text-temper-text`}>
+                        {profileData.administrativeRole[locale]} <span className="font-text text-note font-normal text-nickel">· 02/2025–</span>
                       </Link>
                     </li>
                     <li className="border-b border-ink/10 py-3">
@@ -179,15 +176,12 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
                     </li>
                     {aiWorkshop && (
                       <li className="py-3">
-                        <p className={`${label} text-nickel`}>{L("Professional development", "التطوير المهني")}</p>
+                        <p className={`${label} text-nickel`}>{L("Workshop", "ورشة عمل")}</p>
                         <Link href={`/${locale}/activities`} className={`${display} ${focus} mt-1 block text-body font-semibold text-ink hover:text-temper-text`}>
-                          {aiWorkshop.title[locale]} <span className="font-plexmono text-note font-normal text-nickel">· {aiWorkshop.year}</span>
+                          {aiWorkshop.title[locale]} <span className="font-text text-note font-normal text-nickel">· {aiWorkshop.year}</span>
                         </Link>
                       </li>
                     )}
-                    <li className={`pt-1 text-note leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>
-                      {L("No published papers are linked to this area yet.", "لا ترتبط بهذا المحور أبحاث منشورة بعد.")}
-                    </li>
                   </ul>
                 )}
               </section>
@@ -198,12 +192,12 @@ export default async function ResearchPage({ params }: ResearchPageProps) {
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Link
             href={`/${locale}/publications`}
-            className={`${display} ${focus} inline-flex items-center gap-3 bg-temper px-6 py-3.5 text-body font-semibold text-vellum transition-colors hover:bg-temper-light`}
+            className={`${display} ${focus} inline-flex items-center gap-3 bg-temper rounded-xl px-6 py-3.5 text-body font-semibold text-oncopper transition-colors hover:bg-temper-light`}
           >
             {L(`Open the publication library (${publicationsData.length})`, `افتح مكتبة المنشورات (${publicationsData.length})`)}
             <span aria-hidden>{arrow}</span>
           </Link>
-          <Link href={`/${locale}/conferences`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
+          <Link href={`/${locale}/publications?type=conference`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
             {L("Conference papers", "أوراق المؤتمرات")} <span aria-hidden>{arrow}</span>
           </Link>
         </div>

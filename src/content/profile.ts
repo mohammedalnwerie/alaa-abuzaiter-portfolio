@@ -37,6 +37,7 @@ const profileDataDefault: ProfileData = {
   emailStatus: "verified", // approved by Dr. AbuZaiter for public contact (2026-11-09)
   // Portrait supplied and approved by Dr. AbuZaiter (2026-11-08).
   photo: "/portrait/alaa-abuzaiter.jpg",
+  photoCutout: "/portrait/alaa-abuzaiter-cutout.webp",
   photoAlt: {
     ar: "صورة للدكتور المهندس علاء أبو زعيتر",
     en: "Portrait of Dr. Eng. Alaa A. AbuZaiter",

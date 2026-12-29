@@ -5,7 +5,6 @@ import { Locale } from "@/content/types";
 import { profileData } from "@/content/profile";
 import { publicationsData } from "@/content/publications";
 import { coursesData } from "@/content/courses";
-import { leadershipRoles } from "@/content/leadership";
 import { educationData } from "@/content/academic-journey";
 import { getDictionary } from "@/content/translations";
 import { RevealController } from "@/components/home/RevealController";
@@ -34,13 +33,12 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const isAr = locale === "ar";
   const L = (en: string, ar: string) => (isAr ? ar : en);
 
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const text = isAr ? "font-plexarabic" : "font-plexsans";
-  const mono = isAr ? "font-kufi text-note font-medium" : "font-plexmono text-note font-medium";
+  const display = "font-display";
+  const text = "font-text";
+  const mono = "font-text text-note font-medium";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
   const nudge = "transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1";
-  const present = (p: string) => p.replace(/Currently|Now/i, isAr ? "حتى الآن" : "present");
 
   const count = {
     total: publicationsData.length,
@@ -48,13 +46,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
     conference: publicationsData.filter((p) => p.type === "conference").length,
     chapter: publicationsData.filter((p) => p.type === "book-chapter").length,
   };
-  const offices = [...leadershipRoles].sort((a, b) => Number(b.isCurrent) - Number(a.isCurrent));
 
-  const CardHead = ({ index, name, link }: { index: number; name: string; link?: { href: string; label: string } }) => (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-ink/10 pb-4">
+  const CardHead = ({ name, link }: { name: string; link?: { href: string; label: string } }) => (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <p className="flex items-center gap-2">
-        <span className="font-plexmono text-note text-temper-text">{String(index).padStart(2, "0")}</span>
-        <span className={`${display} text-lead font-bold text-ink`}>{name}</span>
+        <span className={`${display} text-title font-bold text-ink`}>{name}</span>
       </p>
       {link && (
         <Link href={link.href} className={`${display} ${focus} group inline-flex items-center gap-1.5 text-note font-semibold text-nickel hover:text-temper-text`}>
@@ -69,12 +65,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
       <RevealController />
 
       {/* ================= Hero: photo + identity ================= */}
-      <header className="border-b border-ink/10">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-x-14 gap-y-10 px-4 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-16 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:grid-cols-[400px_minmax(0,1fr)]">
+      <header className="lit nav-gap" style={{ ["--lit-x" as string]: isAr ? "78%" : "22%" }}>
+        <div className="wrap grid grid-cols-1 items-center gap-x-14 gap-y-10 pb-14 pt-10 sm:pb-20 sm:pt-16 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:grid-cols-[400px_minmax(0,1fr)]">
           <figure className="hero-in mx-auto w-full max-w-[260px] sm:max-w-[320px] md:max-w-none">
             {profileData.photo && (
-              <div className="tech-frame">
-                <div className="relative aspect-[4/5] overflow-hidden border border-ink/15 bg-vellum-deep">
+              <div><div className="relative aspect-[4/5] overflow-hidden bg-vellum-deep rounded-[26px]">
                   <Image
                     src={assetPath(profileData.photo)}
                     alt={(profileData.photoAlt ?? profileData.name)[locale]}
@@ -89,14 +84,11 @@ export default async function AboutPage({ params }: AboutPageProps) {
           </figure>
 
           <div>
-            <p className="hero-in flex items-center gap-1 font-plexmono text-note text-temper-text" dir="ltr" style={{ justifyContent: isAr ? "flex-end" : "flex-start" }}>
-              <span className="text-nickel">~/</span>about
-            </p>
             <h1 className={`${display} hero-in mt-4 text-head font-bold leading-[1.1] tracking-[-0.02em] text-ink rtl:leading-[1.35] rtl:tracking-normal`} style={{ ["--d" as string]: "70ms" }}>
               {profileData.fullNameFormal[locale]}
             </h1>
             <p
-              className={`${isAr ? "font-archivo" : "font-kufi"} hero-in mt-2 text-body text-nickel`}
+              className={`font-display hero-in mt-2 text-body text-nickel`}
               lang={isAr ? "en" : "ar"}
               dir={isAr ? "ltr" : "rtl"}
               style={{ textAlign: isAr ? "right" : "left", ["--d" as string]: "110ms" }}
@@ -104,7 +96,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
               {profileData.fullNameFormal[isAr ? "en" : "ar"]}
             </p>
 
-            <div className="hero-in mt-6 border-s-2 border-temper ps-4 sm:ps-5" style={{ ["--d" as string]: "150ms" }}>
+            <div className="hero-in mt-6" style={{ ["--d" as string]: "150ms" }}>
               <p className={`${display} text-title font-bold leading-snug text-temper-text`}>{profileData.academicRank[locale]}</p>
               <p className={`${display} mt-1 text-lead font-semibold leading-snug text-ink`}>{profileData.administrativeRole[locale]}</p>
             </div>
@@ -116,13 +108,13 @@ export default async function AboutPage({ params }: AboutPageProps) {
             <div className="hero-in mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "260ms" }}>
               <Link
                 href={`/${locale}/cv`}
-                className={`${display} ${focus} group inline-flex items-center gap-3 bg-temper px-6 py-3.5 text-body font-semibold text-vellum transition-colors hover:bg-temper-light active:translate-y-px`}
+                className={`${display} ${focus} group inline-flex items-center gap-3 bg-temper rounded-xl px-6 py-3.5 text-body font-semibold text-oncopper transition-colors hover:bg-temper-light active:translate-y-px`}
               >
                 {dict.common.downloadCv}
               </Link>
               <Link
                 href={`/${locale}/contact`}
-                className={`${display} ${focus} group inline-flex items-center gap-3 border border-ink/25 px-6 py-3.5 text-body font-semibold text-ink transition-colors hover:border-ink/60 hover:bg-ink/5 active:translate-y-px`}
+                className={`${display} ${focus} group inline-flex items-center gap-3 rounded-xl bg-ink/10 px-6 py-3.5 text-body font-semibold text-ink transition-colors hover:bg-ink/20 active:translate-y-px`}
               >
                 {L("Contact", "تواصل")} <span aria-hidden className={nudge}>{arrow}</span>
               </Link>
@@ -132,44 +124,20 @@ export default async function AboutPage({ params }: AboutPageProps) {
       </header>
 
       {/* ================= Cards ================= */}
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-start gap-4 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-2">
+      <div className="wrap grid grid-cols-1 items-start gap-4 py-12 sm:py-16 lg:grid-cols-2">
         {/* Education */}
-        <section className="panel p-5 sm:p-7" data-reveal aria-label={L("Education", "التعليم")}>
-          <CardHead index={1} name={L("Education", "التعليم")} link={{ href: `/${locale}/academic-journey`, label: L("Journey", "المسيرة") }} />
-          <ol className="mt-5 space-y-5">
+        <section className="panel p-5 sm:p-7 lg:col-span-2" data-reveal aria-label={L("Education", "التعليم")}>
+          <CardHead name={L("Education", "التعليم")} link={{ href: `/${locale}/academic-journey`, label: L("Career and leadership", "المسيرة والمناصب") }} />
+          <ol className="mt-6 grid grid-cols-1 gap-x-10 gap-y-7 lg:grid-cols-3">
             {educationData.map((e) => (
-              <li key={e.id} className="grid grid-cols-1 gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
-                <span className="pt-0.5 font-plexmono text-note text-nickel" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>{e.period}</span>
-                <span>
-                  <span className={`${display} block text-body font-semibold leading-snug text-ink`}>{isAr ? e.degreeAr : e.degreeEn}</span>
-                  <span className="mt-0.5 block text-note leading-snug text-nickel">{e.institution[locale]}</span>
-                  {!e.institution[locale].includes(e.location[locale]) && (
-                    <span className="block text-note leading-snug text-nickel">{e.location[locale]}</span>
-                  )}
-                  {e.gradeNote && <span className={`mt-1 block text-note text-temper-text ${isAr ? "font-kufi" : "font-plexmono"}`}>{e.gradeNote[locale]}</span>}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* Offices */}
-        <section className="panel p-5 sm:p-7" data-reveal style={{ ["--rd" as string]: "80ms" }} aria-label={L("Academic offices", "المناصب الإدارية")}>
-          <CardHead index={2} name={L("Academic offices", "المناصب الإدارية")} link={{ href: `/${locale}/leadership`, label: dict.nav.leadership }} />
-          <ol className="mt-5 space-y-5">
-            {offices.map((r) => (
-              <li key={r.id} className="grid grid-cols-1 gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
-                <span className="pt-0.5 font-plexmono text-note text-nickel" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
-                  {r.startDate} – <br className="hidden sm:inline" />
-                  {present(r.endDate)}
-                </span>
-                <span>
-                  <span className={`${display} block text-body font-semibold leading-snug text-ink`}>
-                    {r.isCurrent && <span aria-hidden className="pulse-dot me-2 align-middle" />}
-                    {r.title[locale]}
-                  </span>
-                  <span className="mt-0.5 block text-note leading-snug text-nickel">{r.institution[locale]}</span>
-                </span>
+              <li key={e.id}>
+                <p className="text-body text-temper-text">{e.period}</p>
+                <p className={`${display} mt-1 text-lead font-semibold leading-snug text-ink`}>{isAr ? e.degreeAr : e.degreeEn}</p>
+                <p className="mt-1 text-body leading-snug text-nickel">
+                  {e.institution[locale]}
+                  {!e.institution[locale].includes(e.location[locale]) && `${isAr ? "، " : ", "}${e.location[locale]}`}
+                </p>
+                {e.gradeNote && <p className="mt-1 text-note text-ink-soft">{e.gradeNote[locale]}</p>}
               </li>
             ))}
           </ol>
@@ -177,15 +145,15 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
         {/* Research output */}
         <section className="panel p-5 sm:p-7" data-reveal aria-label={L("Research", "البحث العلمي")}>
-          <CardHead index={3} name={L("Research", "البحث العلمي")} link={{ href: `/${locale}/publications`, label: dict.nav.publications }} />
-          <dl className="mt-5 grid grid-cols-3 gap-px overflow-hidden border border-ink/10 bg-ink/10">
+          <CardHead name={L("Research", "البحث العلمي")} link={{ href: `/${locale}/publications`, label: dict.nav.publications }} />
+          <dl className="mt-5 grid grid-cols-3 gap-4">
             {[
               { n: count.journal, k: L("Journal articles", "بحثاً في مجلات") },
               { n: count.conference, k: L("Conference papers", "أوراق مؤتمرات") },
               { n: count.chapter, k: L("Book chapters", "فصول في كتب") },
             ].map((m) => (
-              <div key={m.k} className="bg-vellum-deep px-3 py-4">
-                <dd className="font-archivo text-head font-bold leading-none text-ink">{m.n}</dd>
+              <div key={m.k} className="">
+                <dd className="font-display text-head font-bold leading-none text-ink">{m.n}</dd>
                 <dt className={`mt-2 ${mono} text-nickel`}>{m.k}</dt>
               </div>
             ))}
@@ -193,8 +161,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
           <p className={`mt-5 ${mono} text-nickel`}>{L("Focus", "التركيز")}</p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {FOCUS.map((f) => (
-              <li key={f.en} className={`tag ${isAr ? "font-kufi" : "font-plexmono"}`}>
-                <span aria-hidden className="text-temper">#</span>
+              <li key={f.en} className={`tag font-text`}>
                 {f[locale]}
               </li>
             ))}
@@ -206,9 +173,9 @@ export default async function AboutPage({ params }: AboutPageProps) {
 
         {/* Teaching + languages */}
         <section className="panel p-5 sm:p-7" data-reveal style={{ ["--rd" as string]: "80ms" }} aria-label={L("Teaching and languages", "التدريس واللغات")}>
-          <CardHead index={4} name={L("Teaching & languages", "التدريس واللغات")} link={{ href: `/${locale}/teaching`, label: dict.nav.courses }} />
+          <CardHead name={L("Teaching & languages", "التدريس واللغات")} link={{ href: `/${locale}/teaching`, label: dict.nav.courses }} />
           <div className="mt-5 flex items-end gap-4">
-            <span className="font-archivo text-head font-bold leading-none text-ink">{coursesData.length}</span>
+            <span className="font-display text-head font-bold leading-none text-ink">{coursesData.length}</span>
             <span className={`${mono} pb-1 text-nickel`}>
               {L("engineering and computing courses listed in the CV", "مساقاً هندسياً وحاسوبياً واردة في السيرة الذاتية")}
             </span>
@@ -221,12 +188,6 @@ export default async function AboutPage({ params }: AboutPageProps) {
               </div>
             ))}
           </dl>
-          <p className={`mt-5 text-note leading-relaxed text-nickel/80 ${isAr ? "font-kufi" : ""}`}>
-            {L(
-              "Date of birth, home address and personal phone number are in the CV but are not published on this site.",
-              "تاريخ الميلاد والعنوان السكني ورقم الهاتف الشخصي واردة في السيرة الذاتية، ولا تُنشر في هذا الموقع."
-            )}
-          </p>
         </section>
       </div>
     </div>

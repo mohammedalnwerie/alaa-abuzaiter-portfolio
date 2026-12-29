@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Moved } from "@/components/common/Moved";
 
-export { default } from "@/views/conferences";
+// Merged into another page; kept so old links still arrive.
+export const metadata: Metadata = { title: "Conference papers — Dr. Eng. Alaa AbuZaiter", robots: { index: false, follow: true } };
 
-export const metadata: Metadata = {
-  title: "Conference Proceedings & Academic Symposia — Dr. Eng. Alaa AbuZaiter",
-  description: "Peer-reviewed conference papers published in international IEEE and Elsevier proceedings by Dr. Eng. Alaa AbuZaiter.",
-};
+export default function Page() {
+  return <Moved to="publications?type=conference" />;
+}

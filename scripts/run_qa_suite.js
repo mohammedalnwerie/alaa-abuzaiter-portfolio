@@ -63,7 +63,7 @@ async function run() {
   const pages = [
     { name: 'home', url: 'http://localhost:3000/ar' },
     { name: 'publications', url: 'http://localhost:3000/ar/publications' },
-    { name: 'leadership', url: 'http://localhost:3000/ar/leadership' },
+    { name: 'awards', url: 'http://localhost:3000/ar/activities' },
     { name: 'journey', url: 'http://localhost:3000/ar/academic-journey' },
     { name: 'teaching', url: 'http://localhost:3000/ar/teaching' }
   ];
@@ -143,9 +143,9 @@ async function run() {
       const input = document.querySelector('input[type="text"]');
       input.value = '';
       input.dispatchEvent(new Event('input', { bubbles: true }));
-      // Click 'المجلات العلمية' button
+      // Click 'المجلات' button
       const buttons = Array.from(document.querySelectorAll('button'));
-      const journalBtn = buttons.find(b => b.textContent.includes('المجلات العلمية'));
+      const journalBtn = buttons.find(b => b.textContent.includes('المجلات'));
       if (journalBtn) journalBtn.click();
       return { clicked: !!journalBtn };
     })()`,
@@ -157,7 +157,7 @@ async function run() {
     expression: `document.querySelectorAll('article').length`,
     returnByValue: true
   });
-  console.log('Articles visible after clicking "المجلات العلمية (11)":', journalResultsCount.result?.result?.value);
+  console.log('Articles visible after clicking "المجلات (11)":', journalResultsCount.result?.result?.value);
 
   // 3. Test citation button
   const citationModalTest = await send('Runtime.evaluate', {

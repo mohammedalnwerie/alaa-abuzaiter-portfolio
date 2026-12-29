@@ -34,11 +34,9 @@ export default async function TeachingPage({ params }: TeachingPageProps) {
   const isAr = locale === "ar";
   const L = (en: string, ar: string) => (isAr ? ar : en);
 
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const prose = isAr ? "font-plexarabic" : "font-plexsans";
-  const label = isAr
-    ? "font-kufi text-note font-medium"
-    : "font-plexmono text-note font-medium tracking-[0.01em]";
+  const display = "font-display";
+  const prose = "font-text";
+  const label = "font-text text-note font-medium";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
 
@@ -65,22 +63,21 @@ export default async function TeachingPage({ params }: TeachingPageProps) {
         locale={locale}
         path="teaching"
         title={L("Courses taught", "المساقات الدراسية")}
-        lede={isAr ? `${coursesData.length} مساقاً من السيرة الذاتية في ${stack.length} مجالات.` : `${coursesData.length} courses from the CV, grouped into ${stack.length} fields.`}
+        lede={isAr ? `${coursesData.length} مساقاً من السيرة الذاتية في $في ${stack.length} مجالات، إلى جانب الإشراف على مشاريع التخرج والبحث العلمي.` : `${coursesData.length} courses from the CV, in ${stack.length} fields, alongside supervising graduation projects and research.`}
       />
 
       {/* ================= Fields — one panel per field, foundations first ================= */}
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-8 py-12 sm:py-16">
+      <section className="wrap py-12 sm:py-16">
         <ol className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[...stack].reverse().map((layer, i) => {
             const max = Math.max(...stack.map((l) => l.courses.length));
             return (
               <li key={layer.id} className="panel p-5 sm:p-6" data-reveal style={{ ["--rd" as string]: `${(i % 3) * 70}ms` }}>
-                <div className="flex items-center justify-between gap-3 font-plexmono text-note">
-                  <span className="text-temper-text">{String(i + 1).padStart(2, "0")}</span>
-                  <span className={`text-nickel ${isAr ? "font-kufi" : ""}`}>{courseWord(layer.courses.length)}</span>
+                <div className="flex items-center justify-between gap-3 font-text text-note">
+                  <span className={`text-nickel`}>{courseWord(layer.courses.length)}</span>
                 </div>
-                <div aria-hidden className="mt-3 h-[3px] w-full bg-ink/10">
-                  <div className="h-full bg-temper" style={{ width: `${(layer.courses.length / max) * 100}%` }} />
+                <div aria-hidden className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
+                  <div className="h-full rounded-full bg-temper" style={{ width: `${(layer.courses.length / max) * 100}%` }} />
                 </div>
                 <h2 className={`${display} mt-5 text-lead font-bold leading-snug text-ink`}>{layer.cat.name[locale]}</h2>
                 <ul className="mt-4 space-y-2.5 border-t border-ink/10 pt-4">
@@ -89,13 +86,13 @@ export default async function TeachingPage({ params }: TeachingPageProps) {
                       <span aria-hidden className="mt-[9px] h-[5px] w-[5px] flex-none bg-temper/80" />
                       {isAr ? (
                         <span className="min-w-0">
-                          <span className="block font-plexarabic text-body leading-snug text-ink">{c.titleAr}</span>
-                          <span dir="ltr" lang="en" className="mt-0.5 block text-right font-plexmono text-note text-nickel">
+                          <span className="block font-text text-body leading-snug text-ink">{c.titleAr}</span>
+                          <span dir="ltr" lang="en" className="mt-0.5 block text-right font-text text-note text-nickel">
                             {cvTitle(c.titleOriginal)}
                           </span>
                         </span>
                       ) : (
-                        <span className="font-plexsans text-body leading-snug text-ink">{cvTitle(c.titleOriginal)}</span>
+                        <span className="font-text text-body leading-snug text-ink">{cvTitle(c.titleOriginal)}</span>
                       )}
                     </li>
                   ))}
@@ -104,7 +101,7 @@ export default async function TeachingPage({ params }: TeachingPageProps) {
             );
           })}
         </ol>
-        <p className={`mt-6 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>
+        <p className={`mt-6 text-note text-nickel`}>
           {L(
             "Titles follow the CV's wording; the CV does not say when each course was taught. The CAE course, listed twice in the CV, appears once.",
             "الأسماء كما وردت في السيرة الذاتية، التي لا تحدد متى دُرّس كل مساق. مساق CAE الوارد مرتين يظهر مرة واحدة."
@@ -120,12 +117,9 @@ export default async function TeachingPage({ params }: TeachingPageProps) {
         disclaimer={dict.teaching.technicalSkillsDisclaimer}
       />
 
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 pb-24 flex flex-wrap gap-x-8 gap-y-3">
+      <div className="wrap pb-24 flex flex-wrap gap-x-8 gap-y-3">
         <Link href={`/${locale}/research`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
           {L("Research areas", "مجالات البحث")} <span aria-hidden>{arrow}</span>
-        </Link>
-        <Link href={`/${locale}/supervision`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
-          {dict.nav.supervision} <span aria-hidden>{arrow}</span>
         </Link>
         <Link href={`/${locale}/cv`} className={`${display} ${focus} text-body font-semibold underline decoration-temper decoration-2 underline-offset-[6px]`}>
           {dict.nav.cv} <span aria-hidden>{arrow}</span>

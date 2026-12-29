@@ -281,3 +281,28 @@ Spec: docs/DESIGN_PROMPT_V6.md. Summary:
 - Hidden until documents arrive: "Awaiting institutional documentation" (Leadership) and the empty certificate field (Awards).
 - Current rank: Associate Professor, official as of December 2026 (confirmed by the site owner). The rank is read from `profile.ts`; past appointments keep "Assistant Professor".
 - "To present" bars end at the build date (`src/lib/now.ts`). `npm start` now serves the static export (`scripts/serve_out.js`).
+
+## V7 — "The Stage" (2026-12-29)
+
+Owner's feedback on V6: the information is excellent, the look is not. Three directions were mocked up with real content; the owner chose "The Stage" for the whole site.
+
+- Idea: he stands inside his own name. The two halves of the name part on load and he rises between them; on scroll the name sinks behind him. Arabic and English have their own arrangement so no letter is covered.
+- Colour: deep petrol `#06262B`, light behind him `#1F7C7C`, mint text `#E9F5F1`, copper `#FF9A5A` for what matters most (rank, years, the route), aqua for links to papers. Text on copper uses `text-oncopper`. Print keeps its light palette.
+- Type: Changa for names, titles and figures (both scripts); Almarai and Instrument Sans for running text; Plex Mono only for BibTeX. Classes: `font-display`, `font-text`, `font-mono`. All self-hosted; the V6 files are in docs/archive/fonts-v6.
+- Home: stage, four figures without boxes, a full-width map with each stop written beside its pin (still in the owner's order from the admin panel), three papers, a copper band with the address.
+- Inner pages open on the same light (`PageHeader`, `.lit`). Removed: engineering grid, `~/path` labels, corner brackets, cursor-following borders, scan line, reading bar, and number markers that did not mark a sequence.
+- Shapes: `.panel` is a tone with a 22px corner and no outline; controls have a 12px corner. The dashed outline still means "awaiting confirmation".
+- The cut-out (`profileData.photoCutout`) is made from his approved portrait, with only the background removed. It has its own field in the admin panel; without it the stage shows the normal photo in a frame.
+- One column width everywhere: `.wrap` (1320px). The stage, figures and address use their own fluid sizes; the six type tokens still cover everything else.
+- Owner's change: on large screens he stands at the left in both languages, and the name reads in one piece beside him with the rank and buttons under it. Phones keep the name above him.
+
+## V7.1 — Arrangement (2026-12-29)
+
+The owner asked for a critical review of the order of things and approved all of it, merging included.
+
+- Ten pages instead of fourteen, in one flat menu (`src/lib/pages.ts`, also read by the footer). Merged: leadership into `/academic-journey`, conference papers into `/publications` (`?type=conference` opens them filtered), awards into `/activities`, supervision into one sentence on `/teaching`. The old addresses forward (`Moved`) and are `noindex`.
+- Newest first everywhere. The career page is one timeline of degrees, appointments and offices; each post appears once, the current office leads at `text-head`, other offices at `text-title`.
+- The site no longer displays its gaps: empty registers, "not yet documented" boxes, "no DOI listed" and the unconfirmed council membership are left out until documents arrive. Part-time posts whose continuation is unconfirmed say "ongoing according to the CV" and are never marked current.
+- Home gained the six research areas and one wide gallery photo (chosen in the admin panel, approved photos only). `allHomeSections()` adds sections that older saved settings do not know.
+- Publications: one panel per year with rows inside, compact filters, no year strip on phones.
+- Footer: name, address, pages and fine print only.

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Moved } from "@/components/common/Moved";
 
-export { default } from "@/views/supervision";
+// Merged into another page; kept so old links still arrive.
+export const metadata: Metadata = { title: "Teaching — Dr. Eng. Alaa AbuZaiter", robots: { index: false, follow: true } };
 
-export const metadata: Metadata = {
-  title: "Supervision & Student Projects",
-  description: "Supervision of graduation projects and student research, as recorded in the CV of Dr. Eng. Alaa AbuZaiter.",
-};
+export default function Page() {
+  return <Moved to="teaching" />;
+}

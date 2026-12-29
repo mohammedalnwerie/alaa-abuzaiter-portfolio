@@ -33,21 +33,18 @@ export function ToolsAndSkills({
 }) {
   const isAr = locale === "ar";
   const L = (en: string, ar: string) => (isAr ? ar : en);
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const mono = isAr ? "font-kufi text-note font-medium" : "font-plexmono text-note font-medium";
+  const display = "font-display";
+  const mono = "font-text text-note font-medium";
 
   return (
-    <section className="mx-auto max-w-[1200px] px-4 py-14 sm:px-8 sm:py-20" aria-labelledby="tools-title">
+    <section className="wrap py-14 sm:py-20" aria-labelledby="tools-title">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3" data-reveal>
         <div>
-          <p className="font-plexmono text-note text-temper-text" dir="ltr" style={{ textAlign: isAr ? "right" : "left" }}>
-            ~/tools
-          </p>
           <h2 id="tools-title" className={`${display} home-h3 mt-2 font-bold text-ink`}>
             {L("Tools and skills in the CV", "الأدوات والمهارات في السيرة")}
           </h2>
         </div>
-        <p className={`max-w-md text-note leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>{disclaimer}</p>
+        <p className={`max-w-md text-note leading-relaxed text-nickel`}>{disclaimer}</p>
       </div>
 
       <div className="mt-8 grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
@@ -67,7 +64,6 @@ export function ToolsAndSkills({
                   style={{ ["--brand" as string]: hex, ["--rd" as string]: `${i * 55}ms` }}
                   data-reveal
                 >
-                  <span className="font-plexmono text-note text-nickel">{String(i + 1).padStart(2, "0")}</span>
                   <span className="flex flex-1 items-center justify-center">
                     <span className="tool-glow" aria-hidden />
                     {logo ? (
@@ -76,15 +72,15 @@ export function ToolsAndSkills({
                         <path d={logo.path} />
                       </svg>
                     ) : (
-                      <span className="tool-logo tool-mono font-plexmono" aria-hidden>
+                      <span className="tool-logo tool-mono font-text" aria-hidden>
                         {mono2?.mark ?? t.slice(0, 2)}
                       </span>
                     )}
                   </span>
                   <span className="block">
-                    <span className="block truncate font-plexmono text-note font-medium text-ink" dir="ltr" lang="en" style={{ textAlign: isAr ? "right" : "left" }}>{t}</span>
+                    <span className="block truncate font-text text-note font-medium text-ink" dir="ltr" lang="en" style={{ textAlign: isAr ? "right" : "left" }}>{t}</span>
                     {kind && (
-                      <span className={`block truncate text-note text-nickel ${isAr ? "font-kufi text-right" : "font-plexmono"}`} dir={isAr ? "rtl" : "ltr"}>
+                      <span className={`block truncate text-note text-nickel ${isAr ? "font-text text-right" : "font-text"}`} dir={isAr ? "rtl" : "ltr"}>
                         {kind[locale]}
                       </span>
                     )}
@@ -108,7 +104,7 @@ export function ToolsAndSkills({
                   data-reveal
                   style={{ ["--rd" as string]: `${i * 70}ms` }}
                 >
-                  <span className="flex h-12 w-12 flex-none items-center justify-center border border-temper/30 bg-temper/[0.06]">
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-temper/15">
                     {icon && (
                       <svg viewBox="0 0 24 24" className="spec-icon h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                         <path d={icon.d} pathLength={1} />

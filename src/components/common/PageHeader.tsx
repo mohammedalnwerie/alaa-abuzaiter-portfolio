@@ -1,48 +1,17 @@
 import React from "react";
 import { Locale } from "@/content/types";
 
-// V6 page header (docs/DESIGN_PROMPT_V6.md): a mono path, a plain title, one short line.
+// Page opening: a large plain title in the light that falls behind him on the home stage.
 // Optional `aside` (stats, actions) sits on the inline-end side on large screens.
-export function PageHeader({
-  locale,
-  path,
-  title,
-  lede,
-  aside,
-}: {
-  locale: Locale;
-  path: string;
-  title: React.ReactNode;
-  lede?: React.ReactNode;
-  aside?: React.ReactNode;
-}) {
-  const isAr = locale === "ar";
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const text = isAr ? "font-plexarabic" : "font-plexsans";
-
+export function PageHeader({ locale, title, lede, aside }: { locale: Locale; path?: string; title: React.ReactNode; lede?: React.ReactNode; aside?: React.ReactNode }) {
   return (
-    <header className="border-b border-ink/10">
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-end gap-x-12 gap-y-8 px-4 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-16 lg:grid-cols-12">
-        <div className={aside ? "lg:col-span-7" : "lg:col-span-9"}>
-          <p className="hero-in flex items-center gap-2 font-plexmono text-note text-temper-text" dir="ltr" style={{ justifyContent: isAr ? "flex-end" : "flex-start" }}>
-            <span className="text-nickel">~/</span>
-            {path}
-            <span aria-hidden className="ms-1 inline-block h-[13px] w-[7px] animate-pulse bg-temper/80" />
-          </p>
-          <h1 className={`${display} hero-in mt-4 text-head font-bold leading-[1.12] tracking-[-0.02em] text-ink rtl:tracking-normal rtl:leading-[1.4]`} style={{ ["--d" as string]: "70ms" }}>
-            {title}
-          </h1>
-          {lede && (
-            <p className={`${text} hero-in mt-4 max-w-[42rem] text-body leading-[1.7] text-nickel`} style={{ ["--d" as string]: "140ms" }}>
-              {lede}
-            </p>
-          )}
+    <header className="lit nav-gap" style={{ ["--lit-x" as string]: locale === "ar" ? "78%" : "22%" }}>
+      <div className="wrap flex flex-col gap-x-16 gap-y-9 pb-14 pt-12 sm:pb-20 sm:pt-20 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-[46rem]">
+          <h1 className="page-title hero-in font-bold">{title}</h1>
+          {lede && <p className="hero-in mt-4 max-w-[40rem] text-lead font-normal leading-[1.65] text-ink-soft" style={{ ["--d" as string]: "110ms" }}>{lede}</p>}
         </div>
-        {aside && (
-          <div className="hero-in lg:col-span-5" style={{ ["--d" as string]: "200ms" }}>
-            {aside}
-          </div>
-        )}
+        {aside && <div className="hero-in w-full lg:w-auto lg:min-w-[26rem]" style={{ ["--d" as string]: "190ms" }}>{aside}</div>}
       </div>
     </header>
   );

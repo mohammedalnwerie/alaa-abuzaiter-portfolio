@@ -17,6 +17,8 @@ export interface ProfileData {
   emailStatus: "verified" | "needs-confirmation";
   /** approved portrait in public/, or omit to show the awaiting-photo placeholder */
   photo?: string;
+  /** the same person with a transparent background (PNG/WebP), for the home stage */
+  photoCutout?: string;
   photoAlt?: LocalizedString;
   bioShort: LocalizedString;
   bioFull: LocalizedString[];

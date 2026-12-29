@@ -63,7 +63,6 @@ async function run() {
   const pages = [
     { name: 'homepage', url: 'http://localhost:3000/ar' },
     { name: 'publications', url: 'http://localhost:3000/ar/publications' },
-    { name: 'leadership', url: 'http://localhost:3000/ar/leadership' },
     { name: 'academic-journey', url: 'http://localhost:3000/ar/academic-journey' },
     { name: 'teaching', url: 'http://localhost:3000/ar/teaching' },
   ];

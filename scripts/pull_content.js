@@ -45,7 +45,10 @@ async function localImage(src) {
   const { data } = live;
   for (const k of LISTS) if (k in data && !Array.isArray(data[k])) throw new Error(`"${k}" should be a list`);
   for (const k of OBJECTS) if (k in data && (typeof data[k] !== 'object' || !data[k] || Array.isArray(data[k]))) throw new Error(`"${k}" should be an object`);
-  if (data.profile) data.profile.photo = await localImage(data.profile.photo);
+  if (data.profile) {
+    data.profile.photo = await localImage(data.profile.photo);
+    if (data.profile.photoCutout) data.profile.photoCutout = await localImage(data.profile.photoCutout);
+  }
   for (const p of data.gallery ?? []) p.src = await localImage(p.src);
   for (const k of [...LISTS, ...OBJECTS]) fs.writeFileSync(path.join(DIR, `${k}.json`), JSON.stringify(data[k] ?? null));
   fs.writeFileSync(path.join(DIR, 'release.json'), JSON.stringify({ id: live.release_id }));

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Moved } from "@/components/common/Moved";
 
-export { default } from "@/views/leadership";
+// Merged into another page; kept so old links still arrive.
+export const metadata: Metadata = { title: "Career and leadership — Dr. Eng. Alaa AbuZaiter", robots: { index: false, follow: true } };
 
-export const metadata: Metadata = {
-  title: "Administrative Leadership & University Governance — Dr. Eng. Alaa AbuZaiter",
-  description: "Executive leadership appointments, faculty deanships, and academic governance at the University of Palestine.",
-};
+export default function Page() {
+  return <Moved to="academic-journey#leadership" />;
+}

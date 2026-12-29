@@ -11,14 +11,10 @@ const PAGES: Record<string, () => Promise<{ default: PageFn }>> = {
   home: () => import("@/views/home"),
   about: () => import("@/views/about"),
   "academic-journey": () => import("@/views/academic-journey"),
-  leadership: () => import("@/views/leadership"),
   research: () => import("@/views/research"),
   publications: () => import("@/views/publications"),
-  conferences: () => import("@/views/conferences"),
   teaching: () => import("@/views/teaching"),
-  supervision: () => import("@/views/supervision"),
   activities: () => import("@/views/activities"),
-  awards: () => import("@/views/awards"),
   gallery: () => import("@/views/gallery"),
   cv: () => import("@/views/cv"),
   contact: () => import("@/views/contact"),
@@ -35,7 +31,7 @@ class Boundary extends React.Component<{ children: React.ReactNode }, { bad: boo
   }
 }
 const Incomplete = () => (
-  <p dir="rtl" className="p-8 font-kufi text-body text-ink">ما قدرنا نعرض المعاينة. كمّل الخانات الناقصة، وبترجع تظهر لحالها.</p>
+  <p dir="rtl" className="p-8 font-text text-body text-ink">ما قدرنا نعرض المعاينة. كمّل الخانات الناقصة، وبترجع تظهر لحالها.</p>
 );
 
 export function Preview() {
@@ -78,12 +74,12 @@ export function Preview() {
     if (!href || href.startsWith("#")) return;
     e.preventDefault();
     e.stopPropagation();
-    const m = href.match(/\/(ar|en)(?:\/([a-z-]+))?(?:#.*)?$/);
+    const m = href.match(/\/(ar|en)(?:\/([a-z-]+))?(?:[?#].*)?$/);
     if (m && (!m[2] || m[2] in PAGES)) window.parent.postMessage({ type: "preview-go", locale: m[1], page: m[2] ?? "home" }, location.origin);
   };
 
   if (failed) return <Incomplete />;
-  if (!view) return <p dir="rtl" className="p-8 font-kufi text-body text-nickel">عم تتحضّر المعاينة…</p>;
+  if (!view) return <p dir="rtl" className="p-8 font-text text-body text-nickel">عم تتحضّر المعاينة…</p>;
   return (
     <Boundary key={view.key}>
       <div onClickCapture={onClick}>{view.node}</div>

@@ -19,11 +19,9 @@ export default async function ContactPage({ params }: ContactPageProps) {
   const isAr = locale === "ar";
   const L = (en: string, ar: string) => (isAr ? ar : en);
 
-  const display = isAr ? "font-kufi" : "font-archivo";
-  const prose = isAr ? "font-plexarabic" : "font-plexsans";
-  const label = isAr
-    ? "font-kufi text-note font-medium"
-    : "font-plexmono text-note font-medium tracking-[0.01em]";
+  const display = "font-display";
+  const prose = "font-text";
+  const label = "font-text text-note font-medium";
   const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-temper";
   const arrow = isAr ? "←" : "→";
   const email = profileData.email;
@@ -57,7 +55,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
         "كلية هندسة البرمجيات والذكاء الاصطناعي في جامعة فلسطين، التي يشغل منصب عميدها."
       ),
       subject: L("Faculty of Software Engineering and AI", "كلية هندسة البرمجيات والذكاء الاصطناعي"),
-      href: `/${locale}/leadership`,
+      href: `/${locale}/academic-journey#leadership`,
       more: dict.nav.leadership,
     },
   ];
@@ -65,21 +63,19 @@ export default async function ContactPage({ params }: ContactPageProps) {
   return (
     <div className="bg-paper text-ink">
       {/* ================= Header: the address is the headline ================= */}
-      <header className="border-b border-ink/10">
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-8 pt-12 sm:pt-20 pb-14 sm:pb-20">
-          <p className="flex items-center gap-1 font-plexmono text-note text-temper-text" dir="ltr" style={{ justifyContent: isAr ? "flex-end" : "flex-start" }}><span className="text-nickel">~/</span>contact</p>
+      <header className="lit nav-gap" style={{ ["--lit-x" as string]: isAr ? "78%" : "22%" }}>
+        <div className="wrap pt-12 sm:pt-20 pb-14 sm:pb-20">
           <h1 className={`${display} mt-6 max-w-3xl text-title font-semibold leading-snug text-ink/80`}>
             {L("Write to Dr. AbuZaiter at his institutional address.", "راسل الدكتور أبو زعيتر على بريده المؤسسي.")}
           </h1>
           <a
             href={`mailto:${email}`}
             dir="ltr"
-            className={`${focus} mt-6 inline-block break-all font-archivo font-bold leading-[0.95] tracking-tight text-ink underline decoration-temper decoration-[4px] underline-offset-[14px] hover:text-temper-text`}
-            style={{ fontSize: "var(--fs-head)", fontVariationSettings: '"wdth" 92' }}
+            className={`${focus} mail mt-4 inline-block break-all font-display font-bold text-ink underline decoration-temper decoration-[4px] underline-offset-[14px] hover:text-temper-text`}
           >
             {email}
           </a>
-          <p className={`mt-8 text-body leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>
+          <p className={`mt-8 text-body leading-relaxed text-nickel`}>
             {L(
               "His official academic email at the University of Palestine.",
               "البريد الأكاديمي الرسمي للدكتور في جامعة فلسطين."
@@ -89,7 +85,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
       </header>
 
       {/* ================= Topics + details ================= */}
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-14">
+      <div className="wrap py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-14">
         <section className="lg:col-span-8" aria-labelledby="topics-title">
           <h2 id="topics-title" className={`${label} text-nickel`}>{L("Start an email about", "ابدأ رسالة بخصوص")}</h2>
           <ol className="mt-5 space-y-3">
@@ -104,7 +100,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
                 </div>
                 <a
                   href={mailto(t.subject)}
-                  className={`${display} ${focus} inline-flex h-fit min-h-[48px] items-center gap-3 self-center bg-ink px-5 text-body font-semibold text-vellum transition-colors hover:bg-ink-soft`}
+                  className={`${display} ${focus} inline-flex h-fit min-h-[48px] items-center gap-3 self-center rounded-xl bg-ink px-5 text-body font-semibold text-vellum transition-colors hover:bg-ink-soft`}
                 >
                   {L("Write", "اكتب")}
                   <span aria-hidden>{arrow}</span>
@@ -113,7 +109,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
               </li>
             ))}
           </ol>
-          <p className={`mt-5 text-note text-nickel ${isAr ? "font-kufi" : ""}`}>
+          <p className={`mt-5 text-note text-nickel`}>
             {L("Each button opens your email app with the subject filled in.", "يفتح كل زر تطبيق البريد لديك مع تعبئة عنوان الرسالة.")}
           </p>
         </section>
@@ -129,13 +125,13 @@ export default async function ContactPage({ params }: ContactPageProps) {
           </div>
           <div>
             <h2 className={`${label} text-nickel`}>{L("Languages", "اللغات")}</h2>
-            <p className={`mt-4 text-body leading-relaxed text-ink/85 ${isAr ? "font-kufi" : ""}`}>
+            <p className={`mt-4 text-body leading-relaxed text-ink/85`}>
               {L("You can write in Arabic or English.", "يمكنك المراسلة بالعربية أو الإنجليزية.")}
             </p>
           </div>
           <div>
             <h2 className={`${label} text-nickel`}>{L("Scholarly profiles", "الحسابات الأكاديمية")}</h2>
-            <p className={`mt-4 text-body leading-relaxed text-ink/70 ${isAr ? "font-kufi" : ""}`}>
+            <p className={`mt-4 text-body leading-relaxed text-ink/70`}>
               <span className="border-b border-dashed border-temper/70">
                 {isAr ? (
                   <>
@@ -149,7 +145,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
           </div>
           <div>
             <h2 className={`${label} text-nickel`}>{L("Privacy", "الخصوصية")}</h2>
-            <p className={`mt-4 text-body leading-relaxed text-nickel ${isAr ? "font-kufi" : ""}`}>
+            <p className={`mt-4 text-body leading-relaxed text-nickel`}>
               {L(
                 "This site has no contact form and does not collect or track visitor data.",
                 "لا يحتوي هذا الموقع على نموذج تواصل، ولا يجمع بيانات الزوار أو يتتبعها."
